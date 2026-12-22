@@ -1,0 +1,227 @@
+pub mod Lemmas
+pub mod Allows
+
+from RattleGenerated.Prelude use
+    Bool, List, None, Option, Some, [], cond, eqb, false, leb, length, ltb, max, not, true, ℕ, ◌+◌,
+    ◌++◌, ◌-◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≤◌
+from Rattle.conserve.specs use total
+from Rattle.house.types use
+    Bet, BetClosed, Canceled, Error, House, Market, No, NoSuchBet, NoSuchMarket, NotOpen, NothingToClaim,
+    Open, OverLimit, Side, Status, StillOpen, TakenFull, Won, Yes
+from native.List use get_elem?, get_or, replicate, set
+
+abbrev pub max_u64 : ℕ
+max_u64 = 18446744073709551615
+
+-- Sides and statuses.
+
+abbrev pub same_side : Side → Side → Bool
+same_side Yes Yes = true
+same_side No No = true
+same_side Yes No = false
+same_side No Yes = false
+
+-- `amount` if the side is YES, or NO, and 0 if not.
+abbrev pub on_yes : Side → ℕ → ℕ
+on_yes Yes amount = amount
+on_yes No _ = 0
+
+abbrev pub on_no : Side → ℕ → ℕ
+on_no Yes _ = 0
+on_no No amount = amount
+
+abbrev pub is_open : Status → Bool
+is_open Open = true
+is_open (Won _) = false
+is_open Canceled = false
+
+-- The most that a market can still cost. An open one can end three ways: YES, NO or canceled.
+
+abbrev pub due_of : Status → ℕ → ℕ → ℕ → ℕ
+due_of Open y n s = max (max y n) s
+due_of (Won Yes) y _ _ = y
+due_of (Won No) _ n _ = n
+due_of Canceled _ _ s = s
+
+abbrev pub due : Market → ℕ
+due market = due_of market.status market.yes market.no market.stakes
+
+abbrev pub total_due : List Market → ℕ
+total_due markets = total due markets
+
+-- Reading the state. An index that is out of range reads as an empty market or a paid bet.
+
+abbrev pub empty_market : Market
+empty_market = record { yes = 0; no = 0; stakes = 0; status = Open }
+
+abbrev pub no_bet : Bet
+no_bet = record { owner = 0; market = 0; side = Yes; stake = 0; payout = 0; live = false }
+
+abbrev pub market_at : List Market → ℕ → Market
+market_at markets i = get_or markets i empty_market
+
+abbrev pub bet_at : List Bet → ℕ → Bet
+bet_at bets i = get_or bets i no_bet
+
+-- What one bet adds to the sums of market `m`: nothing if it is paid or on another market.
+
+abbrev pub on_market : ℕ → Bet → Bool
+on_market m bet = cond bet.live (eqb bet.market m) false
+
+abbrev pub yes_part : ℕ → Bet → ℕ
+yes_part m bet = cond (on_market m bet) (on_yes bet.side bet.payout) 0
+
+abbrev pub no_part : ℕ → Bet → ℕ
+no_part m bet = cond (on_market m bet) (on_no bet.side bet.payout) 0
+
+abbrev pub stake_part : ℕ → Bet → ℕ
+stake_part m bet = cond (on_market m bet) bet.stake 0
+
+-- The invariants.
+
+abbrev pub all_stakes : List Bet → ℕ
+all_stakes bets = total (λ bet. bet.stake) bets
+
+abbrev pub Listed : List Market → List Bet → Type 0
+Listed markets bets = (i : ℕ) (bet : Bet) → get_elem? bets i ≡ Some bet → bet.market < length markets
+
+abbrev pub Summed : List Market → List Bet → Type 0
+Summed markets bets =
+  (m : ℕ) (market : Market) → get_elem? markets m ≡ Some market →
+  (market.yes ≡ total (yes_part m) bets) × (market.no ≡ total (no_part m) bets)
+    × (market.stakes ≡ total (stake_part m) bets)
+
+-- The state after each operation.
+
+abbrev pub added : Market → Side → ℕ → ℕ → Market
+added market side stake payout = record market {
+  yes = market.yes + on_yes side payout;
+  no = market.no + on_no side payout;
+  stakes = market.stakes + stake;
+}
+
+abbrev pub removed : Market → Side → ℕ → ℕ → Market
+removed market side stake payout = record market {
+  yes = market.yes - on_yes side payout;
+  no = market.no - on_no side payout;
+  stakes = market.stakes - stake;
+}
+
+abbrev pub closed : Bet → Bet
+closed bet = record bet { live = false }
+
+abbrev pub empty_house : ℕ → ℕ → House
+empty_house limit count = record {
+  limit = limit;
+  taken = 0;
+  paid = 0;
+  at_risk = 0;
+  markets = replicate count empty_market;
+  bets = [];
+}
+
+-- The markets with one of them changed.
+
+abbrev pub with_added : List Market → ℕ → Side → ℕ → ℕ → List Market
+with_added markets m side stake payout = set markets m (added (market_at markets m) side stake payout)
+
+abbrev pub with_removed : List Market → Bet → List Market
+with_removed markets bet =
+  set markets bet.market (removed (market_at markets bet.market) bet.side bet.stake bet.payout)
+
+abbrev pub with_status : List Market → ℕ → Status → List Market
+with_status markets m status = set markets m (record (market_at markets m) { status = status })
+
+abbrev pub placed : House → ℕ → ℕ → Side → ℕ → ℕ → House
+placed house owner m side stake payout =
+  let markets = with_added house.markets m side stake payout in
+  record house {
+    taken = house.taken + stake;
+    at_risk = total_due markets;
+    markets = markets;
+    bets = house.bets ++ [ record {
+      owner = owner; market = m; side = side; stake = stake; payout = payout; live = true } ];
+  }
+
+abbrev pub cashed : House → ℕ → ℕ → House
+cashed house id amount =
+  let bet = bet_at house.bets id in
+  let markets = with_removed house.markets bet in
+  record house {
+    paid = house.paid + amount;
+    at_risk = total_due markets;
+    markets = markets;
+    bets = set house.bets id (closed bet);
+  }
+
+abbrev pub ended : House → ℕ → Status → House
+ended house m status =
+  let markets = with_status house.markets m status in
+  record house { at_risk = total_due markets; markets = markets }
+
+-- What a market that ended owes a bet, and whether the bet lost.
+
+abbrev pub payable : Status → Bet → ℕ
+payable Open _ = 0
+payable (Won winner) bet = cond (same_side winner bet.side) bet.payout 0
+payable Canceled bet = bet.stake
+
+abbrev pub lost : Status → Side → Bool
+lost Open _ = false
+lost (Won winner) side = not (same_side winner side)
+lost Canceled _ = false
+
+abbrev pub status_of : House → ℕ → Status
+status_of house id = (market_at house.markets (bet_at house.bets id).market).status
+
+abbrev pub owed : House → ℕ → ℕ
+owed house id = payable (status_of house id) (bet_at house.bets id)
+
+abbrev pub claimed : House → ℕ → House
+claimed house id =
+  let bet = bet_at house.bets id in
+  let markets = with_removed house.markets bet in
+  record house {
+    paid = house.paid + owed house id;
+    at_risk = total_due markets;
+    markets = markets;
+    bets = set house.bets id (closed bet);
+  }
+
+-- The error that an operation returns: the first check that is true, or none.
+
+abbrev pub first : List (Bool × Error) → Option Error
+first [] = None
+first (check ∷ checks) = cond check.0 (Some check.1) (first checks)
+
+abbrev pub place_error : House → ℕ → Side → ℕ → ℕ → Option Error
+place_error house m side stake payout = first [
+  (leb (length house.markets) m, NoSuchMarket),
+  (not (is_open (market_at house.markets m).status), NotOpen),
+  (ltb max_u64 (house.limit + house.taken + stake), TakenFull),
+  (ltb (house.limit + house.taken + stake)
+    (house.paid + total_due (with_added house.markets m side stake payout)), OverLimit),
+]
+
+abbrev pub cash_out_error : House → ℕ → ℕ → Option Error
+cash_out_error house id amount = first [
+  (leb (length house.bets) id, NoSuchBet),
+  (not (bet_at house.bets id).live, BetClosed),
+  (not (is_open (status_of house id)), NotOpen),
+  (ltb (house.limit + house.taken)
+    (house.paid + amount + total_due (with_removed house.markets (bet_at house.bets id))), OverLimit),
+]
+
+abbrev pub end_error : House → ℕ → Option Error
+end_error house m = first [
+  (leb (length house.markets) m, NoSuchMarket),
+  (not (is_open (market_at house.markets m).status), NotOpen),
+]
+
+abbrev pub claim_error : House → ℕ → Option Error
+claim_error house id = first [
+  (leb (length house.bets) id, NoSuchBet),
+  (not (bet_at house.bets id).live, BetClosed),
+  (is_open (status_of house id), StillOpen),
+  (lost (status_of house id) (bet_at house.bets id).side, NothingToClaim),
+]

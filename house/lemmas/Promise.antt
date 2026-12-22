@@ -1,0 +1,92 @@
+from RattleGenerated.Prelude use
+    Err, List, None, Ok, Result, Some, cond, false, leb, length, not, true, ℕ, ⊤, ◌<◌,
+    ◌↔◌, ◌≡◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound
+from Rattle.house.specs use
+    bet_at, claim_error, end_error, is_open, lost, market_at, no_bet, owed, payable, same_side,
+    status_of
+from Rattle.house.types use Bet, Canceled, Error, House, No, Open, Side, Won, Yes
+from native.List use get_elem?, get_elem?-eq-get_or
+from std.Path use ap, refl, ◌∙◌
+
+-- What a caller is promised about ending and claiming. A clause in `src/lib.rt` can't be named from
+-- here, so the hypotheses below write clauses of `claim`, `resolve` and `cancel` out by hand. Nothing
+-- here shows that they still are the real ones. `house_client` does: it calls the functions and gives
+-- these lemmas what their contracts say, and so it fails to build if a clause they need is dropped or weakened.
+
+bet-found : (bets : List Bet) (id : ℕ) {bet : Bet} → get_elem? bets id ≡ Some bet → bet_at bets id ≡ bet
+bet-found bets id found = cc (get_elem?-eq-get_or bets no_bet (at_bound bets id found), found)
+
+same-refl : (side : Side) → same_side side side ≡ true
+same-refl Yes = refl
+same-refl No = refl
+
+past-false : (n i : ℕ) → i < n → leb n i ≡ false
+past-false n i inside = grind
+
+-- A winner is always paid: whatever `claim` returns for an unpaid bet on a market that its side
+-- won, it is the full payout. The last two hypotheses are `claim`'s clauses `refused` and `done`.
+pub winners_paid : (house : House) (id : ℕ) (bet : Bet) (result : Result ℕ Error) →
+    get_elem? house.bets id ≡ Some bet → bet.live ≡ true →
+    (market_at house.markets bet.market).status ≡ Won bet.side →
+    ((e : Error) → (result ≡ Err e) ↔ (claim_error house id ≡ Some e)) →
+    ((amount : ℕ) → result ≡ Ok amount → amount ≡ owed house id) →
+    result ≡ Ok bet.payout
+winners_paid house id bet (Ok amount) found live won refused done =
+  let read : bet_at house.bets id ≡ bet = bet-found house.bets id found in
+  let status : status_of house id ≡ Won bet.side = ap (λ b. (market_at house.markets b.market).status) read ∙ won in
+  let full : owed house id ≡ bet.payout =
+    ap (λ s. payable s (bet_at house.bets id)) status ∙ ap (payable (Won bet.side)) read
+      ∙ ap (λ same. cond same bet.payout 0) (same-refl bet.side) in
+  ap Ok (done amount refl ∙ full)
+winners_paid house id bet (Err e) found live won refused done =
+  let read : bet_at house.bets id ≡ bet = bet-found house.bets id found in
+  let status : status_of house id ≡ Won bet.side = ap (λ b. (market_at house.markets b.market).status) read ∙ won in
+  let inside : leb (length house.bets) id ≡ false = past-false (length house.bets) id (at_bound house.bets id found) in
+  let unpaid : not (bet_at house.bets id).live ≡ false = ap (λ b. not b.live) read ∙ ap not live in
+  let ended : is_open (status_of house id) ≡ false = ap is_open status in
+  let kept : lost (status_of house id) (bet_at house.bets id).side ≡ false =
+    ap (λ s. lost s (bet_at house.bets id).side) status ∙ ap (λ b. lost (Won bet.side) b.side) read
+      ∙ ap not (same-refl bet.side) in
+  let free : claim_error house id ≡ None = rw (inside, unpaid, ended, kept) refl in
+  absurd (cc (free, (refused e).0 refl))
+
+-- A canceled market gives every live bet its stake back. The last two hypotheses are as above.
+pub refunds_paid : (house : House) (id : ℕ) (bet : Bet) (result : Result ℕ Error) →
+    get_elem? house.bets id ≡ Some bet → bet.live ≡ true →
+    (market_at house.markets bet.market).status ≡ Canceled →
+    ((e : Error) → (result ≡ Err e) ↔ (claim_error house id ≡ Some e)) →
+    ((amount : ℕ) → result ≡ Ok amount → amount ≡ owed house id) →
+    result ≡ Ok bet.stake
+refunds_paid house id bet (Ok amount) found live ended refused done =
+  let read : bet_at house.bets id ≡ bet = bet-found house.bets id found in
+  let status : status_of house id ≡ Canceled =
+    ap (λ b. (market_at house.markets b.market).status) read ∙ ended in
+  let full : owed house id ≡ bet.stake =
+    ap (λ s. payable s (bet_at house.bets id)) status ∙ ap (payable Canceled) read in
+  ap Ok (done amount refl ∙ full)
+refunds_paid house id bet (Err e) found live ended refused done =
+  let read : bet_at house.bets id ≡ bet = bet-found house.bets id found in
+  let status : status_of house id ≡ Canceled =
+    ap (λ b. (market_at house.markets b.market).status) read ∙ ended in
+  let inside : leb (length house.bets) id ≡ false =
+    past-false (length house.bets) id (at_bound house.bets id found) in
+  let unpaid : not (bet_at house.bets id).live ≡ false = ap (λ b. not b.live) read ∙ ap not live in
+  let over : is_open (status_of house id) ≡ false = ap is_open status in
+  let kept : lost (status_of house id) (bet_at house.bets id).side ≡ false =
+    ap (λ s. lost s (bet_at house.bets id).side) status in
+  let free : claim_error house id ≡ None = rw (inside, unpaid, over, kept) refl in
+  absurd (cc (free, (refused e).0 refl))
+
+-- Anyone can end an open market: `resolve` and `cancel` can't be refused, for money or anything
+-- else. The last hypothesis is their clause `refused`.
+pub anyone_can_end : (house : House) (m : ℕ) (result : Result ⊤ Error) →
+    m < length house.markets → (market_at house.markets m).status ≡ Open →
+    ((e : Error) → (result ≡ Err e) ↔ (end_error house m ≡ Some e)) →
+    result ≡ Ok tt
+anyone_can_end house m (Ok value) inside still refused = refl
+anyone_can_end house m (Err e) inside still refused =
+  let found : leb (length house.markets) m ≡ false = past-false (length house.markets) m inside in
+  let unended : not (is_open (market_at house.markets m).status) ≡ false = ap (λ s. not (is_open s)) still in
+  let free : end_error house m ≡ None = rw (found, unended) refl in
+  absurd (cc (free, (refused e).0 refl))

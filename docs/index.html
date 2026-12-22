@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Right total. Wrong person. | rattle-market</title>
-<meta name="description" content="A bug can give your money to somebody else while the total still looks right. Try it.">
+<title>A loss limit. Try to break it. | rattle-market</title>
+<meta name="description" content="A toy casino with a loss limit. Break it through a cash-out, then see the proved rules refuse the same move.">
 <meta name="theme-color" content="#17130f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23df381c' stroke='%2317130f' stroke-width='3'/%3E%3C/svg%3E">
 <style>
@@ -19,386 +19,599 @@
 @font-face{font-family:M;src:url(data:font/woff2;base64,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) format("woff2");font-weight:700;font-display:block}
 :root{--cream:#efe8d8;--ink:#17130f;--gold:#e8ac28;--red:#df381c;--redink:#a92a12;--redlit:#ff6a4d;--mute:#5a5347;--dim:#b3aa98}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{background:var(--cream);color:var(--ink);-webkit-text-size-adjust:100%}
 body{font:17px/1.5 T,Georgia,serif;font-variant-ligatures:none}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
-h1,h2{font-family:H,Georgia,serif;font-weight:900;letter-spacing:-.015em;text-wrap:balance}
-h1{font-size:clamp(34px,10.4vw,76px);line-height:.98;padding:14px 0 8px}
-h1 span{display:block;color:var(--red)}
+h1,h2,h3{font-family:H,Georgia,serif;font-weight:900;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(33px,10vw,54px);line-height:1;padding:14px 0 8px}
+h1 span{display:block;color:#c22a10}
 h2{font-size:clamp(28px,7vw,44px);line-height:1.02;margin-bottom:14px}
-.lede{margin-bottom:10px;line-height:1.35}
+.lede{line-height:1.35;margin-bottom:12px}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
-.board{position:relative;border:3px solid var(--ink);background:var(--cream);font-family:M,monospace;font-variant-numeric:tabular-nums}
-.score{background:var(--ink);color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:4px solid var(--red)}
-.lab{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.rules{border:0;display:grid;grid-template-columns:1fr 1fr;margin-bottom:10px;font-family:M,monospace}
+.rules label{position:relative;display:flex}
+.rules input,.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.rules span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;border:3px solid var(--ink);padding:8px 6px;min-height:52px;font-size:12px;line-height:1.3;font-weight:700}
+.rules label+label span{border-left:0}
+.rules input:checked+span,.seg input:checked+span{background:var(--ink);color:var(--cream)}
+.rules input:focus-visible+span,.seg input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px;position:relative}
+
+.board{border:3px solid var(--ink);font-family:M,monospace;font-variant-numeric:tabular-nums}
+.top{background:var(--cream)}
+.score{background:var(--ink);color:var(--cream);padding:10px 12px 12px;border-bottom:4px solid var(--red)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.lab{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .score .lab{color:var(--dim)}
-#total{display:block;font-size:clamp(36px,11vw,58px);font-weight:700;line-height:1}
-#where{display:block;font-size:11px;color:var(--dim);line-height:1.3}
-.verdicts{display:grid;gap:6px;width:172px;flex:none}
-.chip{font-size:12px;font-weight:700;padding:6px 8px;border:2px solid;white-space:nowrap}
-#count{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-#proof{border-color:var(--cream)}
-#proof.no{background:#c52c13;border-color:#c52c13;color:#fff}
-.people{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 10px 0}
-.who{display:flex;justify-content:space-between;align-items:baseline;gap:4px;margin-bottom:3px;white-space:nowrap}
-.tray{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;border:3px solid var(--ink);border-top:0;padding:3px}
-.people .tray>i{width:12.5%}
-.tray.out{border-style:dashed}
-.coin{aspect-ratio:1;padding:1px;display:block;position:relative}
-.coin b{display:block;width:100%;height:100%;border-radius:50%;position:relative}
-.coin.on b{box-shadow:inset 0 0 0 1.5px var(--ink)}
-.coin.on b::after{content:"";position:absolute;inset:24%;border-radius:50%;border:1px solid rgba(23,19,15,.45)}
-.coin.dark.on b::after{border-color:var(--gold)}
-.coin.hot b{box-shadow:inset 0 0 0 1.5px var(--ink),0 0 0 4px rgba(223,56,28,.32)}
-.num{display:flex;align-items:baseline;gap:5px;margin-top:3px;white-space:nowrap}
-.num strong{font-size:clamp(26px,8vw,38px);line-height:1.15}
-.num span{font-size:11px;color:var(--mute)}
-.shares{font-size:11px;color:var(--mute)}
-.should{font-size:11px;font-weight:700;color:var(--redink);border:2px solid var(--red);padding:1px 5px;display:inline-block;visibility:hidden}
-.bad .should{visibility:visible}
-.bad .num,.bad .num span{color:var(--redink)}
-.pot{padding:4px 10px 10px;max-width:400px;margin:0 auto}
-.pot .tray{border-width:0 0 3px;min-height:0}
-.pot .tray>i{width:5%}
-.pot p{display:flex;justify-content:center;align-items:baseline;gap:8px;font-size:12px;color:var(--mute);white-space:nowrap}
-.pot p strong{font-size:20px;color:var(--ink)}
-#cap{border-top:3px solid var(--ink);padding:8px 12px;min-height:4.6em;font:16px/1.3 T,Georgia,serif;display:flex;align-items:center}
-.nav{display:grid;grid-template-columns:56px 1fr;border-top:3px solid var(--ink)}
-.nav button{border:0;min-height:52px;font-weight:700;font-size:16px}
-#back{background:var(--cream);border-right:3px solid var(--ink)}
-#back:disabled{color:#a59d8c;cursor:default}
-#next{background:var(--gold)}
-.steps{display:grid;grid-template-columns:repeat(5,auto);border-top:3px solid var(--ink);list-style:none}
-.steps button{width:100%;min-height:36px;background:none;border:0;border-bottom:4px solid transparent;font-size:11px;padding:4px 2px 0;color:var(--mute);white-space:nowrap}
-.steps button[aria-current]{border-bottom-color:var(--ink);color:var(--ink);font-weight:700}
-#fly{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#fly i{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 1.5px var(--ink);will-change:transform}
-#fly i.r{background:var(--red)}
+#loss{display:block;font-size:clamp(46px,15vw,66px);font-weight:700;line-height:1.05;color:var(--gold)}
+.over #loss{color:var(--redlit)}
+.side-info{display:grid;justify-items:end;gap:6px}
+#limtext{font-size:14px;font-weight:700;white-space:nowrap}
+#chip{font-size:12px;font-weight:700;padding:5px 8px;border:2px solid var(--cream);white-space:nowrap}
+.over #chip{background:#c52c13;border-color:#c52c13;color:#fff}
+.meter{position:relative;height:20px;border:2px solid var(--dim);margin:10px 0 22px}
+.meter i{position:absolute;top:0;bottom:0;left:0;transition:width .5s,left .5s}
+#fill{background:var(--gold)}
+#extra{background:repeating-linear-gradient(135deg,var(--redlit) 0 5px,#c52c13 5px 10px)}
+#line{position:absolute;top:-7px;bottom:-7px;width:4px;margin-left:-2px;background:var(--cream);box-shadow:0 0 0 1.5px var(--ink);transition:left .5s}
+#line b{position:absolute;top:100%;left:50%;transform:translateX(var(--shift,-50%));font-size:11px;padding-top:2px;white-space:nowrap}
+#sum{font-size:11px;line-height:1.45;color:var(--dim)}
+#cap{padding:10px 12px;min-height:5.6em;font:16px/1.35 T,Georgia,serif;display:flex;flex-direction:column;justify-content:center;border-bottom:3px solid var(--ink)}
+#cap.bad{color:var(--redink)}
+#cap strong{font:900 20px/1.15 H,Georgia,serif;display:block;margin-bottom:3px}
 
-#bug{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:10px 12px;background:var(--cream);border:3px solid var(--red);text-align:left;min-height:62px}
-#bug .sw{flex:none;width:52px;height:30px;border-radius:30px;border:3px solid var(--ink);position:relative;background:var(--cream)}
-#bug .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform .2s}
-#bug[aria-checked=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-#bug[aria-checked=true] .sw{background:var(--red);border-color:var(--cream)}
-#bug[aria-checked=true] .sw::after{background:#fff;transform:translateX(22px)}
-#bug strong{display:block;font:900 22px/1.1 H,Georgia,serif}
-#bug small{display:block;font-size:14px;line-height:1.3}
-.honest{font-size:14px;line-height:1.35;color:var(--mute);margin-top:8px}
+.act{display:block;width:100%;border:0;min-height:56px;padding:10px 12px;font-weight:700;font-size:15px;line-height:1.3;background:var(--gold)}
+.plain{display:block;width:100%;background:none;border:0;border-top:3px solid var(--ink);min-height:44px;font-size:13px;font-weight:700;padding:8px}
+.where{display:flex;justify-content:space-between;align-items:center;border-top:3px solid var(--ink);padding:0 4px 0 12px;font-size:12px;color:var(--mute)}
+.where button{background:none;border:0;min-height:44px;padding:0 8px;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.note{border-top:3px solid var(--ink);padding:10px 12px;font:15px/1.4 T,Georgia,serif}
 
+#bets{list-style:none}
+#bets li{border-top:3px solid var(--ink);padding:9px 12px}
+.t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.t b{font-size:14px}
+.t small{display:block;font-size:12px;color:var(--mute)}
+.tag{flex:none;font-size:11px;font-weight:700;border:2px solid var(--ink);padding:2px 6px;text-align:center}
+.tag.no{border-color:var(--red);color:var(--redink)}
+.tag.done{background:var(--ink);color:var(--cream)}
+.doit{display:flex;gap:8px;margin-top:8px;align-items:center}
+.doit label{font-size:12px;color:var(--mute);flex:none}
+.field{width:100%;min-width:0;border:2px solid var(--ink);background:#fbf8f0;padding:0 8px;min-height:44px;font-size:16px;font-weight:700;border-radius:0}
+.field:disabled{background:none;border-style:dashed;color:var(--mute);opacity:1}
+.btn{border:3px solid var(--ink);background:var(--cream);min-height:44px;padding:4px 12px;font-size:13px;font-weight:700}
+.doit .btn{flex:none}
+.empty{color:var(--mute);font-size:13px}
+
+#free>div{border-top:3px solid var(--ink);padding:10px 12px}
+#free h2{font-size:22px;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.two label,.lim label{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+.two .field,.lim .field{margin-top:3px;color:var(--ink)}
+.seg{border:0;display:grid;grid-template-columns:1fr 1fr;margin-top:8px}
+.seg label{position:relative}
+.seg span{display:block;border:3px solid var(--ink);min-height:44px;text-align:center;padding:8px;font-weight:700;font-size:14px}
+.seg label+label span{border-left:0}
+.ends{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.ends .btn{padding:4px 2px}
+.hint{font-size:12px;line-height:1.45;color:var(--mute);margin-top:6px}
+
+.honest{font-size:14px;line-height:1.35;color:var(--mute);margin-top:10px}
 section.more{padding-top:56px}
-.set{border:0;display:grid;gap:10px;font-family:M,monospace}
-.row{display:grid;grid-template-columns:84px 1fr 40px;align-items:center;gap:10px;font-size:13px}
-.row output{font-weight:700;font-size:18px;text-align:right}
-input[type=range]{width:100%;height:40px;accent-color:var(--ink)}
-.seg{display:flex;gap:8px}
-.seg label,.pick label{position:relative;cursor:pointer}
-.seg input,.pick input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer}
-.seg span{display:block;border:2px solid var(--ink);padding:7px 18px;font-weight:700}
-.seg input:checked+span,.pick input:checked+span{background:var(--ink);color:var(--cream)}
-.seg input:focus-visible+span,.pick input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
-#left{margin-top:12px;min-height:3em}
-
-.pick{border:0;margin-bottom:10px}
-.pick legend{font:700 11px/1 M,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
-.pick div{display:flex;flex-wrap:wrap;gap:6px}
-.pick span{display:block;font:13px/1 M,monospace;border:2px solid var(--ink);padding:11px 10px}
-.cards{display:grid;margin:4px 0 14px;background:var(--ink);color:var(--cream)}
-.card{grid-area:1/1;visibility:hidden;padding:16px}
-.card.sel{visibility:visible}
-.card p{font:900 22px/1.15 H,Georgia,serif;margin-bottom:12px}
-.card code{display:block;font:12px/1.55 M,monospace;overflow-wrap:anywhere;max-height:10.9em;overflow-y:auto;background:linear-gradient(transparent,var(--ink) 75%) bottom/100% 34px no-repeat local,linear-gradient(transparent,rgba(239,232,216,.3)) bottom/100% 18px no-repeat scroll;border-left:4px solid var(--red);padding-left:10px}
-.card .end{font:700 12px/1 M,monospace;color:var(--redlit);margin-top:12px}
-
-dl{display:grid;gap:14px}
-dt{font:700 11px/1.4 M,monospace;letter-spacing:.08em;text-transform:uppercase}
-.no-list{list-style:none;border-top:2px solid var(--ink)}
-.no-list li{border-bottom:2px solid var(--ink);padding:9px 0}
-h3{font:900 24px/1.1 H,Georgia,serif;margin:28px 0 10px}
-.stamp{margin-top:22px;border:3px solid var(--red);color:var(--redink);padding:12px 14px;font:700 14px/1.5 M,monospace}
-.cta{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--cream);padding:18px 16px;font:900 26px/1.1 H,Georgia,serif;text-decoration:none}
+.yes-list{list-style:none;border-top:2px solid var(--ink)}
+.yes-list li{border-bottom:2px solid var(--ink);padding:9px 0}
+.more p+p,.more p+ul,.more ul+p{margin-top:12px}
+pre{font:12px/1.6 M,monospace;background:var(--ink);color:var(--cream);padding:12px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid var(--red)}
+.stamp{margin-top:28px;border:3px solid var(--red);color:var(--redink);padding:12px 14px;font:700 14px/1.5 M,monospace}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--cream);padding:18px 16px;margin-top:14px;font:900 24px/1.15 H,Georgia,serif;text-decoration:none}
 .cta span:last-child{color:var(--gold);font-family:M,monospace}
 footer.wrap{padding-top:36px;padding-bottom:40px;font-size:14px;color:var(--mute)}
+footer p+p{margin-top:8px}
 noscript p{border:3px solid var(--red);padding:12px;margin-bottom:12px}
 
+@media (max-width:359px){
+  .wrap{padding:0 12px}
+  h1{font-size:31px;padding-top:10px}
+  .lede{font-size:15px;margin-bottom:8px}
+  .rules{margin-bottom:8px}
+  .rules span{min-height:44px;padding:4px}
+  .score{padding:8px 10px}
+  .score .lab{letter-spacing:.02em}
+  #loss{font-size:44px}
+  .meter{margin:6px 0 20px}
+  #cap{padding:8px 10px;font-size:15px}
+  .act{min-height:48px;font-size:14px}
+}
+@media (min-height:480px){
+  .top{position:sticky;top:0;z-index:2}
+  .in-free #loss{font-size:36px}
+  .in-free .score{padding-top:8px;padding-bottom:8px}
+  .in-free .side-info{grid-auto-flow:column;align-items:center;gap:10px}
+  .in-free .meter{height:16px;margin:4px 0 20px}
+  .in-free #cap{min-height:4.4em;padding-top:6px;padding-bottom:6px;font-size:15px}
+  .in-free #cap strong{font-size:17px}
+  html{scroll-padding-top:260px;scroll-padding-bottom:12px}
+}
+@media (max-height:700px),(max-width:359px){.in-free #sum{display:none}}
+@media (max-width:359px){
+  .doit{flex-wrap:wrap}
+  .doit label{width:100%}
+  .in-free .score .lab{font-size:10px}
+  .in-free .side-info{grid-auto-flow:row;gap:4px}
+}
 @media (min-width:640px){
   .wrap{padding:0 24px}
   h1 span{display:inline}
-  h1{font-size:clamp(40px,6.4vw,54px);padding:24px 0 10px}
+  h1{padding:28px 0 10px}
   .lede{font-size:19px}
-  .score{padding:12px 20px}
-  .verdicts{grid-template-columns:auto auto;width:auto}
-  .chip{font-size:13px;min-width:172px}
-  .people{gap:40px;padding:14px 24px 0}
-  .people .tray{max-width:240px}
-  .side{max-width:240px;width:100%;justify-self:center}
-  #cap{min-height:3.6em;padding:8px 20px;font-size:18px}
-  .steps button{font-size:13px}
+  .rules span{font-size:14px}
+  .score{padding:12px 20px 14px}
+  #limtext{font-size:18px}
+  #chip{font-size:13px}
+  #sum{font-size:13px}
+  #cap{font-size:18px;padding-left:20px;padding-right:20px;min-height:5em}
+  #bets li,#free>div,.note{padding-left:20px;padding-right:20px}
+  .two,.lim .field,#place{max-width:460px}
+  .seg,.ends{max-width:460px}
+  .doit{max-width:460px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media (forced-colors:active){.coin.on b{background:CanvasText!important}#bug .sw::after{background:CanvasText}}
+@media (forced-colors:active){#fill,#line{background:CanvasText}#extra{background:Highlight}.rules input:checked+span,.seg input:checked+span{background:Highlight;color:HighlightText;forced-color-adjust:none}}
 </style>
 </head>
 <body>
 <main>
 <div class="wrap">
-  <h1>Right total. <span>Wrong person.</span></h1>
-  <p class="lede">A coin count misses this bug. A proof doesn’t.</p>
+  <h1>A loss limit. <span>Try to break it.</span></h1>
+  <p class="lede">A toy casino must never lose more than its limit. Push it over with a cash-out.</p>
   <noscript><p>The toy needs JavaScript.</p></noscript>
 
-  <section class="board" aria-label="Toy market" id="board">
-    <div class="score">
-      <div><span class="lab">All coins</span><strong id="total">2000</strong><span id="where">in the market</span></div>
-      <div class="verdicts"><div class="chip" id="count">✓ coin count: OK</div><div class="chip" id="proof">✓ proof: accepted</div></div>
+  <fieldset class="rules">
+    <legend class="sr">Which rules the casino follows</legend>
+    <label><input type="radio" name="rules" value="careless" checked><span>Limit checked only on bets</span></label>
+    <label><input type="radio" name="rules" value="proved"><span>Proved rules</span></label>
+  </fieldset>
+
+  <section class="board" id="board" aria-label="Toy casino">
+    <div class="top">
+      <div class="score" id="score">
+        <div class="head">
+          <p><span class="lab" id="label">The casino could lose</span><strong id="loss">0</strong></p>
+          <div class="side-info"><p id="limtext">limit 300</p><p id="chip">✓ within limit</p></div>
+        </div>
+        <div class="meter" aria-hidden="true"><i id="fill"></i><i id="extra"></i><span id="line"><b>limit</b></span></div>
+        <p id="sum"></p>
+      </div>
+      <div id="cap"></div>
     </div>
-    <div class="people">
-      <div class="side" id="A"><p class="who"><span class="lab">YES buyer</span><span class="shares"></span></p><div class="tray" aria-hidden="true"></div><p class="num"><strong></strong><span></span></p><p class="should"></p></div>
-      <div class="side" id="B"><p class="who"><span class="lab">NO buyer</span><span class="shares"></span></p><div class="tray" aria-hidden="true"></div><p class="num"><strong></strong><span></span></p><p class="should"></p></div>
+
+    <div id="guide">
+      <button type="button" class="act" id="next"></button>
+      <button type="button" class="plain" id="other" hidden></button>
+      <p class="note" id="note" hidden></p>
+      <div class="where"><span id="stepno"></span><span><button type="button" id="back">Back</button><button type="button" id="skip">Free play</button></span></div>
     </div>
-    <div class="pot" id="pot"><div class="tray" aria-hidden="true"></div><p><span></span><strong></strong></p></div>
-    <p id="cap"></p>
-    <ol class="steps" aria-label="Steps"></ol>
-    <div class="nav"><button id="back" type="button" aria-label="Previous step">←</button><button id="next" type="button"></button></div>
-    <div id="fly" aria-hidden="true"></div>
+
+    <ul id="bets" aria-label="Bets"></ul>
+
+    <div id="free" hidden>
+      <div class="lim">
+        <h2 id="freehead" tabindex="-1">Your market</h2>
+        <label for="limit">Loss limit (set it before any bet)</label>
+        <input class="field" id="limit" inputmode="numeric" autocomplete="off" value="300">
+      </div>
+      <div id="placebox">
+        <fieldset class="seg"><legend class="sr">Side of the new bet</legend>
+          <label><input type="radio" name="side" value="yes" checked><span>YES</span></label>
+          <label><input type="radio" name="side" value="no"><span>NO</span></label>
+        </fieldset>
+        <div class="two">
+          <label>Stake (paid in)<input class="field" id="stake" inputmode="numeric" autocomplete="off" value="100"></label>
+          <label>Payout if it wins<input class="field" id="payout" inputmode="numeric" autocomplete="off" value="300"></label>
+        </div>
+        <button type="button" class="act" id="place">Place bet</button>
+      </div>
+      <div id="endbox">
+        <p class="lab">End the market</p>
+        <div class="ends">
+          <button type="button" class="btn" data-end="yes">YES wins</button>
+          <button type="button" class="btn" data-end="no">NO wins</button>
+          <button type="button" class="btn" data-end="cancel">Cancel</button>
+        </div>
+        <p class="hint">To try to go over the limit: bet on both YES and NO, then cash out one of those bets for a large amount.</p>
+      </div>
+      <div>
+        <button type="button" class="btn" id="fresh">New market</button>
+        <button type="button" class="btn" id="replay">Guided path</button>
+      </div>
+    </div>
   </section>
   <p class="sr" aria-live="polite" id="say"></p>
-
-  <button id="bug" type="button" role="switch" aria-checked="false"><span class="sw" aria-hidden="true"></span><span><strong>Plant the bug</strong><small>Two words swapped: left-over coins go to the wrong person.</small></span></button>
-  <p class="honest">This toy is JavaScript that follows the same rules. It is not the proved program.</p>
-
-  <section class="more" aria-labelledby="h-set">
-    <h2 id="h-set">Your numbers</h2>
-    <fieldset class="set"><legend class="sr">Market settings</legend>
-      <label class="row">YES price <input type="range" id="y" min="1" max="99" value="60"><output for="y" aria-live="off"></output></label>
-      <label class="row">NO price <input type="range" id="n" min="1" max="99" value="45"><output for="n" aria-live="off"></output></label>
-      <label class="row">Shares <input type="range" id="q" min="1" max="16" value="10"><output for="q" aria-live="off"></output></label>
-      <div class="row" role="radiogroup" aria-label="Winner">Winner <div class="seg"><label><input type="radio" name="w" value="yes" checked><span>YES</span></label><label><input type="radio" name="w" value="no"><span>NO</span></label></div></div>
-    </fieldset>
-    <p id="left"></p>
-  </section>
-
-  <section class="more" aria-labelledby="h-bugs">
-    <h2 id="h-bugs">15 planted bugs. All 15 refused.</h2>
-    <p class="lede">We broke the real code on purpose. Tap one.</p>
-    <fieldset class="pick"><legend>In the library</legend><div id="p-library"></div></fieldset>
-    <fieldset class="pick"><legend>In the demo program</legend><div id="p-demo"></div></fieldset>
-    <div class="cards" id="cards" aria-live="polite"></div>
-    <p class="honest">These are real error lines. Some only say a proof stopped fitting, so a refusal alone doesn’t prove an edit is wrong. And a refused bug isn’t proof that every bug is refused. 3 harmless rewrites, as a control, all build.</p>
-  </section>
+  <p class="honest">This page is JavaScript. Nothing about the page itself is proved.</p>
 
   <section class="more" aria-labelledby="h-proof">
     <h2 id="h-proof">What is proved</h2>
-    <dl>
-      <div><dt>The library</dt><dd>For every input, each operation either makes exactly the change in its contract, or returns the error in its contract and changes nothing. Free, locked and backing coins always add up to the vault.</dd></div>
-      <div><dt>The demo program</dt><dd>For any arguments, if it returns, it either wrote exactly the specified report, or a write failed and it exited with 1.</dd></div>
-      <div><dt>What you have to trust</dt><dd>Rattle itself: its proof checker, its model of the processor and the operating system, and the compiler binary.</dd></div>
-      <div><dt>The gap</dt><dd>A library’s proof isn’t a finished program’s proof. The demo never cancels an order and shows no partial fill, self-trade or refused operation. Those are proved in the library only.</dd></div>
-    </dl>
-    <h3>What isn’t</h3>
-    <ul class="no-list">
-      <li><b>Who may call.</b> No signatures or permissions.</li>
-      <li><b>That the outcome is true.</b> <code>resolve</code> believes its caller.</li>
-      <li><b>Fair or timely matching.</b> The caller picks which orders, and when.</li>
-      <li><b>An early exit.</b> Shares can’t be sold. No refund if nobody resolves.</li>
-      <li><b>That an operation finishes in practice.</b> <code>new</code> and <code>place</code> may abort for lack of memory, and any call may overflow the stack. We tried it: Rattle accepts a version where one account can never withdraw. The coins are stuck, but nobody else gets them.</li>
+    <p>These are about the library written in Rattle, with the same rules as “Proved rules” above.</p>
+    <ul class="yes-list">
+      <li>However the markets end, the casino never pays out more than its limit plus the stakes it took in.</li>
+      <li>Once the market has ended, an unpaid winning bet can be claimed in full.</li>
+      <li>Any open market can be ended or cancelled. Refunds count against the limit too.</li>
     </ul>
-    <p class="stamp">Research preview. No human has audited it.<br>Don’t use it with real money.</p>
+    <p>Two different things say no. Rattle refuses to build the careless version, the one that checks the limit only on bets. In the proved version, the code itself refuses the cash-out while it runs.</p>
   </section>
-</div>
 
-<div class="wrap more" style="padding-top:48px">
-  <a class="cta" href="https://github.com/BOBER3r/rattle-market" rel="noreferrer"><span>Read the code</span><span aria-hidden="true">↗</span></a>
+  <section class="more" aria-labelledby="h-not">
+    <h2 id="h-not">What isn’t</h2>
+    <ul class="yes-list">
+      <li><b>Fair prices.</b> Any stake, payout or cash-out amount that fits the limit goes through.</li>
+      <li><b>A true result.</b> The declared winner is believed.</li>
+      <li><b>Who may call.</b> No signatures or permissions.</li>
+      <li><b>That it keeps running.</b> It may run out of memory or crash.</li>
+    </ul>
+  </section>
+
+  <section class="more" aria-labelledby="h-check">
+    <h2 id="h-check">Check it</h2>
+    <p>The proved library is in <code>house/</code> on GitHub, and Rattle checks its proofs when it builds it. No finished program uses it with a proof yet. To compare this page’s rules with a separate Python model of the design, run this from the repository (Python and Node):</p>
+    <pre>python3 tests/test_house_page.py</pre>
+    <p>That is a test of the page, not a proof.</p>
+    <p>AI agents wrote the code and the proofs. You have to trust Rattle and an unofficial compiler binary.</p>
+    <p class="stamp">Research preview. Not audited.<br>Not for real money.</p>
+    <a class="cta" href="https://github.com/BOBER3r/rattle-market" rel="noreferrer"><span>Read the code</span><span aria-hidden="true">↗</span></a>
+    <p class="honest">Also here: <a href="market.html">the prediction market toy</a>.</p>
+  </section>
 </div>
 </main>
 <footer class="wrap">
-  <p>Written in Rattle, Anthropic’s open-source verified language. This project isn’t affiliated with Anthropic.</p>
+  <p>Written in Rattle, Anthropic’s open-source language for verified programs. This project isn’t affiliated with Anthropic.</p>
   <p>This page makes no outside requests and tracks nothing. Font licences: <a href="fonts/Fraunces-OFL.txt">Fraunces</a>, <a href="fonts/JuliaMono-LICENSE.txt">JuliaMono</a>.</p>
 </footer>
 
 <script id="rules">
-// The demo program's rules, in plain JavaScript. tests/test_page.py compares this with the model in
-// tests/compare_demo.py for every valid input. `bug` swaps who gets the left-over coins.
-// Each person is [free coins, YES shares, NO shares]. Returns null for numbers the program refuses.
-function market(yes, no, quantity, winner, bug) {
-  const whole = x => Number.isInteger(x) && x >= 1;
-  if (!(whole(yes) && whole(no) && whole(quantity) && yes <= 99 && no <= 99 && yes + no >= 100 &&
-        yes * quantity <= 1000 && no * quantity <= 1000 && (winner === "yes" || winner === "no"))) return null;
-  const a = [1000, 0, 0], b = [1000, 0, 0], steps = [];
-  let locked = 0, backing = 0, vault = 2000;
-  const keep = name => steps.push({ name, a: [...a], b: [...b], locked, backing, vault });
-  keep("deposits");
-  a[0] -= yes * quantity; b[0] -= no * quantity; locked = (yes + no) * quantity;
-  keep("orders");
-  const leftover = (yes + no - 100) * quantity;
-  (bug ? a : b)[0] += leftover;          // the NO order is the newer one, so NO should get it
-  a[1] = quantity; b[2] = quantity; locked = 0; backing = 100 * quantity;
-  keep("matched");
-  keep("resolved");
-  const won = winner === "yes" ? a : b;
-  won[0] += backing; won[1] = 0; won[2] = 0; backing = 0;
-  keep("redeemed");
-  vault -= a[0] + b[0]; a[0] = 0; b[0] = 0;
-  keep("withdrawn");
-  return steps;
+// The casino's rules from HOUSE.md, as pure functions. tests/test_house_page.py compares them with the model
+// in tests/compare_house.py. Every operation returns a new state, or {err} and changes nothing.
+// `careless` differs in one thing: the cash-out has no limit check.
+// The proved program counts in 64 bits. Here every number is a whole number up to MOST, and limit plus
+// stakes must stay within MOST, so that JavaScript's numbers stay exact.
+const MOST = 1000000000;
+const whole = (...xs) => xs.every(x => Number.isInteger(x) && x >= 0 && x <= MOST);
+
+function house(limit, count) {
+  if (!whole(limit, count) || count > 100) return null;
+  return { limit, taken: 0, paid: 0, markets: Array(count).fill("open"), bets: [] };
 }
+
+// yes, no and stakes over the unpaid bets of one market.
+function sums(h, market) {
+  const s = { yes: 0, no: 0, stakes: 0 };
+  for (const b of h.bets) if (b.live && b.market === market) { s[b.side] += b.payout; s.stakes += b.stake; }
+  return s;
+}
+
+// The most that a market can still cost. Cancelling pays every stake back, so it is a third way to end.
+function due(status, s) {
+  if (status === "won-yes") return s.yes;
+  if (status === "won-no") return s.no;
+  if (status === "canceled") return s.stakes;
+  return Math.max(s.yes, s.no, s.stakes);
+}
+
+const atRisk = h => h.markets.reduce((total, status, i) => total + due(status, sums(h, i)), 0);
+// The most the casino can still end up losing. Below zero means it gains whatever happens.
+const worstLoss = h => h.paid + atRisk(h) - h.taken;
+const covered = h => h.paid + atRisk(h) <= h.limit + h.taken;
+const closeBet = (h, id) => h.bets.map((b, i) => i === id ? { ...b, live: false } : b);
+
+function place(h, owner, market, side, stake, payout) {
+  if (!whole(owner, market, stake, payout) || (side !== "yes" && side !== "no")) return { err: "BadNumber" };
+  if (market >= h.markets.length) return { err: "NoSuchMarket" };
+  if (h.markets[market] !== "open") return { err: "NotOpen" };
+  if (h.limit + h.taken + stake > MOST) return { err: "TakenFull" };
+  const next = { ...h, taken: h.taken + stake, bets: [...h.bets, { owner, market, side, stake, payout, live: true }] };
+  if (!covered(next)) return { err: "OverLimit", would: worstLoss(next) };
+  return { state: next, id: h.bets.length };
+}
+
+function cashOut(h, id, amount, careless) {
+  if (!whole(id, amount)) return { err: "BadNumber" };
+  if (id >= h.bets.length) return { err: "NoSuchBet" };
+  const bet = h.bets[id];
+  if (!bet.live) return { err: "BetClosed" };
+  if (h.markets[bet.market] !== "open") return { err: "NotOpen" };
+  const next = { ...h, paid: h.paid + amount, bets: closeBet(h, id) };
+  if (!careless && !covered(next)) return { err: "OverLimit", would: worstLoss(next) };
+  return { state: next, amount };
+}
+
+function end(h, market, status) {
+  if (!whole(market)) return { err: "BadNumber" };
+  if (market >= h.markets.length) return { err: "NoSuchMarket" };
+  if (h.markets[market] !== "open") return { err: "NotOpen" };
+  return { state: { ...h, markets: h.markets.map((s, i) => i === market ? status : s) } };
+}
+const resolve = (h, market, winner) => winner === "yes" || winner === "no" ? end(h, market, "won-" + winner) : { err: "BadNumber" };
+const cancel = (h, market) => end(h, market, "canceled");
+
+function claim(h, id) {
+  if (!whole(id)) return { err: "BadNumber" };
+  if (id >= h.bets.length) return { err: "NoSuchBet" };
+  const bet = h.bets[id];
+  if (!bet.live) return { err: "BetClosed" };
+  const status = h.markets[bet.market];
+  if (status === "open") return { err: "StillOpen" };
+  if (status !== "canceled" && status !== "won-" + bet.side) return { err: "NothingToClaim" };
+  const amount = status === "canceled" ? bet.stake : bet.payout;
+  return { state: { ...h, paid: h.paid + amount, bets: closeBet(h, id) }, amount };
+}
+
+// A history of moves, played from an empty market. A cash-out or claim names its bet by the place in the
+// history where that bet was made, so the same moves can be replayed under the other rules.
+// A move on a bet that was refused under these rules is skipped (its result is null).
+function play(limit, moves, careless) {
+  let h = house(limit, 1);
+  const ids = [], results = moves.map(([op, a, b, c], i) => {
+    let r;
+    if (op === "place") r = place(h, 0, 0, a, b, c);
+    else if (op === "resolve") r = resolve(h, 0, a);
+    else if (op === "cancel") r = cancel(h, 0);
+    else if (ids[a] === undefined) return null;
+    else r = op === "cash" ? cashOut(h, ids[a], b, careless) : claim(h, ids[a]);
+    if (!r.err) { h = r.state; if (op === "place") ids[i] = r.id; }
+    return r;
+  });
+  return { h, ids, results };
+}
+
+// The guided path, and how many of its moves each step has made.
+const GUIDE = [["place", "no", 281, 500], ["place", "yes", 500, 1000], ["cash", 0, 160], ["resolve", "yes"], ["claim", 1]];
+const CUTS = [0, 1, 2, 3, 5];
 </script>
 <script>
 "use strict";
-const BUGS = [{"kind":"library","run":"match_surplus_to_older","name":"wrong person paid","say":"The left-over coins go to the wrong trader.","err":"error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold"},{"kind":"library","run":"match_lose_surplus","name":"coins vanish","say":"The left-over coins are never paid back.","err":"error: module `Rattle.settle.crate.needs` has no `match_orders-overflow_add-free-goal` that can be named from here (names in it that begin alike: `match_orders-overflow_add-backing-goal`, `match_orders-overflow_add-no-goal`, `match_orders-overflow_add-price-goal`, `match_orders-overflow_add-refund-goal`, `match_orders-overflow_add-yes-goal`, `match_orders-overflow_mul-backing-goal`, `match_orders-overflow_mul-refund-goal`, `match_orders-overflow_sub-refund-goal`)"},{"kind":"library","run":"cancel_twice","name":"cancel twice","say":"A cancelled order stays open, so it can be refunded again.","err":"error: `cancel` has goals that its tactic doesn't prove"},{"kind":"library","run":"redeem_twice","name":"redeem twice","say":"Winning shares survive the payout, so they can be cashed again.","err":"error: `redeem` has goals that its tactic doesn't prove"},{"kind":"library","run":"resolve_always_yes","name":"YES always wins","say":"The market says YES, whatever the real answer.","err":"error: `resolve` has goals that its tactic doesn't prove"},{"kind":"library","run":"withdraw_no_debit","name":"free withdrawal","say":"You take coins out and your balance doesn’t drop.","err":"error: `withdraw` has goals that its tactic doesn't prove"},{"kind":"library","run":"deposit_to_account_0","name":"deposit to account 0","say":"Every deposit is credited to account 0.","err":"error: `deposit` has goals that its tactic doesn't prove"},{"kind":"library","run":"place_wrong_owner","name":"order to account 0","say":"Every order is filed under account 0.","err":"error: `place` has goals that its tactic doesn't prove"},{"kind":"demo","run":"payout_to_loser","name":"pay the loser","say":"The program tries to pay the loser instead of the winner.","err":"error: `redeem_winner` has goals that its tactic doesn't prove"},{"kind":"demo","run":"hidden_locked_coins","name":"hidden coins","say":"The report leaves out one order’s locked coins.","err":"error: module `Rattle.market_demo.crate.needs` has no `read_snapshot-overflow_add-result-goal` that can be named from here (names in it that begin alike: `read_snapshot-overflow_mul-result-goal`, `read_snapshot-at-overflow_mul-result`, `read_snapshot-at-returns`, `read_snapshot-known-0`, `read_snapshot-known-1`, `read_snapshot-lemma`, `read_snapshot-needs`, `read_snapshot-returns-goal`). Further on in this line, not found: `read_snapshot-overflow_mul-result-2-goal` (did you mean `read_snapshot-overflow_mul-result-goal`?)"},{"kind":"demo","run":"wrong_winner","name":"ignore winner","say":"The program resolves YES, whoever actually won.","err":"error: `resolve_market` has goals that its tactic doesn't prove"},{"kind":"demo","run":"one_share_filled","name":"one share only","say":"The program fills one share instead of the whole order.","err":"error: as printed, the two types first differ where one has `known.args.quantity` (expected), right after `… {orders = refill (refill known.borrow-match_orders.new.orders 0`, and the other has `1` (found)"},{"kind":"demo","run":"coin_left_behind","name":"extra coin","say":"One person deposits 1001 coins instead of 1000.","err":"error: `deposits` has goals that its tactic doesn't prove"},{"kind":"demo","run":"swapped_balances","name":"wrong balance","say":"The report shows one person’s balance twice.","err":"error: `read_snapshot` has goals that its tactic doesn't prove"},{"kind":"demo","run":"accepts_bad_prices","name":"bad prices","say":"Prices adding to only 99 get through.","err":"error: `valid_arguments` has goals that its tactic doesn't prove"}];
-const $ = (s, el = document) => el.querySelector(s);
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const STEPS = ["Deposit", "Bid", "Match", "Pay out", "Withdraw"], SNAP = [0, 1, 2, 4, 5];
-const state = { y: 60, n: 45, q: 10, w: "yes", bug: false, step: 0 };
-const sides = [$("#A"), $("#B")], pot = $("#pot");
-for (const el of [...sides, pot]) $(".tray", el).innerHTML = '<i class="coin"><b></b></i>'.repeat(40);
+const $ = s => document.querySelector(s);
+const TYPED = 1000000;   // the largest number the form takes
+const MOSTBETS = 20;
+const state = { careless: true, free: false, step: 0, limit: 300, moves: [], drafts: {} };
+const n = x => x.toLocaleString("en-US");
+const up = s => s.toUpperCase();
+const moves = () => state.free ? state.moves : GUIDE.slice(0, CUTS[state.step]);
+const game = () => play(state.limit, moves(), state.careless);
 
-// 40 discs of 50 coins. `red` of the amount is the left-over; a part disc is a slice.
-function fill(el, amount, red, dark) {
-  const discs = $(".tray", el).children, gold = amount - red, base = dark ? "#17130f" : "#e8ac28";
-  for (let i = 0; i < discs.length; i++) {
-    const lo = i * 50, t = Math.max(0, Math.min(50, amount - lo)), g = Math.max(0, Math.min(50, gold - lo)), d = discs[i];
-    d.classList.toggle("on", t > 0);
-    d.classList.toggle("dark", !!dark);
-    d.classList.toggle("hot", t > g && red <= 200);
-    d.firstChild.style.background = t ? `conic-gradient(${base} 0 ${g * 2}%,#df381c 0 ${t * 2}%,transparent 0)` : "none";
+// What to say about one move: [title, text, refused].
+function tell(move, r, g) {
+  const [op, a, b, c] = move, h = g.h, over = worstLoss(h) - h.limit;
+  if (!r) return ["Skipped", "That bet was never made under these rules.", true];
+  if (r.err) {
+    let why = {
+      NotOpen: "The market has already ended.",
+      BetClosed: "That bet is already paid out.",
+      StillOpen: "The market is still open. Claim after it ends.",
+      NothingToClaim: "This bet lost, so there is nothing to claim.",
+      TakenFull: "The stakes would pass the largest total this page can count.",
+    }[r.err] || "That is not a move this casino knows.";
+    if (r.err === "OverLimit") why = op === "cash"
+      ? `Paying ${n(b)} now could make the casino lose ${n(r.would)}. The limit is ${n(h.limit)}. The bet stays open.`
+      : `With this bet the casino could lose ${n(r.would)}. The limit is ${n(h.limit)}. Nothing changed.`;
+    return ["Refused", why, true];
   }
+  let title = "Done", text;
+  if (op === "place") { title = "Bet taken"; text = `${up(a)}: ${n(b)} in, ${n(c)} back if ${up(a)} wins.`; }
+  else if (op === "cash") { title = "Cashed out"; text = `The casino paid ${n(b)} and closed that bet.`; }
+  else if (op === "resolve") { title = `${up(a)} wins`; text = "Winning bets can now be claimed."; }
+  else if (op === "cancel") { title = "Market cancelled"; text = "Each open bet can claim its stake back."; }
+  else { title = "Paid"; text = `The claim paid ${n(r.amount)}.`; }
+  if (over > 0) return ["Limit broken", `${text} The casino is now ${n(over)} over its limit.`, true];
+  return [title, text, false];
 }
 
-function view() {
-  const run = market(state.y, state.n, state.q, state.w, state.bug), fair = market(state.y, state.n, state.q, state.w, false);
-  const s = run[SNAP[state.step]], f = fair[SNAP[state.step]], paid = run[4];
-  const out = state.step === 4, leftover = (state.y + state.n - 100) * state.q;
-  const people = [s.a, s.b].map((p, i) => {
-    const key = i ? "b" : "a";
-    return { coins: out ? paid[key][0] : p[0], should: out ? fair[4][key][0] : f[key][0], yes: p[1], no: p[2],
-             red: state.step >= 2 && (state.bug ? i === 0 : i === 1) ? leftover : 0 };
-  });
-  return { s, people, out, leftover };
-}
-
-function caption(v) {
-  const { y, n, q, w, bug } = state, L = v.leftover, sum = `${y} + ${n} = ${y + n}.`;
+function guided(g) {
+  const c = state.careless, loss = n(worstLoss(g.h)), limit = n(g.h.limit);
   return [
-    "Two people put in 1000 coins each.",
-    `YES offers ${y} a share, then NO offers ${n}. ${q} share${q > 1 ? "s" : ""} each.`,
-    !L ? `${sum} Exactly a pair’s price, so nothing is left over.` + (bug ? " The bug has nothing to move." : "")
-       : bug ? `${sum} A pair needs 100. The ${L} left over goes to YES. It was NO’s money.`
-             : `${sum} A pair needs 100. The ${L} left over goes back to NO, who bid later.`,
-    `${w.toUpperCase()} wins. Each winning share pays 100.`,
-    bug && L ? "Both take their coins out. The wrong amounts leave with them." : "Both take their coins out."
+    [c ? "You may lose 300" : "Same casino, proved rules", "The casino takes the other side of every bet. A bettor wants NO.", false],
+    ["Bet taken", "NO pays in 281 and gets 500 if NO wins. At worst the casino loses 219.", false],
+    ["Bet taken", "YES pays in 500 and gets 1,000 if YES wins. Only one side can win, so the worst case is still 219.", false],
+    c ? ["Limit broken", `The cash-out of 160 went through. Nobody checked the limit, and the casino can now lose ${loss}.`, true]
+      : ["Refused", "Paying 160 now could make the casino lose 379. The limit is 300. The NO bet stays open.", true],
+    c ? [`It lost ${loss}`, `YES won and was paid 1,000. The limit was ${limit}. You broke it.`, true]
+      : ["The limit held", `YES won and got the full 1,000. The casino lost ${loss}, inside its limit of ${limit}.`, false],
   ][state.step];
 }
 
-function paint(v) {
-  v.people.forEach((p, i) => {
-    const el = sides[i], wrong = p.coins !== p.should;
-    fill(el, p.coins, Math.min(p.red, p.coins));
-    el.classList.toggle("bad", wrong);
-    $(".tray", el).classList.toggle("out", v.out);
-    $(".num strong", el).textContent = p.coins;
-    $(".num span", el).textContent = v.out ? "taken out" : "coins";
-    $(".shares", el).textContent = p.yes ? `${p.yes} YES` : p.no ? `${p.no} NO` : "";
-    $(".should", el).textContent = `should be ${p.should}`;
+const NEXT = ["Bet 281 on NO to get 500", "Bet 500 on YES to get 1,000", "Cash out the NO bet for 160", "YES wins: pay the winner"];
+
+function betList(g) {
+  const list = $("#bets"), h = g.h, all = moves();
+  list.textContent = "";
+  g.ids.forEach((id, ref) => {
+    if (id === undefined) return;
+    const bet = h.bets[id], status = h.markets[0], li = list.appendChild(document.createElement("li"));
+    li.dataset.k = "bet-" + ref;
+    li.tabIndex = -1;
+    let tag = "open", cls = "";
+    all.forEach((m, i) => {
+      const r = g.results[i];
+      if (!r || m[1] !== ref || (m[0] !== "cash" && m[0] !== "claim")) return;
+      if (!r.err) { tag = m[0] === "cash" ? `cashed out ${n(r.amount)}` : `paid ${n(r.amount)}`; cls = "done"; }
+      else if (bet.live && m[0] === "cash" && status === "open") { tag = "cash-out refused"; cls = "no"; }
+    });
+    if (bet.live && status !== "open") {
+      if (status === "canceled") { tag = "stake to claim"; cls = ""; }
+      else if (status === "won-" + bet.side) { tag = "won, not claimed"; cls = ""; }
+      else { tag = "lost"; cls = "no"; }
+    }
+    li.innerHTML = '<div class="t"><p><b></b><small></small></p><span class="tag"></span></div>';
+    li.querySelector("b").textContent = `${up(bet.side)} bet ${id + 1}`;
+    li.querySelector("small").textContent = `${n(bet.stake)} in, ${n(bet.payout)} if ${up(bet.side)} wins`;
+    const t = li.querySelector(".tag");
+    t.textContent = tag;
+    if (cls) t.classList.add(cls);
+    if (!state.free || !bet.live) return;
+    const row = li.appendChild(document.createElement("div"));
+    row.className = "doit";
+    if (status === "open") {
+      const label = row.appendChild(document.createElement("label")), input = row.appendChild(document.createElement("input"));
+      label.textContent = "Cash out for";
+      label.htmlFor = input.id = "cash" + ref;
+      input.className = "field";
+      input.inputMode = "numeric";
+      input.autocomplete = "off";
+      input.dataset.k = "amount-" + ref;
+      input.value = state.drafts[ref] ?? String(bet.stake);
+      input.oninput = () => state.drafts[ref] = input.value;
+      const go = () => { const x = number(input.value); if (x !== null) act(["cash", ref, x]); };
+      input.onkeydown = e => { if (e.key === "Enter") go(); };
+      button(row, "Cash out", "cash-" + ref, go, `Cash out ${up(bet.side)} bet ${id + 1}`);
+    } else {
+      button(row, "Claim", "claim-" + ref, () => act(["claim", ref]), `Claim ${up(bet.side)} bet ${id + 1}`);
+    }
   });
-  const held = v.s.locked || v.s.backing;
-  fill(pot, held, 0, !!v.s.backing);
-  $("p span", pot).textContent = v.s.locked ? "locked in bids" : v.s.backing ? "held for the winner" : "on the table";
-  $("p strong", pot).textContent = held;
-  $("#where").textContent = v.out ? "all taken out" : "in the market";
-  $("#cap").textContent = caption(v);
 }
 
-let timer = 0;
-function fly(from, to, amount, red) {
-  const layer = $("#fly"), box = layer.getBoundingClientRect();
-  const mid = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - box.left - 9, r.top + r.height / 2 - box.top - 9]; };
-  const [x0, y0] = mid(from), [x1, y1] = mid(to), count = Math.min(12, Math.ceil(amount / 50));
-  for (let i = 0; i < count; i++) {
-    const c = layer.appendChild(document.createElement("i")), dx = (i % 4 - 1.5) * 14;
-    if (red) c.className = "r";
-    c.animate([
-      { transform: `translate(${x0 + dx}px,${y0}px)`, opacity: 1 },
-      { transform: `translate(${(x0 + x1) / 2 + dx}px,${Math.min(y0, y1) - 26}px) scale(1.25)`, opacity: 1, offset: .5 },
-      { transform: `translate(${x1 + dx}px,${y1}px)`, opacity: 1 }
-    ], { duration: 560, delay: i * 35, easing: "cubic-bezier(.4,0,.3,1)", fill: "both" }).onfinish = () => c.remove();
+function button(row, text, key, onclick, name) {
+  const b = row.appendChild(document.createElement("button"));
+  b.type = "button"; b.className = "btn"; b.textContent = text; b.dataset.k = key; b.onclick = onclick;
+  b.setAttribute("aria-label", name);
+}
+
+function meter(h) {
+  const worst = Math.max(0, worstLoss(h)), top = Math.max(h.limit * 1.5, worst * 1.12, 1);
+  const at = x => 100 * x / top;
+  $("#fill").style.width = at(Math.min(worst, h.limit)) + "%";
+  $("#extra").style.left = at(h.limit) + "%";
+  $("#extra").style.width = at(Math.max(0, worst - h.limit)) + "%";
+  const line = $("#line"), pos = at(h.limit);
+  line.style.left = pos + "%";
+  line.style.setProperty("--shift", pos < 10 ? "-4px" : pos > 90 ? "calc(-100% + 4px)" : "-50%");
+  line.firstChild.textContent = "limit";
+}
+
+// message: [title, text, refused] to use instead of the usual one.
+function render(message) {
+  const g = game(), h = g.h, worst = worstLoss(h), over = worst > h.limit, ended = h.markets[0] !== "open";
+  const at = document.activeElement?.dataset?.k;
+  $("#score").classList.toggle("over", over);
+  $("#label").textContent = ended ? "The casino loses" : "The casino could lose";
+  $("#loss").textContent = n(Math.max(0, worst));
+  $("#limtext").textContent = "limit " + n(h.limit);
+  $("#chip").textContent = over ? `✕ over by ${n(worst - h.limit)}` : "✓ within limit";
+  $("#sum").textContent = `paid ${n(h.paid)} + may still owe ${n(atRisk(h))} − took in ${n(h.taken)} = ${worst < 0 ? "−" + n(-worst) + ", a gain" : n(worst)}`;
+  meter(h);
+
+  const last = moves().length - 1;
+  const [title, text, bad] = message || (!state.free ? guided(g)
+    : last < 0 ? ["Open for bets", "Place a bet on YES or NO, with any stake and payout.", false]
+    : tell(moves()[last], g.results[last], g));
+  const cap = $("#cap");
+  cap.className = bad ? "bad" : "";
+  cap.innerHTML = "<strong></strong><span></span>";
+  cap.firstChild.textContent = title;
+  cap.lastChild.textContent = text;
+
+  $("#board").classList.toggle("in-free", state.free);
+  $("#guide").hidden = state.free;
+  $("#free").hidden = !state.free;
+  if (!state.free) {
+    const done = state.step === 4;
+    $("#next").textContent = !done ? NEXT[state.step] : state.careless ? "Same cash-out, proved rules" : "Now play your own market";
+    $("#other").hidden = !done;
+    $("#other").textContent = state.careless ? "Play your own market" : "Start again";
+    $("#note").hidden = state.step < 3;
+    $("#note").textContent = state.careless
+      ? "Rattle refuses to build our casino with this gap. This page runs it in JavaScript so that you can see it."
+      : "Here the running code says no. Separately, Rattle refuses to build the version without this check.";
+    $("#stepno").textContent = done ? "Done" : `Step ${state.step + 1} of 4`;
+    $("#back").disabled = !state.step;
+    $("#back").hidden = !state.step;
+  } else {
+    $("#limit").disabled = h.bets.length > 0 || ended;
+    $("#placebox").hidden = ended;
+    $("#endbox").hidden = ended;
   }
-}
-
-// before: the view we are leaving, when the change is worth showing as moving coins.
-function render(before) {
-  clearTimeout(timer);
-  $("#fly").textContent = "";
-  const v = view(), [A, B] = sides.map(el => $(".tray", el)), P = $(".tray", pot);
-  $("#proof").textContent = state.bug ? "✕ proof: refused" : "✓ proof: accepted";
-  $("#proof").classList.toggle("no", state.bug);
-  $("#bug").setAttribute("aria-checked", state.bug);
-  $("#back").disabled = !state.step;
-  $("#next").textContent = state.step < 4 ? `Next: ${STEPS[state.step + 1]} →` : "Start again ↺";
-  document.querySelectorAll(".steps button").forEach((b, i) => i === state.step ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
-  const flights = [];
-  if (before && !calm.matches) {
-    const to = state.step, from = before.step, L = v.leftover;
-    if (from === -1) flights.push([$("#total"), A, 1000], [$("#total"), B, 1000]);
-    else if (from === 0 && to === 1) flights.push([A, P, state.y * state.q], [B, P, state.n * state.q]);
-    else if (from === 1 && to === 2 && L) flights.push([P, state.bug ? A : B, L, true]);
-    else if (from === 2 && to === 3) flights.push([P, state.w === "yes" ? A : B, 100 * state.q]);
-    else if (from === to && to >= 2 && to < 4 && before.bug !== state.bug && L) flights.push(state.bug ? [B, A, L, true] : [A, B, L, true]);
+  if (state.free) $("#endbox").before($("#bets"));
+  else $("#free").before($("#bets"));
+  betList(g);
+  if (at) {
+    const next = document.querySelector(`[data-k="${at}"]`) || document.querySelector(`[data-k="bet-${at.split("-")[1]}"]`);
+    next?.focus({ preventScroll: true });
   }
-  paint(v);
-  flights.forEach(f => fly(...f));
-  $("#say").textContent = `${STEPS[state.step]}. ${caption(v)} YES buyer ${v.people[0].coins} coins, NO buyer ${v.people[1].coins}. ` +
-    v.people.map((p, i) => p.coins === p.should ? "" : `${i ? "NO" : "YES"} buyer should have ${p.should}. `).join("") +
-    `All coins 2000. Coin count OK. Proof ${state.bug ? "refused" : "accepted"}.`;
+  $("#say").textContent = `${title}. ${text} ${ended ? "The casino loses" : "The casino could lose"} ${n(Math.max(0, worst))}. Limit ${n(h.limit)}.`;
 }
-function go(step) { const before = { ...state }; state.step = step; render(before); }
 
-$("#next").onclick = () => state.step < 4 ? go(state.step + 1) : go(0);
-$("#back").onclick = () => { state.step--; render(); };
-STEPS.forEach((name, i) => {
-  const b = $(".steps").appendChild(document.createElement("li")).appendChild(document.createElement("button"));
-  b.type = "button"; b.textContent = name; b.onclick = () => go(i);
-});
-$("#bug").onclick = () => {
-  state.bug = !state.bug;
-  if (state.bug && state.step < 2) { state.step = 1; render(); go(2); }   // jump to where the bug shows
-  else render({ ...state, bug: !state.bug });
-};
+function number(text) {
+  const t = text.trim().replace(/,/g, "");
+  if (/^\d+$/.test(t) && +t <= TYPED) return +t;
+  render(["Refused", `Type a whole number from 0 to ${n(TYPED)}.`, true]);
+  return null;
+}
 
-const inputs = { y: $("#y"), n: $("#n"), q: $("#q") };
-function settings(changed) {
-  if (changed) state[changed] = +inputs[changed].value;
-  if (state.y + state.n < 100) state[changed === "n" ? "y" : "n"] = 100 - state[changed];
-  const most = Math.floor(1000 / Math.max(state.y, state.n));
-  state.q = Math.min(state.q, most);
-  inputs.q.max = most;
-  for (const k in inputs) { inputs[k].value = state[k]; inputs[k].nextElementSibling.value = state[k]; }
-  const L = (state.y + state.n - 100) * state.q;
-  $("#left").textContent = L ? `Left over: (${state.y} + ${state.n} − 100) × ${state.q} = ${L} coins. Prices must add to 100 or more.`
-    : "Left over: 0. The prices add to exactly 100, so the bug moves nothing. The proof still refuses it, because it covers every input.";
+function act(move) {
+  state.moves.push(move);
   render();
 }
-for (const k in inputs) inputs[k].oninput = () => settings(k);
-document.querySelectorAll("[name=w]").forEach(r => r.onchange = () => { state.w = r.value; render(); });
 
-BUGS.forEach((bug, i) => {
-  const label = $("#p-" + bug.kind).appendChild(document.createElement("label"));
-  label.innerHTML = '<input type="radio" name="bug"><span></span>';
-  label.lastChild.textContent = bug.name;
-  const card = $("#cards").appendChild(document.createElement("div"));
-  card.className = "card";
-  card.innerHTML = '<p></p><code tabindex="0"></code><div class="end">✕ build refused</div>';
-  card.children[0].textContent = bug.say;
-  card.children[1].textContent = bug.err;
-  const pick = () => document.querySelectorAll(".card").forEach(c => c.classList.toggle("sel", c === card));
-  label.firstChild.onchange = pick;
-  if (!i) { label.firstChild.checked = true; pick(); }
+function toFree() {
+  Object.assign(state, { free: true, limit: 300, moves: [], drafts: {} });
+  $("#limit").value = "300";
+  render();
+  $("#freehead").focus({ preventScroll: true });
+  $("#board").scrollIntoView();
+}
+function toGuide(step) {
+  Object.assign(state, { free: false, step, limit: 300 });
+  render();
+}
+function setRules(careless) {
+  state.careless = careless;
+  document.querySelector(`[name=rules][value=${careless ? "careless" : "proved"}]`).checked = true;
+}
+
+$("#next").onclick = () => {
+  if (state.step < 4) toGuide(state.step + 1);
+  else if (state.careless) { setRules(false); toGuide(2); }
+  else toFree();
+};
+$("#other").onclick = () => state.careless ? toFree() : (setRules(true), toGuide(0), $("#next").focus());
+$("#back").onclick = () => { toGuide(state.step - 1); if (!state.step) $("#next").focus(); };
+$("#skip").onclick = toFree;
+$("#replay").onclick = () => { toGuide(0); $("#next").focus({ preventScroll: true }); $("#board").scrollIntoView(); };
+$("#fresh").onclick = () => { state.moves = []; state.drafts = {}; render(); };
+
+document.querySelectorAll("[name=rules]").forEach(radio => radio.onchange = () => {
+  setRules(radio.value === "careless");
+  if (!state.free || !state.moves.length) return render();
+  const g = game(), last = state.moves.length - 1, said = tell(state.moves[last], g.results[last], g);
+  render(["Same moves, other rules", `Your moves were played again from the start. The last one: ${said[1]}`, said[2]]);
 });
 
-settings();
-document.fonts.ready.then(() => render({ ...state, step: -1 }));
+$("#limit").onchange = () => {
+  const x = number($("#limit").value);
+  if (x === null) return;
+  state.limit = x;
+  state.moves = [];
+  render(["Limit set", `The casino may now lose ${n(x)} at most.`, false]);
+};
+$("#limit").onkeydown = e => { if (e.key === "Enter") $("#limit").onchange(); };
+
+function placeBet() {
+  if (game().h.bets.length >= MOSTBETS) return render(["Refused", `This page shows at most ${MOSTBETS} bets. Start a new market.`, true]);
+  const stake = number($("#stake").value);
+  if (stake === null) return;
+  const payout = number($("#payout").value);
+  if (payout === null) return;
+  act(["place", document.querySelector("[name=side]:checked").value, stake, payout]);
+}
+$("#place").onclick = placeBet;
+$("#stake").onkeydown = $("#payout").onkeydown = e => { if (e.key === "Enter") placeBet(); };
+document.querySelectorAll("[data-end]").forEach(b => b.onclick = () => {
+  act(b.dataset.end === "cancel" ? ["cancel"] : ["resolve", b.dataset.end]);
+  (document.querySelector("[data-k^=claim-]") || $("#freehead")).focus();
+});
+
+render();
 </script>
 </body>
 </html>

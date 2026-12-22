@@ -1,0 +1,5 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+-- Only the goals that Rattle asks of any program that may not panic. Nothing here is about what it prints.
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic

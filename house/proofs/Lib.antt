@@ -1,0 +1,609 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from RattleGenerated.Prelude use
+    List, None, Some, [], inl, inr, length, ℕ, ◌+◌, ◌++◌, ◌-◌, ◌<◌, ◌≡◌, ◌≤◌, ◌∷◌, cond, false, leb, max, true
+from Rattle.core.specs.Lemmas.Auto use with_elements
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound
+from Rattle.conserve.specs.Lemmas.Total use total-append, total-set
+from Rattle.house.crate.needs use
+    cash_out-invariant_of-house-goal, cash_out-overflow_sub-limit-3-goal, cash_out-overflow_sub-others-goal,
+    cash_out-removed-after-requires-clause-no-goal, cash_out-removed-after-requires-clause-stakes-goal,
+    cash_out-removed-after-requires-clause-yes-goal, cash_out-returns-clause-done-goal,
+    cash_out-returns-clause-refused-goal, cash_out-returns-then-amount-limit-clause-refused-goal,
+    claim-invariant_of-house-goal, claim-overflow_add-paid-goal, claim-overflow_sub-at_risk-goal,
+    claim-removed-after-requires-clause-no-goal, claim-removed-after-requires-clause-stakes-goal,
+    claim-removed-after-requires-clause-yes-goal, claim-returns-clause-done-goal,
+    end-invariant_of-house-goal, end-overflow_sub-at_risk-goal, end-returns-clause-done-goal,
+    new-invariant_of-result-goal, place-invariant_of-house-goal, place-overflow_sub-others-goal,
+     place-added-after-requires-clause-stakes-goal, place-overflow_sub-room-3-goal,
+    place-returns-clause-done-goal, place-returns-clause-refused-goal,
+    place-returns-then-payout-room-clause-refused-goal
+from Rattle.house.crate.proofs.Book use
+    accepted, bet-read, cash-check, due-changed, due-covered, ended-smaller, fresh-due, fresh-listed,
+    fresh-summed, listed-closed, listed-ended, listed-placed, market-read, open-covers, open-due, open-within,
+    paid-canceled, paid-won, parts-covered, place-check, rejected, removed-smaller, summed-closed,
+    summed-ended, summed-placed
+from Rattle.house.specs use
+    added, closed, due, empty_market, max_u64, owed, payable, same_side, on_no, on_yes, market_at, removed, total_due, with_added
+from Rattle.house.types use Bet, Canceled, Error, Market, No, Open, OverLimit, Side, Status, Won, Yes
+from native.List use get_elem?, get_elem?-eq-none, length-set, replicate, set
+from std.Path use ap, refl, sym, ◌∙◌
+
+pub mod Book
+
+pub ruleset default_tactic = (with_elements, get_elem?-eq-none)
+
+pub new-invariant_of-result {𝓁} : new-invariant_of-result-goal {𝓁}
+new-invariant_of-result known =
+  let count = known.args.count in
+  let fresh : known.from_elem.result ≡ replicate count empty_market = grind (with_elements) in
+  let none : known.new.result ≡ [] = grind_qf in
+  record {
+    listed = rw none (fresh-listed known.from_elem.result);
+    summed = rw (fresh, none) (fresh-summed count);
+    tallied = rw fresh (sym (fresh-due count));
+    covered = rw fresh (omega (fresh-due count));
+    counted = rw none refl;
+    fits = omega (known.ranges.limit);
+  }
+
+pub place-overflow_sub-others {𝓁} : place-overflow_sub-others-goal {𝓁}
+place-overflow_sub-others known =
+  let markets = known.args.house.old.markets in
+  let before : Market = known.element-value.value in
+  let found : get_elem? markets known.args.market ≡ Some before = grind_qf in
+  omega (due-covered markets known.args.market found, known.due.ensures.value,
+    known.ranges.house-invariant.tallied)
+
+pub place-overflow_sub-room-3 {𝓁} : place-overflow_sub-room-3-goal {𝓁}
+place-overflow_sub-room-3 known =
+  let markets = known.args.house.old.markets in
+  let before : Market = known.element-value.value in
+  let found : get_elem? markets known.args.market ≡ Some before = grind_qf in
+  let still : before.status ≡ Open = grind_qf in
+  let covers = open-covers before still in
+  elim known.match-side.branch [
+    | inl way ↦ omega (way.on_side-is, covers.0, due-covered markets known.args.market found,
+        known.due.ensures.value, known.others.is, known.room.is,
+        known.ranges.house-invariant.tallied, known.ranges.house-invariant.covered)
+    | inr way ↦ omega (way.on_side-is, covers.1, due-covered markets known.args.market found,
+        known.due.ensures.value, known.others.is, known.room.is,
+        known.ranges.house-invariant.tallied, known.ranges.house-invariant.covered)
+  ]
+
+-- The stakes fit because of `covered`, so the code needs no check of them.
+pub place-added-after-requires-clause-stakes {𝓁} : place-added-after-requires-clause-stakes-goal {𝓁}
+place-added-after-requires-clause-stakes known =
+  let markets = known.args.house.old.markets in
+  let before : Market = known.element-value.value in
+  let found : get_elem? markets known.args.market ≡ Some before = grind_qf in
+  let still : before.status ≡ Open = grind_qf in
+  omega ((open-covers before still).2, due-covered markets known.args.market found,
+    known.ranges.house-invariant.tallied, known.ranges.house-invariant.covered,
+    known.if-stake-limit.is, known.ranges.house-invariant.fits)
+
+-- Refused: the market with the new bet would cost more than the room.
+pub place-returns-then-payout-room-clause-refused {𝓁} :
+    place-returns-then-payout-room-clause-refused-goal {𝓁}
+place-returns-then-payout-room-clause-refused known =
+  let house = known.args.house.old in
+  let markets = house.markets in
+  let m = known.args.market in
+  let side = known.args.side in
+  let stake = known.args.stake in
+  let payout = known.args.payout in
+  let before : Market = known.element-value.value in
+  let found : get_elem? markets m ≡ Some before = grind_qf in
+  let still : before.status ≡ Open = grind_qf in
+  let inside : leb (length markets) m ≡ false = grind (at_bound markets m found) in
+  let fits : house.limit + house.taken + stake ≤ max_u64 =
+    omega (known.if-stake-limit.is, known.ranges.house-invariant.fits) in
+  let after : Market = added before side stake payout in
+  let grown = open-covers after still in
+  let room : ℕ = known.room.result in
+  let big : room < max (max after.yes after.no) after.stakes =
+    elim known.match-side.branch [
+      | inl yes-way ↦
+        let yes-side : on_yes side payout ≡ payout = ap (λ s. on_yes s payout) yes-way.in-Yes.is in
+        omega (known.if-payout-room.is, yes-way.on_side-is, yes-side)
+      | inr no-way ↦
+        let no-side : on_no side payout ≡ payout = ap (λ s. on_no s payout) no-way.in-No.is in
+        omega (known.if-payout-room.is, no-way.on_side-is, no-side)
+    ] in
+  let over : house.limit + house.taken + stake < house.paid + total_due (set markets m after) =
+    omega (big, open-due after still, due-changed markets m before after found, known.due.ensures.value,
+      due-covered markets m found, known.others.is, known.room.is,
+      known.ranges.house-invariant.tallied, known.ranges.house-invariant.covered) in
+  rejected _ _ OverLimit refl
+    (place-check house m side stake payout before found still fits inside ∙ grind (over))
+
+pub place-returns-clause-refused {𝓁} : place-returns-clause-refused-goal {𝓁}
+place-returns-clause-refused known =
+  let house = known.args.house.old in
+  let markets = house.markets in
+  let m = known.args.market in
+  let side = known.args.side in
+  let stake = known.args.stake in
+  let payout = known.args.payout in
+  let before : Market = known.element-value.value in
+  let found : get_elem? markets m ≡ Some before = grind_qf in
+  let still : before.status ≡ Open = grind_qf in
+  let inside : leb (length markets) m ≡ false = grind (at_bound markets m found) in
+  let fits : house.limit + house.taken + stake ≤ max_u64 =
+    omega (known.if-stake-limit.is, known.ranges.house-invariant.fits) in
+  let after : Market = added before side stake payout in
+  let covers = open-covers before still in
+  let room : ℕ = known.room.result in
+  let sides : (after.yes ≤ room) × (after.no ≤ room) × (after.stakes ≤ room) =
+    elim known.match-side.branch [
+      | inl way ↦
+        let yes-side : on_yes side payout ≡ payout = ap (λ s. on_yes s payout) way.in-Yes.is in
+        let no-side : on_no side payout ≡ 0 = ap (λ s. on_no s payout) way.in-Yes.is in
+        ( omega (yes-side, way.on_side-is, known.if-payout-room.is, covers.0, known.due.ensures.value,
+            due-covered markets m found, known.others.is, known.room.is,
+            known.ranges.house-invariant.tallied, known.ranges.house-invariant.covered)
+        , omega (no-side, covers.1, known.due.ensures.value, due-covered markets m found,
+            known.others.is, known.room.is, known.ranges.house-invariant.tallied,
+            known.ranges.house-invariant.covered)
+        , omega (covers.2, known.due.ensures.value, due-covered markets m found,
+            known.others.is, known.room.is, known.ranges.house-invariant.tallied,
+            known.ranges.house-invariant.covered) )
+      | inr way ↦
+        let yes-side : on_yes side payout ≡ 0 = ap (λ s. on_yes s payout) way.in-No.is in
+        let no-side : on_no side payout ≡ payout = ap (λ s. on_no s payout) way.in-No.is in
+        ( omega (yes-side, covers.0, known.due.ensures.value, due-covered markets m found,
+            known.others.is, known.room.is, known.ranges.house-invariant.tallied,
+            known.ranges.house-invariant.covered)
+        , omega (no-side, way.on_side-is, known.if-payout-room.is, covers.1, known.due.ensures.value,
+            due-covered markets m found, known.others.is, known.room.is,
+            known.ranges.house-invariant.tallied, known.ranges.house-invariant.covered)
+        , omega (covers.2, known.due.ensures.value, due-covered markets m found,
+            known.others.is, known.room.is, known.ranges.house-invariant.tallied,
+            known.ranges.house-invariant.covered) )
+    ] in
+  let under : house.paid + total_due (set markets m after) ≤ house.limit + house.taken + stake =
+    omega (open-within after room still sides.0 sides.1 sides.2, due-changed markets m before after found,
+      known.due.ensures.value, due-covered markets m found, known.others.is, known.room.is,
+      known.ranges.house-invariant.tallied, known.ranges.house-invariant.covered) in
+  accepted _ _ refl (place-check house m side stake payout before found still fits inside ∙ grind (under))
+
+pub place-invariant_of-house {𝓁} : place-invariant_of-house-goal {𝓁}
+place-invariant_of-house known =
+  let house = known.args.house.old in
+  let markets = house.markets in
+  let bets = house.bets in
+  let m = known.args.market in
+  let side = known.args.side in
+  let stake = known.args.stake in
+  let payout = known.args.payout in
+  let before : Market = known.element-value.value in
+  let found : get_elem? markets m ≡ Some before = grind_qf in
+  let still : before.status ≡ Open = grind_qf in
+  let after : Market = added before side stake payout in
+  let new : Bet = record {
+    owner = known.args.owner; market = m; side = side; stake = stake; payout = payout; live = true } in
+  let markets-now : known.borrow-deref_mut.new ≡ set markets m after = grind_qf in
+  let bets-now : known.borrow-push.new ≡ bets ++ [ new ] = grind_qf in
+  let kept = known.ranges.house-invariant in
+  let fits : house.limit + house.taken + stake ≤ max_u64 =
+    omega (known.if-stake-limit.is, kept.fits) in
+  let covers = open-covers before still in
+  let room : ℕ = known.room.result in
+  let sides : (after.yes ≤ room) × (after.no ≤ room) × (after.stakes ≤ room) =
+    elim known.match-side.branch [
+      | inl way ↦
+        let yes-side : on_yes side payout ≡ payout = ap (λ s. on_yes s payout) way.in-Yes.is in
+        let no-side : on_no side payout ≡ 0 = ap (λ s. on_no s payout) way.in-Yes.is in
+        ( omega (yes-side, way.on_side-is, known.if-payout-room.is, covers.0, known.due.ensures.value,
+            due-covered markets m found, known.others.is, known.room.is, kept.tallied, kept.covered)
+        , omega (no-side, covers.1, known.due.ensures.value, due-covered markets m found,
+            known.others.is, known.room.is, kept.tallied, kept.covered)
+        , omega (covers.2, known.due.ensures.value, due-covered markets m found,
+            known.others.is, known.room.is, kept.tallied, kept.covered) )
+      | inr way ↦
+        let yes-side : on_yes side payout ≡ 0 = ap (λ s. on_yes s payout) way.in-No.is in
+        let no-side : on_no side payout ≡ payout = ap (λ s. on_no s payout) way.in-No.is in
+        ( omega (yes-side, covers.0, known.due.ensures.value, due-covered markets m found,
+            known.others.is, known.room.is, kept.tallied, kept.covered)
+        , omega (no-side, way.on_side-is, known.if-payout-room.is, covers.1, known.due.ensures.value,
+            due-covered markets m found, known.others.is, known.room.is, kept.tallied, kept.covered)
+        , omega (covers.2, known.due.ensures.value, due-covered markets m found,
+            known.others.is, known.room.is, kept.tallied, kept.covered) )
+    ] in
+  let within = open-within after room still sides.0 sides.1 sides.2 in
+  let changed = due-changed markets m before after found in
+  let made : known.added-after.result ≡ after = known.added-after.ensures.value in
+  let cost : known.due-2.result ≡ due after = known.due-2.ensures.value ∙ ap due made in
+  let inside : m < length markets = at_bound markets m found in
+  record {
+    listed = rw (markets-now, bets-now) (listed-placed markets bets new m after kept.listed inside);
+    summed = rw (markets-now, bets-now) (summed-placed markets bets new before kept.summed found refl);
+    tallied = rw markets-now (omega (cost, changed, known.due.ensures.value,
+      due-covered markets m found, known.others.is, kept.tallied));
+    covered = rw markets-now (omega (within, changed, known.due.ensures.value,
+      due-covered markets m found, known.others.is, known.room.is, kept.tallied, kept.covered));
+    counted = rw bets-now (omega (total-append (λ bet. bet.stake) bets [ new ], kept.counted));
+    fits = omega (fits);
+  }
+
+pub place-returns-clause-done {𝓁} : place-returns-clause-done-goal {𝓁}
+place-returns-clause-done known =
+  let house = known.args.house.old in
+  let markets = house.markets in
+  let m = known.args.market in
+  let side = known.args.side in
+  let stake = known.args.stake in
+  let payout = known.args.payout in
+  let before : Market = known.element-value.value in
+  let found : get_elem? markets m ≡ Some before = grind_qf in
+  let after : Market = added before side stake payout in
+  let new : Bet = record {
+    owner = known.args.owner; market = m; side = side; stake = stake; payout = payout; live = true } in
+  let markets-now : known.borrow-deref_mut.new ≡ set markets m after = grind_qf in
+  let bets-now : known.borrow-push.new ≡ house.bets ++ [ new ] = grind_qf in
+  let same : with_added markets m side stake payout ≡ set markets m after =
+    ap (λ b. set markets m (added b side stake payout)) (market-read markets m found) in
+  let made : known.added-after.result ≡ after = known.added-after.ensures.value in
+  let cost : known.due-2.result ≡ due after = known.due-2.ensures.value ∙ ap due made in
+  let tally : known.others.result + known.due-2.result ≡ total_due (set markets m after) =
+    omega (cost, due-changed markets m before after found, known.due.ensures.value,
+      due-covered markets m found, known.others.is, known.ranges.house-invariant.tallied) in
+  let next : known.len-id.result ≡ length house.bets = known.len-id.ensures.value in
+  λ id same-id.
+    let is : known.len-id.result ≡ id = cc same-id in
+    ( sym is ∙ next
+    , rw same (grind_qf only (known.end-house, markets-now, bets-now, tally)) )
+
+pub cash_out-removed-after-requires-clause-yes {𝓁} :
+    cash_out-removed-after-requires-clause-yes-goal {𝓁}
+cash_out-removed-after-requires-clause-yes known =
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? known.args.house.old.bets known.args.id ≡ Some bet = grind_qf in
+  let there : get_elem? known.args.house.old.markets bet.market ≡ Some market = grind_qf in
+  (parts-covered known.args.house.old.markets known.args.house.old.bets known.args.id bet market
+    known.ranges.house-invariant.summed found known.if-not-live.is there).0
+
+pub cash_out-removed-after-requires-clause-no {𝓁} :
+    cash_out-removed-after-requires-clause-no-goal {𝓁}
+cash_out-removed-after-requires-clause-no known =
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? known.args.house.old.bets known.args.id ≡ Some bet = grind_qf in
+  let there : get_elem? known.args.house.old.markets bet.market ≡ Some market = grind_qf in
+  (parts-covered known.args.house.old.markets known.args.house.old.bets known.args.id bet market
+    known.ranges.house-invariant.summed found known.if-not-live.is there).1
+
+pub cash_out-removed-after-requires-clause-stakes {𝓁} :
+    cash_out-removed-after-requires-clause-stakes-goal {𝓁}
+cash_out-removed-after-requires-clause-stakes known =
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? known.args.house.old.bets known.args.id ≡ Some bet = grind_qf in
+  let there : get_elem? known.args.house.old.markets bet.market ≡ Some market = grind_qf in
+  (parts-covered known.args.house.old.markets known.args.house.old.bets known.args.id bet market
+    known.ranges.house-invariant.summed found known.if-not-live.is there).2
+
+pub cash_out-overflow_sub-others {𝓁} : cash_out-overflow_sub-others-goal {𝓁}
+cash_out-overflow_sub-others known =
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let there : get_elem? known.args.house.old.markets bet.market ≡ Some market = grind_qf in
+  omega (due-covered known.args.house.old.markets bet.market there, known.due.ensures.value,
+    known.ranges.house-invariant.tallied)
+
+pub cash_out-overflow_sub-limit-3 {𝓁} : cash_out-overflow_sub-limit-3-goal {𝓁}
+cash_out-overflow_sub-limit-3 known =
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let there : get_elem? known.args.house.old.markets bet.market ≡ Some market = grind_qf in
+  let still : market.status ≡ Open = grind_qf in
+  let left : known.due-2.result ≡ due (removed market bet.side bet.stake bet.payout) =
+    known.due-2.ensures.value ∙ ap due known.removed-after.ensures.value in
+  omega (left, removed-smaller market bet.side bet.stake bet.payout still,
+    due-covered known.args.house.old.markets bet.market there, known.due.ensures.value,
+    known.others.is, known.ranges.house-invariant.tallied, known.ranges.house-invariant.covered)
+
+pub cash_out-returns-then-amount-limit-clause-refused {𝓁} :
+    cash_out-returns-then-amount-limit-clause-refused-goal {𝓁}
+cash_out-returns-then-amount-limit-clause-refused known =
+  let house = known.args.house.old in
+  let id = known.args.id in
+  let amount = known.args.amount in
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? house.bets id ≡ Some bet = grind_qf in
+  let there : get_elem? house.markets bet.market ≡ Some market = grind_qf in
+  let still : market.status ≡ Open = grind_qf in
+  let inside : leb (length house.bets) id ≡ false = grind (at_bound house.bets id found) in
+  let after : Market = removed market bet.side bet.stake bet.payout in
+  let left : known.due-2.result ≡ due after =
+    known.due-2.ensures.value ∙ ap due known.removed-after.ensures.value in
+  let over : house.limit + house.taken
+      < house.paid + amount + total_due (set house.markets bet.market after) =
+    omega (left, known.if-amount-limit.is, removed-smaller market bet.side bet.stake bet.payout still,
+      due-changed house.markets bet.market market after there,
+      due-covered house.markets bet.market there, known.due.ensures.value, known.others.is,
+      known.ranges.house-invariant.tallied, known.ranges.house-invariant.covered) in
+  rejected _ _ OverLimit refl
+    (cash-check house id amount bet market found known.if-not-live.is there still inside ∙ grind (over))
+
+pub cash_out-returns-clause-refused {𝓁} : cash_out-returns-clause-refused-goal {𝓁}
+cash_out-returns-clause-refused known =
+  let house = known.args.house.old in
+  let id = known.args.id in
+  let amount = known.args.amount in
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? house.bets id ≡ Some bet = grind_qf in
+  let there : get_elem? house.markets bet.market ≡ Some market = grind_qf in
+  let still : market.status ≡ Open = grind_qf in
+  let inside : leb (length house.bets) id ≡ false = grind (at_bound house.bets id found) in
+  let after : Market = removed market bet.side bet.stake bet.payout in
+  let left : known.due-3.result ≡ due after =
+    known.due-3.ensures.value ∙ ap due known.removed-after.ensures.value in
+  let under : house.paid + amount + total_due (set house.markets bet.market after)
+      ≤ house.limit + house.taken =
+    omega (left, known.due-2.ensures.value ∙ ap due known.removed-after.ensures.value,
+      known.if-amount-limit.is, removed-smaller market bet.side bet.stake bet.payout still,
+      due-changed house.markets bet.market market after there,
+      due-covered house.markets bet.market there, known.due.ensures.value, known.others.is,
+      known.ranges.house-invariant.tallied, known.ranges.house-invariant.covered) in
+  accepted _ _ refl
+    (cash-check house id amount bet market found known.if-not-live.is there still inside ∙ grind (under))
+
+pub cash_out-invariant_of-house {𝓁} : cash_out-invariant_of-house-goal {𝓁}
+cash_out-invariant_of-house known =
+  let house = known.args.house.old in
+  let id = known.args.id in
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? house.bets id ≡ Some bet = grind_qf in
+  let there : get_elem? house.markets bet.market ≡ Some market = grind_qf in
+  let still : market.status ≡ Open = grind_qf in
+  let after : Market = removed market bet.side bet.stake bet.payout in
+  let markets-now : known.borrow-deref_mut.new ≡ set house.markets bet.market after = grind_qf in
+  let bets-now : known.borrow-deref_mut-2.new ≡ set house.bets id (closed bet) = grind_qf in
+  let left : known.due-3.result ≡ due after =
+    known.due-3.ensures.value ∙ ap due known.removed-after.ensures.value in
+  let kept = known.ranges.house-invariant in
+  let changed = due-changed house.markets bet.market market after there in
+  record {
+    listed = rw (markets-now, bets-now)
+      (listed-closed house.markets house.bets id bet.market bet after kept.listed found);
+    summed = rw (markets-now, bets-now)
+      (summed-closed house.markets house.bets id bet market kept.summed found known.if-not-live.is there);
+    tallied = rw markets-now (omega (left, changed, known.due.ensures.value,
+      due-covered house.markets bet.market there, known.others.is, kept.tallied));
+    covered = rw markets-now (omega (left, known.due-2.ensures.value ∙ ap due known.removed-after.ensures.value,
+      known.if-amount-limit.is, removed-smaller market bet.side bet.stake bet.payout still, changed,
+      known.due.ensures.value, due-covered house.markets bet.market there, known.others.is,
+      kept.tallied, kept.covered));
+    counted = rw bets-now (omega (total-set (λ b. b.stake) house.bets id bet (closed bet) found, kept.counted));
+    fits = kept.fits;
+  }
+
+pub cash_out-returns-clause-done {𝓁} : cash_out-returns-clause-done-goal {𝓁}
+cash_out-returns-clause-done known =
+  let house = known.args.house.old in
+  let id = known.args.id in
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? house.bets id ≡ Some bet = grind_qf in
+  let there : get_elem? house.markets bet.market ≡ Some market = grind_qf in
+  let after : Market = removed market bet.side bet.stake bet.payout in
+  let markets-now : known.borrow-deref_mut.new ≡ set house.markets bet.market after = grind_qf in
+  let bets-now : known.borrow-deref_mut-2.new ≡ set house.bets id (closed bet) = grind_qf in
+  let left : known.due-3.result ≡ due after =
+    known.due-3.ensures.value ∙ ap due known.removed-after.ensures.value in
+  let tally : known.others.result + known.due-3.result
+      ≡ total_due (set house.markets bet.market after) =
+    omega (left, due-changed house.markets bet.market market after there, known.due.ensures.value,
+      due-covered house.markets bet.market there, known.others.is, known.ranges.house-invariant.tallied) in
+  λ _.
+    rw (bet-read house.bets id found, market-read house.markets bet.market there)
+      (grind_qf only (known.end-house, markets-now, bets-now, tally))
+
+pub end-overflow_sub-at_risk {𝓁} : end-overflow_sub-at_risk-goal {𝓁}
+end-overflow_sub-at_risk known =
+  let found : get_elem? known.args.house.old.markets known.args.market ≡ Some known.element-value.value =
+    grind_qf in
+  omega (due-covered known.args.house.old.markets known.args.market found, known.due.ensures.value,
+    known.ranges.house-invariant.tallied)
+
+pub end-invariant_of-house {𝓁} : end-invariant_of-house-goal {𝓁}
+end-invariant_of-house known =
+  let house = known.args.house.old in
+  let m = known.args.market in
+  let status = known.args.status in
+  let before : Market = known.element-value.value in
+  let found : get_elem? house.markets m ≡ Some before = grind_qf in
+  let still : before.status ≡ Open = grind_qf in
+  let after : Market = record before { status = status } in
+  let markets-now : known.borrow-deref_mut.new ≡ set house.markets m after = grind_qf in
+  let kept = known.ranges.house-invariant in
+  let changed = due-changed house.markets m before after found in
+  let cost : known.due-2.result ≡ due after = known.due-2.ensures.value in
+  record {
+    listed = rw markets-now (listed-ended house.markets house.bets m after kept.listed);
+    summed = rw markets-now (summed-ended house.markets house.bets m before status kept.summed found);
+    tallied = rw markets-now (omega (cost, changed, known.due.ensures.value,
+      due-covered house.markets m found, kept.tallied));
+    covered = rw markets-now (omega (changed, ended-smaller before status still, kept.covered));
+    counted = kept.counted;
+    fits = kept.fits;
+  }
+
+pub end-returns-clause-done {𝓁} : end-returns-clause-done-goal {𝓁}
+end-returns-clause-done known =
+  let house = known.args.house.old in
+  let m = known.args.market in
+  let before : Market = known.element-value.value in
+  let found : get_elem? house.markets m ≡ Some before = grind_qf in
+  let after : Market = record before { status = known.args.status } in
+  let markets-now : known.borrow-deref_mut.new ≡ set house.markets m after = grind_qf in
+  let cost : known.due-2.result ≡ due after = known.due-2.ensures.value in
+  let tally : (house.at_risk - known.due.result) + known.due-2.result
+      ≡ total_due (set house.markets m after) =
+    omega (cost, due-changed house.markets m before after found, known.due.ensures.value,
+      due-covered house.markets m found, known.ranges.house-invariant.tallied) in
+  λ _.
+    rw (market-read house.markets m found) (grind_qf only (known.end-house, markets-now, tally))
+
+pub claim-removed-after-requires-clause-yes {𝓁} : claim-removed-after-requires-clause-yes-goal {𝓁}
+claim-removed-after-requires-clause-yes known =
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? known.args.house.old.bets known.args.id ≡ Some bet = grind_qf in
+  let there : get_elem? known.args.house.old.markets bet.market ≡ Some market = grind_qf in
+  (parts-covered known.args.house.old.markets known.args.house.old.bets known.args.id bet market
+    known.ranges.house-invariant.summed found known.if-not-live.is there).0
+
+pub claim-removed-after-requires-clause-no {𝓁} : claim-removed-after-requires-clause-no-goal {𝓁}
+claim-removed-after-requires-clause-no known =
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? known.args.house.old.bets known.args.id ≡ Some bet = grind_qf in
+  let there : get_elem? known.args.house.old.markets bet.market ≡ Some market = grind_qf in
+  (parts-covered known.args.house.old.markets known.args.house.old.bets known.args.id bet market
+    known.ranges.house-invariant.summed found known.if-not-live.is there).1
+
+pub claim-removed-after-requires-clause-stakes {𝓁} :
+    claim-removed-after-requires-clause-stakes-goal {𝓁}
+claim-removed-after-requires-clause-stakes known =
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? known.args.house.old.bets known.args.id ≡ Some bet = grind_qf in
+  let there : get_elem? known.args.house.old.markets bet.market ≡ Some market = grind_qf in
+  (parts-covered known.args.house.old.markets known.args.house.old.bets known.args.id bet market
+    known.ranges.house-invariant.summed found known.if-not-live.is there).2
+
+pub claim-overflow_add-paid {𝓁} : claim-overflow_add-paid-goal {𝓁}
+claim-overflow_add-paid known =
+  let house = known.args.house.old in
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? house.bets known.args.id ≡ Some bet = grind_qf in
+  let there : get_elem? house.markets bet.market ≡ Some market = grind_qf in
+  let parts = parts-covered house.markets house.bets known.args.id bet market
+    known.ranges.house-invariant.summed found known.if-not-live.is there in
+  let amount : ℕ = known.match-status.amount in
+  let spent : due (removed market bet.side bet.stake bet.payout) + amount ≡ due market =
+    elim known.match-status.branch [
+      | inl way ↦
+        let ended : market.status ≡ Canceled = grind_qf in
+        omega (way.amount-is, paid-canceled market bet.side bet.stake bet.payout ended parts.2)
+      | inr way ↦
+        let ended : market.status ≡ Won way.in-Won.field-0 = grind_qf in
+        let same : same_side way.in-Won.field-0 bet.side ≡ true =
+          grind_qf only (way.same.ensures.value, way.if-not-same.is) in
+        omega (way.amount-is,
+          paid-won market way.in-Won.field-0 bet.side bet.stake bet.payout ended same parts.0 parts.1)
+    ] in
+  omega (spent, due-covered house.markets bet.market there, known.ranges.house-invariant.covered,
+    known.ranges.house-invariant.fits)
+
+pub claim-overflow_sub-at_risk {𝓁} : claim-overflow_sub-at_risk-goal {𝓁}
+claim-overflow_sub-at_risk known =
+  let house = known.args.house.old in
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? house.bets known.args.id ≡ Some bet = grind_qf in
+  let there : get_elem? house.markets bet.market ≡ Some market = grind_qf in
+  let parts = parts-covered house.markets house.bets known.args.id bet market
+    known.ranges.house-invariant.summed found known.if-not-live.is there in
+  let amount : ℕ = known.match-status.amount in
+  let spent : due (removed market bet.side bet.stake bet.payout) + amount ≡ due market =
+    elim known.match-status.branch [
+      | inl way ↦
+        let ended : market.status ≡ Canceled = grind_qf in
+        omega (way.amount-is, paid-canceled market bet.side bet.stake bet.payout ended parts.2)
+      | inr way ↦
+        let ended : market.status ≡ Won way.in-Won.field-0 = grind_qf in
+        let same : same_side way.in-Won.field-0 bet.side ≡ true =
+          grind_qf only (way.same.ensures.value, way.if-not-same.is) in
+        omega (way.amount-is,
+          paid-won market way.in-Won.field-0 bet.side bet.stake bet.payout ended same parts.0 parts.1)
+    ] in
+  omega (spent, due-covered house.markets bet.market there, known.ranges.house-invariant.tallied)
+
+pub claim-invariant_of-house {𝓁} : claim-invariant_of-house-goal {𝓁}
+claim-invariant_of-house known =
+  let house = known.args.house.old in
+  let id = known.args.id in
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? house.bets id ≡ Some bet = grind_qf in
+  let there : get_elem? house.markets bet.market ≡ Some market = grind_qf in
+  let after : Market = removed market bet.side bet.stake bet.payout in
+  let markets-now : known.borrow-deref_mut.new ≡ set house.markets bet.market after = grind_qf in
+  let bets-now : known.borrow-deref_mut-2.new ≡ set house.bets id (closed bet) = grind_qf in
+  let kept = known.ranges.house-invariant in
+  let parts = parts-covered house.markets house.bets id bet market
+    kept.summed found known.if-not-live.is there in
+  let amount : ℕ = known.match-status.amount in
+  let spent : due after + amount ≡ due market =
+    elim known.match-status.branch [
+      | inl way ↦
+        let ended : market.status ≡ Canceled = grind_qf in
+        omega (way.amount-is, paid-canceled market bet.side bet.stake bet.payout ended parts.2)
+      | inr way ↦
+        let ended : market.status ≡ Won way.in-Won.field-0 = grind_qf in
+        let same : same_side way.in-Won.field-0 bet.side ≡ true =
+          grind_qf only (way.same.ensures.value, way.if-not-same.is) in
+        omega (way.amount-is,
+          paid-won market way.in-Won.field-0 bet.side bet.stake bet.payout ended same parts.0 parts.1)
+    ] in
+  let changed = due-changed house.markets bet.market market after there in
+  record {
+    listed = rw (markets-now, bets-now)
+      (listed-closed house.markets house.bets id bet.market bet after kept.listed found);
+    summed = rw (markets-now, bets-now)
+      (summed-closed house.markets house.bets id bet market kept.summed found known.if-not-live.is there);
+    tallied = rw markets-now (omega (spent, changed, due-covered house.markets bet.market there, kept.tallied));
+    covered = rw markets-now (omega (spent, changed, kept.covered));
+    counted = rw bets-now (omega (total-set (λ b. b.stake) house.bets id bet (closed bet) found, kept.counted));
+    fits = kept.fits;
+  }
+
+pub claim-returns-clause-done {𝓁} : claim-returns-clause-done-goal {𝓁}
+claim-returns-clause-done known =
+  let house = known.args.house.old in
+  let id = known.args.id in
+  let bet : Bet = known.element-value.value in
+  let market : Market = known.element-value-2.value in
+  let found : get_elem? house.bets id ≡ Some bet = grind_qf in
+  let there : get_elem? house.markets bet.market ≡ Some market = grind_qf in
+  let after : Market = removed market bet.side bet.stake bet.payout in
+  let markets-now : known.borrow-deref_mut.new ≡ set house.markets bet.market after = grind_qf in
+  let bets-now : known.borrow-deref_mut-2.new ≡ set house.bets id (closed bet) = grind_qf in
+  let parts = parts-covered house.markets house.bets id bet market
+    known.ranges.house-invariant.summed found known.if-not-live.is there in
+  let amount : ℕ = known.match-status.amount in
+  let spent : (due after + amount ≡ due market) × (amount ≡ payable market.status bet) =
+    elim known.match-status.branch [
+      | inl way ↦
+        let ended : market.status ≡ Canceled = grind_qf in
+        ( omega (way.amount-is, paid-canceled market bet.side bet.stake bet.payout ended parts.2)
+        , way.amount-is ∙ sym (ap (λ s. payable s bet) ended) )
+      | inr way ↦
+        let ended : market.status ≡ Won way.in-Won.field-0 = grind_qf in
+        let same : same_side way.in-Won.field-0 bet.side ≡ true =
+          grind_qf only (way.same.ensures.value, way.if-not-same.is) in
+        ( omega (way.amount-is,
+            paid-won market way.in-Won.field-0 bet.side bet.stake bet.payout ended same parts.0 parts.1)
+        , way.amount-is ∙ sym (ap (λ s. payable s bet) ended ∙ ap (λ b. cond b bet.payout 0) same) )
+    ] in
+  let tally : house.at_risk - amount ≡ total_due (set house.markets bet.market after) =
+    omega (spent.0, due-changed house.markets bet.market market after there,
+      due-covered house.markets bet.market there, known.ranges.house-invariant.tallied) in
+  let is-owed : owed house id ≡ amount =
+    ap (λ b. payable (market_at house.markets b.market).status b) (bet-read house.bets id found)
+      ∙ ap (λ m. payable m.status bet) (market-read house.markets bet.market there)
+      ∙ sym spent.1 in
+  λ paid same-paid.
+    let is : amount ≡ paid = cc same-paid in
+    ( sym is ∙ sym is-owed
+    , rw (bet-read house.bets id found, market-read house.markets bet.market there, sym spent.1)
+        (grind_qf only (known.end-house, markets-now, bets-now, tally)) )

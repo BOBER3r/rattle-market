@@ -1,7 +1,7 @@
 #!/bin/bash
-# ./prove.sh                 builds everything with its proofs. Exit 0 is the only pass.
+# ./prove.sh                 builds the casino, the market and the examples with their proofs. Exit 0 is the only pass.
 # ./prove.sh run ARGS...     builds the demo, then runs it, for example: ./prove.sh run 60 45 10 yes
-# ./prove.sh test            plants the bugs, and compares the demo, the library and the contracts with models
+# ./prove.sh test            plants the bugs, and compares the casino, the market, the demo and the contracts with models
 # ./prove.sh steal PATH      checks a submission to the challenge in challenge/README.md. Exit 0 means STOLEN.
 # ./prove.sh steal-test [all] attacks the challenge's own rules
 # ./prove.sh dev PKG [NAME]  lists the open goals in PKG, for example settle or market_demo. Not a verdict.
@@ -27,7 +27,7 @@ steal_box() {
     --ulimit fsize=2147483648 -e HOME=/tmp -e USER=thief "${mounts[@]}" -v rattle-steal-cache:/warm:ro "$@"
 }
 case "${1:-}" in
-  "")   in_box bazel build //conserve //settle //market_demo //replay //examples/pool ;;
+  "")   in_box bazel build //conserve //settle //house //house_client //house_replay //market_demo //replay //examples/pool ;;
   run)  shift; in_box bazel run //market_demo -- "$@" ;;
   test) in_box python3 -Iu tests/run.py ;;
   steal)

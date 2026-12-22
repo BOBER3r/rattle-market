@@ -1,9 +1,9 @@
-"""Checks the toy on docs/index.html against the model in compare_demo.py, for every valid input.
+"""Checks the toy on docs/market.html against the model in compare_demo.py, for every valid input.
 Needs Python and Node. Usage: python3 tests/test_page.py"""
 import ast, json, pathlib, re, subprocess
 
 root = pathlib.Path(__file__).resolve().parent.parent
-page = (root / "docs/index.html").read_text(encoding="utf-8")
+page = (root / "docs/market.html").read_text(encoding="utf-8")
 
 # compare_demo.py runs the program as soon as it is imported, so take only the model out of it.
 tree = ast.parse((root / "tests/compare_demo.py").read_text(encoding="utf-8"))

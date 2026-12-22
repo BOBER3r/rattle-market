@@ -1,0 +1,60 @@
+#![targets("x86_64-linux")]
+
+//! What `house` promises a caller, stated about the real functions. The build can use only what their
+//! contracts say: if a clause that a promise needs is dropped or weakened in `house`, this crate fails.
+//! The arguments about `claim`, `cancel` and `resolve` are in `house/lemmas/Promise.antt`, which takes
+//! those clauses as hypotheses; `proofs/Lib.antt` hands it the real ones.
+
+ghost { from native.List use get_elem? as item_at };
+ghost { from Rattle.house.specs use market_at };
+ghost { from Rattle.house.types use Canceled, Open, Won };
+
+/// A live bet whose side won is paid, in full.
+#[total]
+pub fn winner_paid(book: &mut house::House, id: usize, bet: house::Bet) -> Result<u64, house::Error>
+    requires found { item_at book.old.bets id ≡ Some bet }
+    requires live { bet.live ≡ true }
+    requires won { (market_at book.old.markets bet.market).status ≡ Won bet.side }
+    ensures { result ≡ Ok bet.payout }
+{
+    house::claim(book, id)
+}
+
+/// A live bet on a canceled market gets its stake back.
+#[total]
+pub fn refund_paid(book: &mut house::House, id: usize, bet: house::Bet) -> Result<u64, house::Error>
+    requires found { item_at book.old.bets id ≡ Some bet }
+    requires live { bet.live ≡ true }
+    requires canceled { (market_at book.old.markets bet.market).status ≡ Canceled }
+    ensures { result ≡ Ok bet.stake }
+{
+    house::claim(book, id)
+}
+
+/// Any open market can be canceled.
+#[total]
+pub fn always_canceled(book: &mut house::House, m: usize) -> Result<(), house::Error>
+    requires exists { m < length book.old.markets }
+    requires open { (market_at book.old.markets m).status ≡ Open }
+    ensures { result ≡ Ok tt }
+{
+    house::cancel(book, m)
+}
+
+/// Any open market can be resolved, to either side.
+#[total]
+pub fn always_resolved(book: &mut house::House, m: usize, winner: house::Side) -> Result<(), house::Error>
+    requires exists { m < length book.old.markets }
+    requires open { (market_at book.old.markets m).status ≡ Open }
+    ensures { result ≡ Ok tt }
+{
+    house::resolve(book, m, winner)
+}
+
+/// No house has paid more than its limit plus the stakes it took in.
+#[total]
+pub fn loss_limited(book: &house::House)
+    ensures { book.now.paid ≤ book.now.limit + book.now.taken }
+{
+    let _paid = house::paid(book);
+}

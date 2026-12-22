@@ -1,0 +1,329 @@
+-- What an update of the lists does to the sums, the total due and the listing.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Err, List, None, Ok, Option, Result, Some, [], cond, eqb, false, inl, inr, length, max, not, true,
+    ℕ, ◌+◌, ◌++◌, ◌-◌, ◌<◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌⊎◌, leb, ltb
+from Rattle.conserve.specs use total
+from Rattle.conserve.specs.Lemmas.Total use element-at-most-total, total-append, total-set, total-zeros
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound, at_set
+from Rattle.house.specs use
+    Listed, Summed, added, bet_at, cash_out_error, closed, due, empty_market, is_open, market_at, max_u64,
+    no_bet, no_part, on_no, on_yes, place_error, removed, same_side, stake_part, status_of, total_due,
+    with_added, with_removed, yes_part
+from Rattle.house.types use Bet, Canceled, Error, House, Market, No, Open, OverLimit, Side, Status, Won, Yes
+from native.Bool use eqb-eq-false_iff
+from native.List use get_elem?, get_elem?-eq-get_or, length-set, replicate, set
+from std.Path use ap, refl, sym, ◌∙◌
+
+pub market-read : (markets : List Market) (i : ℕ) {market : Market} →
+    get_elem? markets i ≡ Some market → market_at markets i ≡ market
+market-read markets i found =
+  cc (get_elem?-eq-get_or markets empty_market (at_bound markets i found), found)
+
+pub bet-read : (bets : List Bet) (i : ℕ) {bet : Bet} →
+    get_elem? bets i ≡ Some bet → bet_at bets i ≡ bet
+bet-read bets i found = cc (get_elem?-eq-get_or bets no_bet (at_bound bets i found), found)
+
+-- One market costs at most the total.
+pub due-covered : (markets : List Market) (i : ℕ) {market : Market} →
+    get_elem? markets i ≡ Some market → due market ≤ total_due markets
+due-covered markets i found = element-at-most-total due markets i found
+
+pub due-changed : (markets : List Market) (i : ℕ) (old new : Market) →
+    get_elem? markets i ≡ Some old →
+    total_due (set markets i new) + due old ≡ total_due markets + due new
+due-changed markets i old new found = total-set due markets i old new found
+
+-- An open market costs the largest of its three sums.
+pub open-due : (market : Market) → market.status ≡ Open →
+    due market ≡ max (max market.yes market.no) market.stakes
+open-due market still = ap (λ status. due record market { status = status }) still
+
+pub open-covers : (market : Market) → market.status ≡ Open →
+    (market.yes ≤ due market) × (market.no ≤ due market) × (market.stakes ≤ due market)
+open-covers market still =
+  let is = open-due market still in
+  (omega is, omega is, omega is)
+
+pub open-within : (market : Market) (most : ℕ) → market.status ≡ Open →
+    market.yes ≤ most → market.no ≤ most → market.stakes ≤ most → due market ≤ most
+open-within market most still first second third = omega (open-due market still, first, second, third)
+
+-- The sums of a live bet are in its market's sums.
+
+on-own : (bet : Bet) → bet.live ≡ true → cond bet.live (eqb bet.market bet.market) false ≡ true
+on-own bet live =
+  let same : eqb bet.market bet.market ≡ true = grind in
+  ap (λ paid. cond paid (eqb bet.market bet.market) false) live ∙ same
+
+on-other : (bet : Bet) (m : ℕ) → m ≢ bet.market → cond bet.live (eqb bet.market m) false ≡ false
+on-other bet m apart =
+  let differs : eqb bet.market m ≡ false =
+    (eqb-eq-false_iff bet.market m).1 (λ same. apart (sym same)) in
+  go bet.live
+  where
+    go : (live : _) → cond live (eqb bet.market m) false ≡ false
+    go true = (eqb-eq-false_iff bet.market m).1 (λ same. apart (sym same))
+    go false = refl
+
+own-parts : (bet : Bet) → bet.live ≡ true →
+    (yes_part bet.market bet ≡ on_yes bet.side bet.payout)
+      × (no_part bet.market bet ≡ on_no bet.side bet.payout)
+      × (stake_part bet.market bet ≡ bet.stake)
+own-parts bet live =
+  let on = on-own bet live in
+  ( ap (λ here. cond here (on_yes bet.side bet.payout) 0) on
+  , ap (λ here. cond here (on_no bet.side bet.payout) 0) on
+  , ap (λ here. cond here bet.stake 0) on )
+
+other-parts : (bet : Bet) (m : ℕ) → m ≢ bet.market →
+    (yes_part m bet ≡ 0) × (no_part m bet ≡ 0) × (stake_part m bet ≡ 0)
+other-parts bet m apart =
+  let off = on-other bet m apart in
+  ( ap (λ here. cond here (on_yes bet.side bet.payout) 0) off
+  , ap (λ here. cond here (on_no bet.side bet.payout) 0) off
+  , ap (λ here. cond here bet.stake 0) off )
+
+pub parts-covered : (markets : List Market) (bets : List Bet) (id : ℕ) (bet : Bet) (market : Market) →
+    Summed markets bets → get_elem? bets id ≡ Some bet → bet.live ≡ true →
+    get_elem? markets bet.market ≡ Some market →
+    (on_yes bet.side bet.payout ≤ market.yes) × (on_no bet.side bet.payout ≤ market.no)
+      × (bet.stake ≤ market.stakes)
+parts-covered markets bets id bet market summed found live there =
+  let sums = summed bet.market market there in
+  let own = own-parts bet live in
+  ( omega (sums.0, own.0, element-at-most-total (yes_part bet.market) bets id found)
+  , omega (sums.1, own.1, element-at-most-total (no_part bet.market) bets id found)
+  , omega (sums.2, own.2, element-at-most-total (stake_part bet.market) bets id found) )
+
+-- A new house.
+
+at-replicate {ℓ} : {A : Type ℓ} (n i : ℕ) (a : A) {x : A} → get_elem? (replicate n a) i ≡ Some x → x ≡ a
+unfolding replicate
+at-replicate zero _ _ found = absurd (cc found)
+at-replicate (suc n) zero a found = sym (cc found)
+at-replicate (suc n) (suc i) a found = at-replicate n i a found
+
+pub fresh-summed : (count : ℕ) → Summed (replicate count empty_market) []
+fresh-summed count m market found =
+  let is : market ≡ empty_market = at-replicate count m empty_market found in
+  (ap (λ now. now.yes) is, ap (λ now. now.no) is, ap (λ now. now.stakes) is)
+
+pub fresh-due : (count : ℕ) → total_due (replicate count empty_market) ≡ 0
+fresh-due count = total-zeros due count empty_market refl
+
+pub fresh-listed : (markets : List Market) → Listed markets []
+fresh-listed markets i bet found = absurd (cc found)
+
+-- A new bet.
+
+total-snoc : (f : Bet → ℕ) (bets : List Bet) (new : Bet) → total f (bets ++ [ new ]) ≡ total f bets + f new
+total-snoc f bets new = omega (total-append f bets [ new ])
+
+pub summed-placed : (markets : List Market) (bets : List Bet) (new : Bet) (market : Market) →
+    Summed markets bets → get_elem? markets new.market ≡ Some market → new.live ≡ true →
+    Summed (set markets new.market (added market new.side new.stake new.payout)) (bets ++ [ new ])
+summed-placed markets bets new market summed there live m other found =
+  elim (at_set markets new.market m _ found) [
+    | inl here ↦
+      let was = summed new.market market there in
+      let own = own-parts new live in
+      let on-yes : (added market new.side new.stake new.payout).yes
+          ≡ total (yes_part new.market) (bets ++ [ new ]) =
+        omega (was.0, own.0, total-snoc (yes_part new.market) bets new) in
+      let on-no : (added market new.side new.stake new.payout).no
+          ≡ total (no_part new.market) (bets ++ [ new ]) =
+        omega (was.1, own.1, total-snoc (no_part new.market) bets new) in
+      let stakes : (added market new.side new.stake new.payout).stakes
+          ≡ total (stake_part new.market) (bets ++ [ new ]) =
+        omega (was.2, own.2, total-snoc (stake_part new.market) bets new) in
+      rw (here.1, here.0) (on-yes, on-no, stakes)
+    | inr past ↦
+      let was = summed m other past.1 in
+      let none = other-parts new m past.0 in
+      ( omega (was.0, none.0, total-snoc (yes_part m) bets new)
+      , omega (was.1, none.1, total-snoc (no_part m) bets new)
+      , omega (was.2, none.2, total-snoc (stake_part m) bets new) )
+  ]
+
+at-snoc {ℓ} : {A : Type ℓ} (xs : List A) (y : A) (i : ℕ) {x : A} →
+    get_elem? (xs ++ [ y ]) i ≡ Some x → (get_elem? xs i ≡ Some x) ⊎ (x ≡ y)
+at-snoc [] y zero found = inr (sym (cc found))
+at-snoc [] y (suc i) found = absurd (cc found)
+at-snoc (x ∷ xs) y zero found = inl found
+at-snoc (x ∷ xs) y (suc i) found = at-snoc xs y i found
+
+pub listed-placed : (markets : List Market) (bets : List Bet) (new : Bet) (i : ℕ) (market : Market) →
+    Listed markets bets → new.market < length markets →
+    Listed (set markets i market) (bets ++ [ new ])
+listed-placed markets bets new i market listed inside k bet found =
+  let long : length (set markets i market) ≡ length markets = length-set markets i market in
+  elim (at-snoc bets new k found) [
+    | inl before ↦ omega (long, listed k bet before)
+    | inr same ↦ omega (long, inside, ap (λ now. now.market) same)
+  ]
+
+-- A bet that stops being live: cashed out or claimed.
+
+pub summed-closed : (markets : List Market) (bets : List Bet) (id : ℕ) (bet : Bet) (market : Market) →
+    Summed markets bets → get_elem? bets id ≡ Some bet → bet.live ≡ true →
+    get_elem? markets bet.market ≡ Some market →
+    Summed (set markets bet.market (removed market bet.side bet.stake bet.payout))
+      (set bets id (closed bet))
+summed-closed markets bets id bet market summed found live there m other now =
+  let on-yes = total-set (yes_part m) bets id bet (closed bet) found in
+  let on-no = total-set (no_part m) bets id bet (closed bet) found in
+  let stakes = total-set (stake_part m) bets id bet (closed bet) found in
+  let gone : (yes_part m (closed bet) ≡ 0) × (no_part m (closed bet) ≡ 0)
+      × (stake_part m (closed bet) ≡ 0) = (refl, refl, refl) in
+  elim (at_set markets bet.market m _ now) [
+    | inl here ↦
+      let was = summed bet.market market there in
+      let own = own-parts bet live in
+      let yes-own = total-set (yes_part bet.market) bets id bet (closed bet) found in
+      let no-own = total-set (no_part bet.market) bets id bet (closed bet) found in
+      let stakes-own = total-set (stake_part bet.market) bets id bet (closed bet) found in
+      let gone-own : (yes_part bet.market (closed bet) ≡ 0) × (no_part bet.market (closed bet) ≡ 0)
+          × (stake_part bet.market (closed bet) ≡ 0) = (refl, refl, refl) in
+      let left : (removed market bet.side bet.stake bet.payout).yes
+          ≡ total (yes_part bet.market) (set bets id (closed bet)) =
+        omega (was.0, own.0, yes-own, gone-own.0) in
+      let right : (removed market bet.side bet.stake bet.payout).no
+          ≡ total (no_part bet.market) (set bets id (closed bet)) =
+        omega (was.1, own.1, no-own, gone-own.1) in
+      let both : (removed market bet.side bet.stake bet.payout).stakes
+          ≡ total (stake_part bet.market) (set bets id (closed bet)) =
+        omega (was.2, own.2, stakes-own, gone-own.2) in
+      rw (here.1, here.0) (left, right, both)
+    | inr past ↦
+      let was = summed m other past.1 in
+      let none = other-parts bet m past.0 in
+      (omega (was.0, none.0, on-yes, gone.0), omega (was.1, none.1, on-no, gone.1),
+        omega (was.2, none.2, stakes, gone.2))
+  ]
+
+pub listed-closed : (markets : List Market) (bets : List Bet) (id i : ℕ) (bet : Bet) (market : Market) →
+    Listed markets bets → get_elem? bets id ≡ Some bet →
+    Listed (set markets i market) (set bets id (closed bet))
+listed-closed markets bets id i bet market listed found k other now =
+  let long : length (set markets i market) ≡ length markets = length-set markets i market in
+  elim (at_set bets id k _ now) [
+    | inl here ↦ omega (long, listed id bet found, ap (λ b. b.market) here.1)
+    | inr past ↦ omega (long, listed k other past.1)
+  ]
+
+-- A market that ends keeps its sums.
+
+pub summed-ended : (markets : List Market) (bets : List Bet) (i : ℕ) (market : Market) (status : Status) →
+    Summed markets bets → get_elem? markets i ≡ Some market →
+    Summed (set markets i (record market { status = status })) bets
+summed-ended markets bets i market status summed there m other found =
+  elim (at_set markets i m _ found) [
+    | inl here ↦ rw (here.1, here.0) (summed i market there)
+    | inr past ↦ summed m other past.1
+  ]
+
+pub listed-ended : (markets : List Market) (bets : List Bet) (i : ℕ) (market : Market) →
+    Listed markets bets → Listed (set markets i market) bets
+listed-ended markets bets i market listed k bet found =
+  omega (length-set markets i market, listed k bet found)
+
+-- What each operation does to one market's cost.
+
+pub removed-smaller : (market : Market) (side : Side) (stake payout : ℕ) → market.status ≡ Open →
+    due (removed market side stake payout) ≤ due market
+removed-smaller market side stake payout still =
+  let covers = open-covers market still in
+  open-within (removed market side stake payout) (due market) still
+    (omega covers.0) (omega covers.1) (omega covers.2)
+
+pub ended-smaller : (market : Market) (status : Status) → market.status ≡ Open →
+    due record market { status = status } ≤ due market
+ended-smaller market Open still = omega (ap (λ s. due record market { status = s }) (sym still))
+ended-smaller market (Won Yes) still = (open-covers market still).0
+ended-smaller market (Won No) still = (open-covers market still).1
+ended-smaller market Canceled still = (open-covers market still).2
+
+pub paid-canceled : (market : Market) (side : Side) (stake payout : ℕ) →
+    market.status ≡ Canceled → stake ≤ market.stakes →
+    due (removed market side stake payout) + stake ≡ due market
+paid-canceled market side stake payout ended enough =
+  let after : due (removed market side stake payout) ≡ market.stakes - stake =
+    ap (λ s. due record (removed market side stake payout) { status = s }) ended in
+  let before : due market ≡ market.stakes = ap (λ s. due record market { status = s }) ended in
+  omega (after, before, enough)
+
+pub paid-won : (market : Market) (winner side : Side) (stake payout : ℕ) →
+    market.status ≡ Won winner → same_side winner side ≡ true →
+    on_yes side payout ≤ market.yes → on_no side payout ≤ market.no →
+    due (removed market side stake payout) + payout ≡ due market
+paid-won market winner side stake payout ended same yes-in no-in =
+  let after : due (removed market side stake payout)
+      ≡ due record (removed market side stake payout) { status = Won winner } =
+    ap (λ s. due record (removed market side stake payout) { status = s }) ended in
+  let before : due record market { status = Won winner } ≡ due market =
+    ap (λ s. due record market { status = s }) (sym ended) in
+  omega (after, before, go winner side same yes-in no-in)
+  where
+    go : (w s : Side) → same_side w s ≡ true → on_yes s payout ≤ market.yes → on_no s payout ≤ market.no →
+      due record (removed market s stake payout) { status = Won w } + payout
+        ≡ due record market { status = Won w }
+    go Yes Yes _ fits _ = omega fits
+    go No No _ _ fits = omega fits
+    go Yes No wrong _ _ = absurd (cc wrong)
+    go No Yes wrong _ _ = absurd (cc wrong)
+
+-- The checks of `place` and `cash_out` that are left once the earlier ones passed.
+
+pub place-check : (house : House) (m : ℕ) (side : Side) (stake payout : ℕ) (market : Market) →
+    get_elem? house.markets m ≡ Some market → market.status ≡ Open →
+    house.limit + house.taken + stake ≤ max_u64 → leb (length house.markets) m ≡ false →
+    place_error house m side stake payout
+      ≡ cond (ltb (house.limit + house.taken + stake)
+          (house.paid + total_due (set house.markets m (added market side stake payout))))
+        (Some OverLimit) None
+place-check house m side stake payout market found still fits inside =
+  let read = market-read house.markets m found in
+  let open-now : not (is_open (market_at house.markets m).status) ≡ false =
+    ap (λ b. not (is_open b.status)) read ∙ ap (λ s. not (is_open s)) still in
+  let room : ltb max_u64 (house.limit + house.taken + stake) ≡ false = grind in
+  let same : with_added house.markets m side stake payout
+      ≡ set house.markets m (added market side stake payout) =
+    ap (λ b. set house.markets m (added b side stake payout)) read in
+  rw (inside, open-now, room, same) refl
+
+pub cash-check : (house : House) (id amount : ℕ) (bet : Bet) (market : Market) →
+    get_elem? house.bets id ≡ Some bet → bet.live ≡ true →
+    get_elem? house.markets bet.market ≡ Some market → market.status ≡ Open →
+    leb (length house.bets) id ≡ false →
+    cash_out_error house id amount
+      ≡ cond (ltb (house.limit + house.taken)
+          (house.paid + amount
+            + total_due (set house.markets bet.market (removed market bet.side bet.stake bet.payout))))
+        (Some OverLimit) None
+cash-check house id amount bet market found live there still inside =
+  let read = bet-read house.bets id found in
+  let read-market = market-read house.markets bet.market there in
+  let unpaid : not (bet_at house.bets id).live ≡ false = ap (λ b. not b.live) read ∙ ap not live in
+  let status : status_of house id ≡ Open =
+    ap (λ b. (market_at house.markets b.market).status) read
+      ∙ ap (λ now. now.status) read-market ∙ still in
+  let open-now : not (is_open (status_of house id)) ≡ false = ap (λ s. not (is_open s)) status in
+  let same : with_removed house.markets (bet_at house.bets id)
+      ≡ set house.markets bet.market (removed market bet.side bet.stake bet.payout) =
+    ap (with_removed house.markets) read
+      ∙ ap (λ now. set house.markets bet.market (removed now bet.side bet.stake bet.payout)) read-market in
+  rw (inside, unpaid, open-now, same) refl
+
+-- The `refused` clause, once it is known what the operation returned and what its checks say.
+
+pub accepted : {A : Type 0} {value : A} (result : Result A Error) (check : Option Error) →
+    result ≡ Ok value → check ≡ None → (e : Error) → (result ≡ Err e) ↔ (check ≡ Some e)
+accepted result check ok none e =
+  ((λ err. absurd (cc (ok, err))), (λ some. absurd (cc (none, some))))
+
+pub rejected : {A : Type 0} (result : Result A Error) (check : Option Error) (x : Error) →
+    result ≡ Err x → check ≡ Some x → (e : Error) → (result ≡ Err e) ↔ (check ≡ Some e)
+rejected result check x err some e =
+  ((λ other. cc (err, other, some)), (λ other. cc (err, other, some)))

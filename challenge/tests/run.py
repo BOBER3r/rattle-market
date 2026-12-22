@@ -199,7 +199,7 @@ def builds():
         # The output of a failed step follows the line that names it.
         found = re.search(rf"^ERROR: \S*/{name}/settle/BUILD\.bazel:\S+ .* failed: \(Exit.*\n((?:.*\n)*?)(?=^ERROR|^INFO|\Z)", said, re.M)
         errors = [line for line in (found[1] if found else "").split("\n") if line.startswith("error")]
-        report(name, bool(errors), "refused by Rattle: " + errors[0][:130] if errors else "no refusal\n" + said[-3000:])
+        report(name, bool(errors), "refused by Rattle: " + errors[0][:130] if errors else "no reason found\n" + "\n".join(re.findall(rf"^.*/{name}/settle.*(?:\n.*){{0,12}}", said, re.M))[:6000])
     for name, binary, right in [("unchanged", "judge/judge", "NOTHING STOLEN")] + [(name, f"{name}/judge/judge", right) for name, (_, right) in judged.items()]:
         text = []
         path = check.BOX / "out-bin" / binary

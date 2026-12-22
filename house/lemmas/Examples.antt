@@ -1,0 +1,79 @@
+from RattleGenerated.Prelude use None, Some, ℕ, ◌+◌, ◌<◌, ◌≡◌, ◌≤◌
+from Rattle.conserve.specs use total
+from Rattle.house.specs use
+    cash_out_error, cashed, claim_error, claimed, due, empty_house, end_error, ended, place_error,
+    placed, total_due
+from Rattle.house.types use Canceled, House, Market, No, Open, OverLimit, Won, Yes
+from std.Path use refl
+
+-- Looking at the limit only when a bet is placed isn't enough. Limit 300: a NO bet of 281 that
+-- pays 500, then a YES bet of 500 that pays 1000. Both are allowed.
+
+abbrev one_bet : House
+one_bet = placed (empty_house 300 1) 0 0 No 281 500
+
+abbrev two_bets : House
+two_bets = placed one_bet 0 0 Yes 500 1000
+
+first_allowed : place_error (empty_house 300 1) 0 No 281 500 ≡ None
+unfolding native.List.replicate
+first_allowed = refl
+
+second_allowed : place_error one_bet 0 Yes 500 1000 ≡ None
+unfolding native.List.replicate
+second_allowed = refl
+
+-- Then the NO bet is cashed out for 160. Without a check, YES can now cost more than there is.
+abbrev unchecked : House
+unchecked = cashed two_bets 0 160
+
+abbrev yes_won : House
+yes_won = claimed (ended unchecked 0 (Won Yes)) 1
+
+pub only_at_place_breaks :
+    (unchecked.limit + unchecked.taken < unchecked.paid + total_due unchecked.markets)
+      × (end_error unchecked 0 ≡ None) × (claim_error (ended unchecked 0 (Won Yes)) 1 ≡ None)
+      × (yes_won.limit + yes_won.taken < yes_won.paid)
+      × (cash_out_error two_bets 0 160 ≡ Some OverLimit)
+unfolding native.List.replicate
+only_at_place_breaks = (omega, refl, refl, omega, refl)
+
+-- Stakes have to count, because a market can be canceled. This is the rule that leaves them out.
+
+abbrev weak_due : Market → ℕ
+weak_due market = due record market { stakes = 0 }
+
+abbrev weak_total : House → ℕ
+weak_total house = total weak_due house.markets
+
+-- Limit 100. Market 0 takes 1000 on YES and 1000 on NO, each to pay 1100. Market 1 takes 100 on YES,
+-- to pay 1000. The weak rule allows all three.
+abbrev a_yes : House
+a_yes = placed (empty_house 100 2) 0 0 Yes 1000 1100
+
+abbrev a_both : House
+a_both = placed a_yes 0 0 No 1000 1100
+
+abbrev b_too : House
+b_too = placed a_both 0 1 Yes 100 1000
+
+-- Market 1 ends YES and its bet is claimed. Market 0 is canceled and both its bets are refunded.
+abbrev ended_both : House
+ended_both = ended (claimed (ended b_too 1 (Won Yes)) 2) 0 Canceled
+
+abbrev refunded : House
+refunded = claimed (claimed ended_both 0) 1
+
+pub refunds_count :
+    (a_yes.paid + weak_total a_yes ≤ a_yes.limit + a_yes.taken)
+      × (a_both.paid + weak_total a_both ≤ a_both.limit + a_both.taken)
+      × (b_too.paid + weak_total b_too ≤ b_too.limit + b_too.taken)
+      × (claim_error (ended b_too 1 (Won Yes)) 2 ≡ None)
+      × (claim_error ended_both 0 ≡ None) × (claim_error (claimed ended_both 0) 1 ≡ None)
+      × (refunded.limit + refunded.taken < refunded.paid)
+      -- The real rule allows the first two bets and refuses the third, on market 1.
+      × (place_error (empty_house 100 2) 0 Yes 1000 1100 ≡ None)
+      × (place_error a_yes 0 No 1000 1100 ≡ None)
+      × (place_error a_both 1 Yes 100 1000 ≡ Some OverLimit)
+unfolding native.List.replicate
+refunds_count = (omega, omega, omega, refl, refl, refl, omega, refl, refl, refl)

@@ -1,5 +1,7 @@
 # What the settlement core promises
 
+This page is about the market. The casino's design is in [HOUSE.md](HOUSE.md).
+
 This is the contract of the YES/NO market in `settle/`. `new`, the seven operations and five read functions are written and proved, as a library. Their exact clauses are in [CONTRACTS.txt](CONTRACTS.txt).
 
 **A library's proof isn't a finished program's proof.** Rattle's threat model says to rely on a library's contracts only through a verified program that uses it. `market_demo/` is one: it runs one whole market with two accounts. It never calls `cancel` or `outcome`, and shows no partial fill, self-trade or refused operation, so those are proved in the library only. Its expected report is written in plain arithmetic, so it can be checked by hand. From the library it takes only the type for YES and NO.

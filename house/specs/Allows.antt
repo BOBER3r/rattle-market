@@ -1,0 +1,8 @@
+from Prim.Native.String use String
+from RattleDescriptions.Mode use Allowance, allocations, fallible_allocations, no_more
+from std.List use List, [], ◌∷◌
+
+-- No function of this crate may abort for memory, make a system call or start a thread, except as
+-- listed: `new` and `place` add to a `Vec`, and dropping a `House` frees its two.
+abbrev pub allowances {𝓁} : List (String × Allowance {𝓁})
+allowances = [ ("", no_more), ("House::impl-Drop", fallible_allocations), ("new", allocations), ("place", allocations) ]

@@ -1,0 +1,355 @@
+#![targets("x86_64-linux")]
+
+ghost { from native.List use get_elem? as item_at };
+
+#[derive(Clone, Copy, Drop)]
+pub enum Side {
+    Yes,
+    No,
+}
+
+#[derive(Clone, Copy, Drop)]
+pub enum Status {
+    Open,
+    Won(Side),
+    Canceled,
+}
+
+/// Sums over the bets on this market that are still unpaid: the payouts on each side, and all stakes.
+#[derive(Clone, Copy, Drop)]
+pub struct Market {
+    pub yes: u64,
+    pub no: u64,
+    pub stakes: u64,
+    pub status: Status,
+}
+
+/// A bet is unpaid while `live`. Its id is its index, and is never reused.
+#[derive(Clone, Copy, Drop)]
+pub struct Bet {
+    pub owner: usize,
+    pub market: usize,
+    pub side: Side,
+    pub stake: u64,
+    pub payout: u64,
+    pub live: bool,
+}
+
+/// The whole state. `taken` is all stakes, `paid` all money paid out, and `at_risk` the most that the
+/// markets can still cost. Each `ghost` line is an invariant: code that changes a `House` proves it,
+/// and code that has one may use it. `covered` is the promise, and the loss limit.
+#[derive(Drop)]
+pub struct House {
+    limit: u64,
+    taken: u64,
+    paid: u64,
+    at_risk: u64,
+    markets: Vec<Market>,
+    bets: Vec<Bet>,
+    ghost listed: { specs.Listed markets bets },
+    ghost summed: { specs.Summed markets bets },
+    ghost tallied: { at_risk ≡ specs.total_due markets },
+    ghost covered: { paid + specs.total_due markets ≤ limit + taken },
+    ghost counted: { taken ≡ specs.all_stakes bets },
+    ghost fits: { limit + taken ≤ specs.max_u64 },
+}
+
+#[derive(Clone, Copy, Drop)]
+pub enum Error {
+    NoSuchMarket,
+    NoSuchBet,
+    NotOpen,
+    StillOpen,
+    BetClosed,
+    NothingToClaim,
+    TakenFull,
+    OverLimit,
+}
+
+#[total]
+pub fn new(limit: u64, count: usize) -> House
+    ensures { result ≡ specs.empty_house limit count }
+{
+    House {
+        limit,
+        taken: 0,
+        paid: 0,
+        at_risk: 0,
+        markets: std::vec::from_elem(Market { yes: 0, no: 0, stakes: 0, status: Status::Open }, count),
+        bets: Vec::new(),
+    }
+}
+
+#[total]
+pub fn place(
+    house: &mut House,
+    owner: usize,
+    market: usize,
+    side: Side,
+    stake: u64,
+    payout: u64,
+) -> Result<usize, Error>
+    ensures done {
+        (id : ℕ) → result ≡ Ok id →
+        (id ≡ length house.old.bets) × (house.new ≡ specs.placed house.old owner market side stake payout)
+    }
+    ensures refused {
+        (e : types.Error) →
+        (result ≡ Err e) ↔ (specs.place_error house.old market side stake payout ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → house.new ≡ house.old }
+{
+    if market >= house.markets.len() {
+        return Err(Error::NoSuchMarket);
+    }
+    let before = house.markets[market];
+    let Status::Open = before.status else {
+        return Err(Error::NotOpen);
+    };
+    if stake > u64::MAX - (house.limit + house.taken) {
+        return Err(Error::TakenFull);
+    }
+    // What this market may come to, with the new stake taken in.
+    let others = house.at_risk - due(before);
+    let room = house.limit + house.taken + stake - house.paid - others;
+    let on_side = match side {
+        Side::Yes => before.yes,
+        Side::No => before.no,
+    };
+    if payout > room - on_side {
+        return Err(Error::OverLimit);
+    }
+    let after = added(before, side, stake, payout);
+    let id = house.bets.len();
+    house.at_risk = others + due(after);
+    house.taken += stake;
+    house.markets[market] = after;
+    house.bets.push(Bet { owner, market, side, stake, payout, live: true });
+    Ok(id)
+}
+
+/// Pays `amount`, whatever it is, to close a bet on an open market.
+#[total]
+pub fn cash_out(house: &mut House, id: usize, amount: u64) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → house.new ≡ specs.cashed house.old id amount }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.cash_out_error house.old id amount ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → house.new ≡ house.old }
+{
+    if id >= house.bets.len() {
+        return Err(Error::NoSuchBet);
+    }
+    let bet = house.bets[id];
+    if !bet.live {
+        return Err(Error::BetClosed);
+    }
+    let before = house.markets[bet.market];
+    let Status::Open = before.status else {
+        return Err(Error::NotOpen);
+    };
+    let after = removed(before, bet.side, bet.stake, bet.payout);
+    let others = house.at_risk - due(before);
+    if amount > house.limit + house.taken - house.paid - others - due(after) {
+        return Err(Error::OverLimit);
+    }
+    house.paid += amount;
+    house.at_risk = others + due(after);
+    house.markets[bet.market] = after;
+    house.bets[id].live = false;
+    Ok(())
+}
+
+#[total]
+pub fn resolve(house: &mut House, market: usize, winner: Side) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → house.new ≡ specs.ended house.old market (types.Won winner) }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.end_error house.old market ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → house.new ≡ house.old }
+{
+    end(house, market, Status::Won(winner))
+}
+
+#[total]
+pub fn cancel(house: &mut House, market: usize) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → house.new ≡ specs.ended house.old market types.Canceled }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.end_error house.old market ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → house.new ≡ house.old }
+{
+    end(house, market, Status::Canceled)
+}
+
+#[total]
+fn end(house: &mut House, market: usize, status: Status) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → house.new ≡ specs.ended house.old market status }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.end_error house.old market ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → house.new ≡ house.old }
+{
+    if market >= house.markets.len() {
+        return Err(Error::NoSuchMarket);
+    }
+    let before = house.markets[market];
+    let Status::Open = before.status else {
+        return Err(Error::NotOpen);
+    };
+    let after = Market { yes: before.yes, no: before.no, stakes: before.stakes, status };
+    house.at_risk = house.at_risk - due(before) + due(after);
+    house.markets[market] = after;
+    Ok(())
+}
+
+/// Pays a bet on a market that ended: the payout if its side won, the stake if it was canceled.
+#[total]
+pub fn claim(house: &mut House, id: usize) -> Result<u64, Error>
+    ensures done {
+        (amount : ℕ) → result ≡ Ok amount →
+        (amount ≡ specs.owed house.old id) × (house.new ≡ specs.claimed house.old id)
+    }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.claim_error house.old id ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → house.new ≡ house.old }
+{
+    if id >= house.bets.len() {
+        return Err(Error::NoSuchBet);
+    }
+    let bet = house.bets[id];
+    if !bet.live {
+        return Err(Error::BetClosed);
+    }
+    let before = house.markets[bet.market];
+    let amount = match before.status {
+        Status::Open => return Err(Error::StillOpen),
+        Status::Canceled => bet.stake,
+        Status::Won(winner) => {
+            if !same(winner, bet.side) {
+                return Err(Error::NothingToClaim);
+            }
+            bet.payout
+        }
+    };
+    let after = removed(before, bet.side, bet.stake, bet.payout);
+    house.paid += amount;
+    house.at_risk -= amount;
+    house.markets[bet.market] = after;
+    house.bets[id].live = false;
+    Ok(amount)
+}
+
+/// The most that a market can still cost.
+#[total]
+fn due(market: Market) -> u64
+    ensures { result ≡ specs.due market }
+{
+    match market.status {
+        Status::Open => {
+            let sides = if market.yes < market.no { market.no } else { market.yes };
+            if sides < market.stakes { market.stakes } else { sides }
+        }
+        Status::Won(Side::Yes) => market.yes,
+        Status::Won(Side::No) => market.no,
+        Status::Canceled => market.stakes,
+    }
+}
+
+#[total]
+fn same(a: Side, b: Side) -> bool
+    ensures { result ≡ specs.same_side a b }
+{
+    match a {
+        Side::Yes => match b {
+            Side::Yes => true,
+            Side::No => false,
+        },
+        Side::No => match b {
+            Side::Yes => false,
+            Side::No => true,
+        },
+    }
+}
+
+/// The sums of a market with one more bet.
+#[total]
+fn added(market: Market, side: Side, stake: u64, payout: u64) -> Market
+    requires yes { market.yes + specs.on_yes side payout ≤ specs.max_u64 }
+    requires no { market.no + specs.on_no side payout ≤ specs.max_u64 }
+    requires stakes { market.stakes + stake ≤ specs.max_u64 }
+    ensures { result ≡ specs.added market side stake payout }
+{
+    let mut after = market;
+    match side {
+        Side::Yes => after.yes += payout,
+        Side::No => after.no += payout,
+    }
+    after.stakes += stake;
+    after
+}
+
+/// The sums of a market with one bet fewer.
+#[total]
+fn removed(market: Market, side: Side, stake: u64, payout: u64) -> Market
+    requires yes { specs.on_yes side payout ≤ market.yes }
+    requires no { specs.on_no side payout ≤ market.no }
+    requires stakes { stake ≤ market.stakes }
+    ensures { result ≡ specs.removed market side stake payout }
+{
+    let mut after = market;
+    match side {
+        Side::Yes => after.yes -= payout,
+        Side::No => after.no -= payout,
+    }
+    after.stakes -= stake;
+    after
+}
+
+/// The bet `id`, paid or not, or `None` if there is none.
+#[total]
+pub fn bet(house: &House, id: usize) -> Option<Bet>
+    ensures { result ≡ item_at house.now.bets id }
+{
+    if id < house.bets.len() { Some(house.bets[id]) } else { None }
+}
+
+/// The market `id`, or `None` if there is none.
+#[total]
+pub fn market(house: &House, id: usize) -> Option<Market>
+    ensures { result ≡ item_at house.now.markets id }
+{
+    if id < house.markets.len() { Some(house.markets[id]) } else { None }
+}
+
+#[total]
+pub fn limit(house: &House) -> u64
+    ensures { result ≡ house.now.limit }
+{
+    house.limit
+}
+
+#[total]
+pub fn taken(house: &House) -> u64
+    ensures { result ≡ house.now.taken }
+{
+    house.taken
+}
+
+/// All money paid out. Whatever happened to `house`, it is at most the limit plus the stakes taken in.
+#[total]
+pub fn paid(house: &House) -> u64
+    ensures { result ≡ house.now.paid }
+    ensures promise { result ≤ house.now.limit + house.now.taken }
+{
+    house.paid
+}
+
+/// The most that the markets can still cost, all together.
+#[total]
+pub fn at_risk(house: &House) -> u64
+    ensures { result ≡ specs.total_due house.now.markets }
+{
+    house.at_risk
+}

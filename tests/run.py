@@ -38,6 +38,39 @@ POOL_BUGS = {
     "loses_a_unit": ("take", "pool.used[who] += n;", "pool.used[who] += n - 1;"),
     "charges_user_0": ("take", "pool.used[who] += n;", "pool.used[0] += n;"),
 }
+HOUSE_REWRITES = {"twin": ("due", "if sides < market.stakes {", "if market.stakes > sides {")}
+HOUSE_BUGS = {
+    # `amount - amount` is 0, so this check never refuses. Deleting the check is refused too, but there the build stops
+    # first at names that the proofs use. Here they stay, and it stops at goals.
+    "cash_out_over_limit": ("cash_out", "if amount > house.limit + house.taken - house.paid - others - due(after) {",
+                            "if amount - amount > house.limit + house.taken - house.paid - others - due(after) {"),
+    "refunds_left_out": ("due", "if sides < market.stakes { market.stakes } else { sides }", "sides"),
+    "smaller_side": ("due", "if market.yes < market.no { market.no } else { market.yes }",
+                     "if market.yes < market.no { market.yes } else { market.no }"),
+    "claim_twice": ("claim", "house.bets[id].live = false;", "house.bets[id].live = true;"),
+    "loser_paid": ("claim", "if !same(winner, bet.side) {", "if !same(winner, winner) {"),
+    # With a bare `bet.stake` the two arms are alike, and the build stops at the proof's names instead of at a goal.
+    "claim_pays_stake": ("claim", "            bet.payout\n", "            bet.stake.saturating_add(0)\n"),
+    "cash_out_keeps_sums": ("cash_out", "house.markets[bet.market] = after;", "house.markets[bet.market] = before;"),
+    "cash_out_closes_bet_0": ("cash_out", "house.bets[id].live = false;", "house.bets[0].live = false;"),
+    "resolve_flips_winner": ("resolve", "Status::Won(winner)",
+                             "Status::Won(match winner { Side::Yes => Side::No, Side::No => Side::Yes })"),
+    "canceled_pays_payout": ("claim", "Status::Canceled => bet.stake,", "Status::Canceled => bet.payout.saturating_add(0),"),
+    "place_ignores_side": ("place", "payout > room - on_side {", "payout > room - on_side + on_side {"),
+}
+# `claim` without its clause `refused`, refusing winners whose payout is above their stake. `house` alone can't
+# notice that: it still builds. `house_client`, which promises that a winner is paid, has to be refused.
+HOUSE_DROPPED = [
+    ("claim", """    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.claim_error house.old id ≡ Some e)
+    }
+""", ""),
+    ("claim", "            bet.payout\n", """            if bet.payout > bet.stake {
+                return Err(Error::NothingToClaim);
+            }
+            bet.payout
+"""),
+]
 # Bugs in copies of the library that are built without proofs, to check that the comparison would notice them.
 UNPROVED = {
     "unchanged": None,
@@ -86,7 +119,8 @@ def make_variants():
     expected = {}
     for package, source, rewrites, bugs in (("settle", "src/lib.rt", LIBRARY_REWRITES, LIBRARY_BUGS),
                                             ("market_demo", "src/main.rt", DEMO_REWRITES, DEMO_BUGS),
-                                            ("pool", "src/lib.rt", POOL_REWRITES, POOL_BUGS)):
+                                            ("pool", "src/lib.rt", POOL_REWRITES, POOL_BUGS),
+                                            ("house", "src/lib.rt", HOUSE_REWRITES, HOUSE_BUGS)):
         origin = root / "examples/pool" if package == "pool" else root / package
         code = (origin / source).read_text()
         for name, edit in {"good": None, **rewrites, **bugs}.items():
@@ -111,6 +145,32 @@ def make_variants():
                 (crate / "src/lib.rt").write_text(plant(library, f"unproved {name}", edit))
             build.write_text(text)
         expected[f"//replay_{name}/replay:replay"] = True
+    house = (root / "house/src/lib.rt").read_text()
+    for name, edit in {"good": None, **HOUSE_BUGS}.items():
+        crates = ("house_replay",) if name == "good" else ("house", "house_replay")
+        for package in crates:
+            crate = out / f"house_replay_{name}" / package
+            shutil.copytree(root / package, crate)
+            build, text = crate / "BUILD.bazel", (root / package / "BUILD.bazel").read_text()
+            text = text.replace('"//house"', '"//house_good/house"' if name == "good" else f'"//house_replay_{name}/house"')
+            if name != "good":
+                text = text.replace("name = ", "proved = False, name = ")
+            if package == "house" and edit:
+                (crate / "src/lib.rt").write_text(plant(house, f"unproved {name}", edit))
+            build.write_text(text)
+        expected[f"//house_replay_{name}/house_replay:house_replay"] = True
+    for name, edits in (("good", []), ("dropped_clause", HOUSE_DROPPED)):
+        base = out / f"client_{name}"
+        for package in ("house", "house_client"):
+            shutil.copytree(root / package, base / package)
+        code = (root / "house/src/lib.rt").read_text()
+        for edit in edits:
+            code = plant(code, name, edit)
+        (base / "house/src/lib.rt").write_text(code)
+        build = base / "house_client/BUILD.bazel"
+        build.write_text(build.read_text().replace('"//house"', f'"//client_{name}/house"'))
+        expected[f"//client_{name}/house:house"] = True
+        expected[f"//client_{name}/house_client:house_client"] = name == "good"
     for name, clause in PROBES.items():
         crate = out / f"probe_{name}" / "user"
         (crate / "src").mkdir(parents=True)
@@ -147,7 +207,7 @@ def build(expected):
     for target, must_build in expected.items():
         ok = target in built and target not in refused if must_build else target in refused and target not in built
         right &= ok
-        print("RESULT", "ok   " if ok else "WRONG", target.split("/")[2], "builds" if target in built else
+        print("RESULT", "ok   " if ok else "WRONG", target[2:].split(":")[0], "builds" if target in built else
               f"refused: {refused[target][:110]}" if target in refused else "no verdict")
     return right
 
@@ -159,9 +219,12 @@ if right:
     print()
     demo = out / "bazel-bin/market_demo_good/market_demo/market_demo"
     replay = {name: out / f"bazel-bin/replay_{name}/replay/replay" for name in ("good", *UNPROVED)}
+    houses = {name: out / f"bazel-bin/house_replay_{name}/house_replay/house_replay" for name in ("good", *HOUSE_BUGS)}
     for check in ([root / "tests/compare_demo.py", demo], [root / "tests/contract_model.py"],
                   [root / "tests/compare_library.py", replay["good"]],
-                  [root / "tests/compare_library.py", "--must-differ", *(replay[name] for name in UNPROVED)]):
+                  [root / "tests/compare_library.py", "--must-differ", *(replay[name] for name in UNPROVED)],
+                  [root / "tests/compare_house.py", houses["good"]],
+                  [root / "tests/compare_house.py", "--must-differ", *(houses[name] for name in HOUSE_BUGS)]):
         right &= subprocess.run([sys.executable, "-I", *check]).returncode == 0
 print("\nEVERY CHECK PASSED" if right else "\nSOMETHING IS WRONG, SEE ABOVE")
 sys.exit(not right)

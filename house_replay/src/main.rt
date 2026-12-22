@@ -1,0 +1,244 @@
+//! Applies the operations on standard input to one `House`, through the library's public functions, and prints
+//! what each did. tests/compare_house.py compares this output with a separate model.
+//!
+//! What is proved: no undefined behavior, no panic. What is NOT proved: anything about what this program reads
+//! or prints, or that it ends. It may still abort for lack of memory or stack. The library's contracts say what
+//! each operation does; nothing here is checked against them by the build.
+//!
+//! The first line is `new LIMIT COUNT` (COUNT is the number of markets). Each further line is one of
+//!   place OWNER MARKET yes|no STAKE PAYOUT | cash_out BET AMOUNT | resolve MARKET yes|no | cancel MARKET | claim BET
+//! Each of those gives one line: `ok`, `ok VALUE` or `err NAME`, then the bet and the market that it named
+//! (place shows the new bet), then limit, taken, paid and at_risk.
+//! At the end come every market, every bet, and the totals once more.
+//! Bad input prints a message on standard error, nothing on standard output, and exits with 2.
+
+#![targets("x86_64-linux")]
+#![never_panics]
+
+use house::{Error, House, Side, Status, at_risk, bet, cancel, cash_out, claim, limit, market, new, paid, place, resolve, taken};
+use std::io::{self, Read};
+
+const OUTPUT: u32 = 1;
+const ERRORS: u32 = 2;
+/// A larger `new` could run out of memory and abort without a message.
+const MAX_MARKETS: usize = 1000000;
+
+#[derive(Clone, Copy, Drop)]
+enum Operation {
+    Place(usize, usize, Side, u64, u64),
+    CashOut(usize, u64),
+    Resolve(usize, Side),
+    Cancel(usize),
+    Claim(usize),
+}
+
+fn parse_side(word: &str) -> Option<Side> {
+    match word {
+        "yes" => Some(Side::Yes),
+        "no" => Some(Side::No),
+        _ => None,
+    }
+}
+
+fn parse_new(line: &str) -> Option<(u64, usize)> {
+    let mut words = line.split_ascii_whitespace();
+    let "new" = words.next()? else {
+        return None;
+    };
+    let limit: u64 = words.next()?.parse().ok()?;
+    let count: usize = words.next()?.parse().ok()?;
+    if words.next().is_some() || count > MAX_MARKETS {
+        return None;
+    }
+    Some((limit, count))
+}
+
+fn parse_operation(line: &str) -> Option<Operation> {
+    let mut words = line.split_ascii_whitespace();
+    let operation = match words.next()? {
+        "place" => Operation::Place(
+            words.next()?.parse().ok()?,
+            words.next()?.parse().ok()?,
+            parse_side(words.next()?)?,
+            words.next()?.parse().ok()?,
+            words.next()?.parse().ok()?,
+        ),
+        "cash_out" => Operation::CashOut(words.next()?.parse().ok()?, words.next()?.parse().ok()?),
+        "resolve" => Operation::Resolve(words.next()?.parse().ok()?, parse_side(words.next()?)?),
+        "cancel" => Operation::Cancel(words.next()?.parse().ok()?),
+        "claim" => Operation::Claim(words.next()?.parse().ok()?),
+        _ => return None,
+    };
+    if words.next().is_some() {
+        return None;
+    }
+    Some(operation)
+}
+
+fn side_name(side: Side) -> &'static str {
+    match side {
+        Side::Yes => "yes",
+        Side::No => "no",
+    }
+}
+
+fn status_name(status: Status) -> &'static str {
+    match status {
+        Status::Open => "open",
+        Status::Won(Side::Yes) => "won-yes",
+        Status::Won(Side::No) => "won-no",
+        Status::Canceled => "canceled",
+    }
+}
+
+fn error_name(error: Error) -> &'static str {
+    match error {
+        Error::NoSuchMarket => "NoSuchMarket",
+        Error::NoSuchBet => "NoSuchBet",
+        Error::NotOpen => "NotOpen",
+        Error::StillOpen => "StillOpen",
+        Error::BetClosed => "BetClosed",
+        Error::NothingToClaim => "NothingToClaim",
+        Error::TakenFull => "TakenFull",
+        Error::OverLimit => "OverLimit",
+    }
+}
+
+fn unit_result(result: Result<(), Error>) -> String {
+    match result {
+        Ok(()) => String::from("ok"),
+        Err(error) => format!("err {}", error_name(error)),
+    }
+}
+
+fn show_market(house: &House, id: usize) -> String {
+    match market(house, id) {
+        Some(m) => format!(
+            "market {} yes={} no={} stakes={} status={}",
+            id,
+            m.yes,
+            m.no,
+            m.stakes,
+            status_name(m.status),
+        ),
+        None => format!("market {} none", id),
+    }
+}
+
+fn show_bet(house: &House, id: usize) -> String {
+    match bet(house, id) {
+        Some(b) => format!(
+            "bet {} owner={} market={} side={} stake={} payout={} live={}",
+            id,
+            b.owner,
+            b.market,
+            side_name(b.side),
+            b.stake,
+            b.payout,
+            if b.live { "yes" } else { "no" },
+        ),
+        None => format!("bet {} none", id),
+    }
+}
+
+/// The bet, then its market if there is such a bet.
+fn show_bet_and_market(house: &House, id: usize) -> String {
+    let mut text = show_bet(house, id);
+    if let Some(b) = bet(house, id) {
+        text.push_str(" | ");
+        text.push_str(show_market(house, b.market).as_str());
+    }
+    text
+}
+
+fn show_totals(house: &House) -> String {
+    format!("limit={} taken={} paid={} at_risk={}", limit(house), taken(house), paid(house), at_risk(house))
+}
+
+/// Applies one operation and returns its line, without the totals.
+fn apply(house: &mut House, operation: Operation) -> String {
+    match operation {
+        Operation::Place(owner, m, side, stake, payout) => match place(house, owner, m, side, stake, payout) {
+            Ok(id) => format!("ok {} | {}", id, show_bet_and_market(house, id)),
+            Err(error) => format!("err {} | {}", error_name(error), show_market(house, m)),
+        },
+        Operation::CashOut(id, amount) => {
+            let result = unit_result(cash_out(house, id, amount));
+            format!("{} | {}", result, show_bet_and_market(house, id))
+        }
+        Operation::Resolve(m, winner) => {
+            let result = unit_result(resolve(house, m, winner));
+            format!("{} | {}", result, show_market(house, m))
+        }
+        Operation::Cancel(m) => {
+            let result = unit_result(cancel(house, m));
+            format!("{} | {}", result, show_market(house, m))
+        }
+        Operation::Claim(id) => {
+            let result = match claim(house, id) {
+                Ok(amount) => format!("ok {}", amount),
+                Err(error) => format!("err {}", error_name(error)),
+            };
+            format!("{} | {}", result, show_bet_and_market(house, id))
+        }
+    }
+}
+
+fn push_line(text: &mut String, line: String) {
+    text.push_str(line.as_str());
+    text.push_str("\n");
+}
+
+/// The whole output, or the message for the first bad line.
+fn replay(input: &str) -> Result<String, String> {
+    let mut lines = input.lines();
+    let Some((most, count)) = lines.next().and_then(parse_new) else {
+        return Err(format!("error: line 1: expected `new LIMIT COUNT`, COUNT at most {}\n", MAX_MARKETS));
+    };
+    let mut house = new(most, count);
+    let mut text = String::new();
+    let mut number: u64 = 1;
+    for line in lines {
+        number = number.saturating_add(1);
+        let Some(operation) = parse_operation(line) else {
+            return Err(format!("error: line {}: not an operation: {}\n", number, line));
+        };
+        let done = apply(&mut house, operation);
+        push_line(&mut text, format!("{} | {}", done, show_totals(&house)));
+    }
+    for id in 0..count {
+        push_line(&mut text, show_market(&house, id));
+    }
+    for id in 0..usize::MAX {
+        if bet(&house, id).is_none() {
+            break;
+        }
+        push_line(&mut text, show_bet(&house, id));
+    }
+    push_line(&mut text, show_totals(&house));
+    Ok(text)
+}
+
+/// Prints the message and returns the exit status. A failed write of a message changes nothing.
+#[unconfined]
+fn fail(message: &str, status: u8) -> u8 {
+    match io::write_all(ERRORS, message.as_bytes()) {
+        Ok(()) => status,
+        Err(_) => status,
+    }
+}
+
+#[unconfined]
+fn main() -> u8 {
+    let mut input = String::new();
+    if io::stdin().read_to_string(&mut input).is_err() {
+        return fail("error: can't read standard input as UTF-8 text\n", 2);
+    }
+    match replay(input.as_str()) {
+        Ok(text) => match io::write_all(OUTPUT, text.as_bytes()) {
+            Ok(()) => 0,
+            Err(_) => fail("error: can't write the output\n", 1),
+        },
+        Err(message) => fail(message.as_str(), 2),
+    }
+}

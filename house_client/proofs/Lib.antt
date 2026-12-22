@@ -1,0 +1,33 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.house.specs.Lemmas.Promise use anyone_can_end, refunds_paid, winners_paid
+from Rattle.house_client.crate.needs use
+    always_canceled-returns-goal, always_resolved-returns-goal, refund_paid-returns-goal,
+    winner_paid-returns-goal
+
+pub from Rattle.core.specs.Lemmas.Auto use with_elements as default_tactic
+
+-- Each lemma takes clauses of `house` as hypotheses. Here they are the real ones, from the call.
+
+pub winner_paid-returns {𝓁} : winner_paid-returns-goal {𝓁}
+winner_paid-returns known =
+  winners_paid known.args.book.old known.args.id known.args.bet known.claim.result
+    known.requires.found known.requires.live known.requires.won
+    known.claim.ensures.refused (λ amount is. (known.claim.ensures.done amount is).0)
+
+pub refund_paid-returns {𝓁} : refund_paid-returns-goal {𝓁}
+refund_paid-returns known =
+  refunds_paid known.args.book.old known.args.id known.args.bet known.claim.result
+    known.requires.found known.requires.live known.requires.canceled
+    known.claim.ensures.refused (λ amount is. (known.claim.ensures.done amount is).0)
+
+pub always_canceled-returns {𝓁} : always_canceled-returns-goal {𝓁}
+always_canceled-returns known =
+  anyone_can_end known.args.book.old known.args.m known.cancel.result
+    known.requires.exists known.requires.open known.cancel.ensures.refused
+
+pub always_resolved-returns {𝓁} : always_resolved-returns-goal {𝓁}
+always_resolved-returns known =
+  anyone_can_end known.args.book.old known.args.m known.resolve.result
+    known.requires.exists known.requires.open known.resolve.ensures.refused
