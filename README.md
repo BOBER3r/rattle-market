@@ -74,8 +74,9 @@ One of the planted bugs makes the check on a cash-out useless. `amount - amount`
 That's still ordinary code that would run. Rattle refuses to build it, and names numbers for which the proof fails: a cash-out of 1, with 0 everywhere else. From [the log](receipts/2026-12-22.log), shortened:
 
 ```
-error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails,
-       at `known.args.amount` = 1, and 0 for every other atom.
+error: `omega`: the goal does not follow from what it read.
+       All of that holds, and the goal fails, at `known.args.amount` = 1,
+       and 0 for every other atom.
 
 error: `cash_out` has goals that its tactic doesn't prove
    --> house_cash_out_over_limit/house/src/lib.rt:133:1
@@ -83,11 +84,10 @@ error: `cash_out` has goals that its tactic doesn't prove
 
 ```mermaid
 flowchart LR
-    C["Code and its promises<br/>src/lib.rt"] --> R{"Rattle:<br/>do the promises hold<br/>for every input?"}
-    P["Proofs<br/>proofs/"] --> R
-    R -->|no| X["It doesn't build"]
-    R -->|yes| B["Compiled library"]
-    B --> T["Compared with a<br/>separate model in Python"]
+    C["Code + promises"] --> R["Rattle checks<br/>every input"]
+    P["Proofs"] --> R
+    R -->|holds| B["It builds"]
+    R -->|doesn't hold| X["No build"]
 ```
 
 The casino is 355 lines of code and promises, and 1,346 lines of specs, lemmas and proofs. AI agents wrote both. Rattle checks the proofs, so you don't have to trust the agents about them. You do have to read the promises.
@@ -97,7 +97,7 @@ The casino is 355 lines of code and promises, and 1,346 lines of specs, lemmas a
 **The casino (`house/`)** takes the other side of every bet, on any number of YES/NO markets.
 
 - **It never loses more than its limit**, however the bets, cash-outs and markets go. What it has paid out is never more than its limit plus the stakes it took in.
-- **Winners can be paid.** Once a market has ended, every unpaid bet on the winning side can be claimed for its full payout.
+- **Winners can claim in full.** Once a market has ended, every unpaid bet on the winning side can be claimed for its full payout.
 - **Markets can end.** Any open market can be resolved or canceled. Refunds count against the limit too, and an unpaid bet on a canceled market gets its whole stake back.
 
 **The market (`settle/`)** holds the coins of a YES/NO prediction market.
