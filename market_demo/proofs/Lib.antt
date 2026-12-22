@@ -1,0 +1,497 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Modified: the output loop and its proof are adapted from Rattle's
+-- tests/programs/inputs/echo; the rest was written for this project.
+
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use ℕ, ◌≤◌
+from Rattle.core.specs.Lemmas.Auto use with_elements
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound, has_some, is_nil
+from Rattle.market_demo.crate.needs use
+    account_value-returns-goal, deposits-returns-in-Err-goal, deposits-returns-in-Err-2-goal,
+    main-returns-goal, match_full-returns-goal, match_full-returns-in-Err-goal,
+    order_value-returns-goal, place_orders-returns-goal, place_orders-returns-in-Err-goal,
+    place_orders-returns-in-Err-2-goal, print-needs, redeem_winner-returns-in-Err-goal,
+    resolve_market-returns-in-Err-goal, valid_report-returns-clause-conserved-goal,
+    valid_report-returns-clause-drained-goal,
+    valid_report-returns-clause-rendered-goal, withdraw_all-returns-goal,
+    withdraw_all-returns-in-Err-goal, withdraw_all-returns-in-Err-2-goal,
+    read_snapshot-overflow_add-result-goal, read_snapshot-overflow_mul-result-goal,
+    read_snapshot-overflow_mul-result-2-goal
+use Rattle.market_demo.specs as specs
+from Rattle.market_demo.specs use
+    Behind, Step, Valid, after_deposits, after_match, after_orders, after_redeem, after_resolve,
+    after_withdrawals, at_first, debited, matched_state, placed_state, state1, state2, state3, state4,
+    state5, state6, step_of, titled, valid_conserved, valid_drained, withdrawn, wrote
+use Rattle.std.contracts as std_contracts
+from Rattle.std.specs.System.Io use count_of, decode
+from Rattle.std.specs.Lemmas.Claims use only_own
+from Rattle.settle.specs.Lemmas.Sum use sum-set, sum-set-at
+from Rattle.settle.specs use account_at, cost, credit, deposited, empty_account, escrow, free_at, matched, no_order, order_at, payable, placed, refill
+from Rattle.settle.specs.Lemmas.Ledger use account-found, cost-covered, costs-covered, credit-totals, credit-undoes, escrow-filled, escrow-placed, filled, filled-undoes, order-found, refund-split, traded, traded-totals
+from Rattle.settle.specs.Lemmas.Exact use match-exact, place-exact, redeem-exact, withdraw-exact
+from Rattle.settle.types use Account, Market, No, Order, Side, Yes
+from Rattle.market_demo.types use Snapshot
+from RattleGenerated.Prelude use Err, List, None, Ok, Result, Some, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≢◌, ◌⊎◌
+from RattleIntegers.Integer use negsuc, pos, ℤ
+from RattleStatements.Proofs.OwnCalls use own_steps
+from native.List use drop, get_elem?, get_elem?-eq-none, get_or, get_or-eq_default, get_or-replicate, get_or-set-ne, get_or-set_same, length, length-set, lengths, set
+from std.List use [], append-nil, append_assoc, ◌++◌, ◌∷◌
+from std.Logic use inl, inr
+from std.Path use ap, refl, subst, sym, ◌∙◌, ◌≡◌
+from text.TextBytes use bytes
+
+pub ruleset default_tactic = (with_elements, lengths, append-nil, append_assoc, sum-set, sum-set-at, cost-covered, costs-covered, credit-totals, credit-undoes, escrow-filled, escrow-placed, filled-undoes, refund-split, traded-totals, place-exact, match-exact, redeem-exact, withdraw-exact)
+
+none_default : {A : Type 0} (xs : List A) (i : ℕ) (default : A) →
+    get_elem? xs i ≡ None → get_or xs i default ≡ default
+none_default xs i default missing =
+    let cases : (i < length xs) ⊎ (length xs ≤ i) = omega in
+    elim cases [
+      | inl inside ↦ let (value, found) = has_some xs i inside in absurd (cc (found, missing))
+      | inr outside ↦ get_or-eq_default xs default outside
+    ]
+
+pub account_value-returns {𝓁} : account_value-returns-goal {𝓁}
+account_value-returns known = elim known.match-account.branch [
+  | inl some ↦
+      let found : get_elem? known.args.market.now.accounts known.args.who ≡ Some known.match-account.value = grind in
+      sym (account-found known.args.market.now.accounts known.args.who found)
+  | inr none ↦
+      let missing : get_elem? known.args.market.now.accounts known.args.who ≡ None = grind in
+      grind (none_default known.args.market.now.accounts known.args.who empty_account missing)
+]
+
+pub order_value-returns {𝓁} : order_value-returns-goal {𝓁}
+order_value-returns known = elim known.match-order.branch [
+  | inl some ↦
+      let found : get_elem? known.args.market.now.orders known.args.id ≡ Some known.match-order.value = grind in
+      sym (order-found known.args.market.now.orders known.args.id found)
+  | inr none ↦
+      let missing : get_elem? known.args.market.now.orders known.args.id ≡ None = grind in
+      grind (none_default known.args.market.now.orders known.args.id no_order missing)
+]
+
+short_escrow : (orders : List Order) → length orders ≤ 2 →
+    escrow orders ≡ cost (order_at orders 0) + cost (order_at orders 1)
+short_escrow [] _ = refl
+short_escrow (first ∷ []) _ = omega
+short_escrow (first ∷ second ∷ rest) bound =
+    let empty : rest ≡ [] = is_nil rest omega in rw empty omega
+
+pub read_snapshot-overflow_mul-result {𝓁} : read_snapshot-overflow_mul-result-goal {𝓁}
+read_snapshot-overflow_mul-result known = grind (
+    short_escrow known.args.market.now.orders known.requires,
+    known.ranges.market-invariant.conserved,
+    known.order_value-yes_order.ensures.value, known.order_value-no_order.ensures.value,
+    known.vault-current_vault.ensures.value, known.vault-current_vault.range)
+
+pub read_snapshot-overflow_mul-result-2 {𝓁} : read_snapshot-overflow_mul-result-2-goal {𝓁}
+read_snapshot-overflow_mul-result-2 known = grind (
+    short_escrow known.args.market.now.orders known.requires,
+    known.ranges.market-invariant.conserved,
+    known.order_value-yes_order.ensures.value, known.order_value-no_order.ensures.value,
+    known.vault-current_vault.ensures.value, known.vault-current_vault.range)
+
+pub read_snapshot-overflow_add-result {𝓁} : read_snapshot-overflow_add-result-goal {𝓁}
+read_snapshot-overflow_add-result known = grind (
+    short_escrow known.args.market.now.orders known.requires,
+    known.ranges.market-invariant.conserved,
+    known.order_value-yes_order.ensures.value, known.order_value-no_order.ensures.value,
+    known.vault-current_vault.ensures.value, known.vault-current_vault.range)
+
+place_step : (old new : Market) (who : ℕ) (side : Side) (price quantity : ℕ) →
+    who < length old.accounts → price * quantity ≤ free_at old.accounts who →
+    record new { accounts = credit new.accounts who (price * quantity) } ≡ placed old who side price quantity →
+    new ≡ placed_state old who side price quantity
+place_step old new who side price quantity inside enough done =
+    let restored = credit-undoes old.accounts who (price * quantity) inside enough in
+    place-exact new (placed_state old who side price quantity) who (price * quantity)
+      (grind (done, restored))
+
+match_step : (old new : Market) (yes_id no_id fill refund : ℕ) →
+    yes_id < length old.orders → no_id < length old.orders → yes_id ≢ no_id →
+    fill ≤ (order_at old.orders yes_id).remaining → fill ≤ (order_at old.orders no_id).remaining →
+    record new { orders = refill (refill new.orders yes_id fill) no_id fill }
+      ≡ matched old yes_id no_id fill refund →
+    new ≡ matched_state old yes_id no_id fill refund
+match_step old new yes_id no_id fill refund yes-in no-in apart enough also done =
+    let (left-order, left) = has_some old.orders yes_id yes-in in
+    let (right-order, right) = has_some old.orders no_id no-in in
+    let left-read : order_at old.orders yes_id ≡ left-order = order-found old.orders yes_id left in
+    let right-read : order_at old.orders no_id ≡ right-order = order-found old.orders no_id right in
+    let left-at : get_elem? old.orders yes_id ≡ Some (order_at old.orders yes_id) = cc (left, left-read) in
+    let right-at : get_elem? old.orders no_id ≡ Some (order_at old.orders no_id) = cc (right, right-read) in
+    let restored = filled-undoes old.orders yes_id no_id fill apart left-at right-at enough also in
+    match-exact new (matched_state old yes_id no_id fill refund) yes_id no_id fill
+      (grind (done, restored))
+
+withdraw_step : (old new : Market) (who amount : ℕ) →
+    who < length old.accounts → amount ≤ free_at old.accounts who →
+    deposited new who amount ≡ old → new ≡ withdrawn old who amount
+withdraw_step old new who amount inside enough done =
+    let restored = credit-undoes old.accounts who amount inside enough in
+    withdraw-exact new (withdrawn old who amount) who amount (grind (done, restored))
+
+pub place_orders-returns {𝓁} : place_orders-returns-goal {𝓁}
+place_orders-returns known =
+    let first = place_step known.args.market.old known.borrow-place.new 0 Yes
+        known.args.yes_price known.args.quantity (grind) (grind)
+        (known.place.ensures.done known.in-Ok.field-0 known.in-Ok.is).1 in
+    let second = place_step known.borrow-place.new known.borrow-place-2.new 1 No
+        known.args.no_price known.args.quantity (grind first) (grind first)
+        (known.place-2.ensures.done known.in-Ok-place.field-0 known.in-Ok-place.is).1 in
+    grind (second, known.render_step.ensures.value)
+
+pub match_full-returns {𝓁} : match_full-returns-goal {𝓁}
+match_full-returns known =
+    let done = known.match_orders.ensures.done known.in-Ok.field-0 known.in-Ok.is in
+    let yes-price : (order_at known.args.market.old.orders 0).price ≡ known.args.yes_price = grind in
+    let no-price : (order_at known.args.market.old.orders 1).price ≡ known.args.no_price = grind in
+    let released : known.in-Ok.field-0 + 100 * known.args.quantity ≡
+        (known.args.yes_price + known.args.no_price) * known.args.quantity = grind (done.0, yes-price, no-price) in
+    let split = refund-split (known.args.yes_price + known.args.no_price) known.args.quantity (grind) in
+    let refund-is : known.in-Ok.field-0 ≡ specs.refund known.args.yes_price known.args.no_price known.args.quantity =
+        omega (released, split) in
+    let exact = match_step known.args.market.old known.borrow-match_orders.new 0 1 known.args.quantity
+        known.in-Ok.field-0 (grind) (grind) (grind) (grind) (grind) done.1 in
+    grind (refund-is, exact, known.render_step.ensures.value)
+
+pub withdraw_all-returns {𝓁} : withdraw_all-returns-goal {𝓁}
+withdraw_all-returns known =
+    let first = withdraw_step known.args.market.old known.borrow-withdraw.new 0
+        known.account_value-first.result.free (grind) (grind)
+        (known.withdraw.ensures.done known.in-Ok.is) in
+    let second = withdraw_step known.borrow-withdraw.new known.borrow-withdraw-2.new 1
+        known.account_value-second.result.free (grind first) (grind first)
+        (known.withdraw-2.ensures.done known.in-Ok-withdraw.is) in
+    grind (second, known.render_step.ensures.value)
+
+state5_length : (yes_price no_price quantity : ℕ) (winner : Side) →
+    length (state5 yes_price no_price quantity winner).accounts ≡ 2
+state5_length _ _ _ _ = grind lengths
+
+traded-first : (accounts : List Account) (quantity refund : ℕ) → length accounts ≡ 2 →
+    account_at (traded accounts 0 1 quantity 1 refund) 0 ≡
+      record (account_at accounts 0) { yes = (account_at accounts 0).yes + quantity }
+traded-first accounts quantity refund long = grind (get_or-set_same, get_or-set-ne, length-set)
+
+traded-second : (accounts : List Account) (quantity refund : ℕ) → length accounts ≡ 2 →
+    account_at (traded accounts 0 1 quantity 1 refund) 1 ≡
+      record (account_at accounts 1) {
+        free = (account_at accounts 1).free + refund;
+        no = (account_at accounts 1).no + quantity
+      }
+traded-second accounts quantity refund long = grind (get_or-set_same, get_or-set-ne, length-set)
+
+state2_length : (yes_price no_price quantity : ℕ) →
+    length (state2 yes_price no_price quantity).accounts ≡ 2
+state2_length _ _ _ = grind lengths
+
+state1_first : account_at state1.accounts 0 ≡ record { free = 1000; yes = 0; no = 0 }
+state1_first = grind (get_or-replicate, get_or-set_same, get_or-set-ne, lengths)
+
+state1_second : account_at state1.accounts 1 ≡ record { free = 1000; yes = 0; no = 0 }
+state1_second = grind (get_or-replicate, get_or-set_same, get_or-set-ne, lengths)
+
+state2_first : (yes_price no_price quantity : ℕ) →
+    account_at (state2 yes_price no_price quantity).accounts 0 ≡
+      record { free = 1000 - yes_price * quantity; yes = 0; no = 0 }
+state2_first _ _ _ = grind (state1_first, state1_second, get_or-set_same, get_or-set-ne, lengths)
+
+state2_second : (yes_price no_price quantity : ℕ) →
+    account_at (state2 yes_price no_price quantity).accounts 1 ≡
+      record { free = 1000 - no_price * quantity; yes = 0; no = 0 }
+state2_second _ _ _ = grind (state1_first, state1_second, get_or-set_same, get_or-set-ne, lengths)
+
+state3_first : (yes_price no_price quantity : ℕ) → Valid yes_price no_price quantity →
+    account_at (state3 yes_price no_price quantity).accounts 0 ≡
+      record { free = 1000 - yes_price * quantity; yes = quantity; no = 0 }
+state3_first yes_price no_price quantity valid =
+    let owners : ((order_at (state2 yes_price no_price quantity).orders 0).owner ≡ 0)
+        × ((order_at (state2 yes_price no_price quantity).orders 1).owner ≡ 1) = grind in
+    grind (state2_first yes_price no_price quantity, state2_second yes_price no_price quantity,
+      traded-first (state2 yes_price no_price quantity).accounts quantity
+        (specs.refund yes_price no_price quantity) (state2_length yes_price no_price quantity), owners)
+
+state3_second : (yes_price no_price quantity : ℕ) → Valid yes_price no_price quantity →
+    account_at (state3 yes_price no_price quantity).accounts 1 ≡
+      record { free = 1000 - no_price * quantity + specs.refund yes_price no_price quantity;
+        yes = 0; no = quantity }
+state3_second yes_price no_price quantity valid =
+    let owners : ((order_at (state2 yes_price no_price quantity).orders 0).owner ≡ 0)
+        × ((order_at (state2 yes_price no_price quantity).orders 1).owner ≡ 1) = grind in
+    grind (state2_first yes_price no_price quantity, state2_second yes_price no_price quantity,
+      traded-second (state2 yes_price no_price quantity).accounts quantity
+        (specs.refund yes_price no_price quantity) (state2_length yes_price no_price quantity), owners)
+
+state4_backing : (yes_price no_price quantity : ℕ) (winner : Side) →
+    (state4 yes_price no_price quantity winner).backing ≡ 100 * quantity
+state4_backing _ _ _ _ = grind
+
+state5_backing : (yes_price no_price quantity : ℕ) (winner : Side) →
+    Valid yes_price no_price quantity → (state5 yes_price no_price quantity winner).backing ≡ 0
+state5_backing yes_price no_price quantity Yes valid =
+    let paid : 100 * payable (state4 yes_price no_price quantity Yes).outcome
+        (account_at (state4 yes_price no_price quantity Yes).accounts 0) ≡ 100 * quantity =
+        grind (state3_first yes_price no_price quantity valid) in
+    omega (state4_backing yes_price no_price quantity Yes, paid)
+state5_backing yes_price no_price quantity No valid =
+    let paid : 100 * payable (state4 yes_price no_price quantity No).outcome
+        (account_at (state4 yes_price no_price quantity No).accounts 1) ≡ 100 * quantity =
+        grind (state3_second yes_price no_price quantity valid) in
+    omega (state4_backing yes_price no_price quantity No, paid)
+
+-- Each of the library's states holds the plain numbers of its step.
+
+same_step : (state : Snapshot) (step : Step) →
+    state.first ≡ record { free = step.free0; yes = step.yes0; no = step.no0 } →
+    state.second ≡ record { free = step.free1; yes = step.yes1; no = step.no1 } →
+    state.locked ≡ step.locked → state.backing ≡ step.backing → state.vault ≡ step.vault →
+    step_of state ≡ step
+same_step state step first second locked backing vault = λ i. record {
+  free0 = (first i).free; yes0 = (first i).yes; no0 = (first i).no;
+  free1 = (second i).free; yes1 = (second i).yes; no1 = (second i).no;
+  locked = locked i; backing = backing i; vault = vault i;
+}
+
+agree1 : step_of (specs.snapshot state1) ≡ after_deposits
+agree1 = same_step (specs.snapshot state1) after_deposits state1_first state1_second grind grind grind
+
+agree2 : (y n q : ℕ) → step_of (specs.snapshot (state2 y n q)) ≡ after_orders y n q
+agree2 y n q = same_step (specs.snapshot (state2 y n q)) (after_orders y n q)
+    (state2_first y n q) (state2_second y n q) grind grind grind
+
+agree3 : (y n q : ℕ) → Valid y n q → step_of (specs.snapshot (state3 y n q)) ≡ after_match y n q
+agree3 y n q valid = same_step (specs.snapshot (state3 y n q)) (after_match y n q)
+    (state3_first y n q valid) (state3_second y n q valid) grind grind grind
+
+agree4 : (y n q : ℕ) (winner : Side) → Valid y n q →
+    step_of (specs.snapshot (state4 y n q winner)) ≡ after_resolve y n q
+agree4 y n q winner valid = same_step (specs.snapshot (state4 y n q winner)) (after_resolve y n q)
+    (state3_first y n q valid) (state3_second y n q valid) grind grind grind
+
+state3_length : (y n q : ℕ) → length (state3 y n q).accounts ≡ 2
+state3_length _ _ _ = grind lengths
+
+state5_first : (y n q : ℕ) (winner : Side) → Valid y n q →
+    account_at (state5 y n q winner).accounts 0 ≡ record {
+      free = (after_redeem y n q winner).free0;
+      yes = (after_redeem y n q winner).yes0;
+      no = (after_redeem y n q winner).no0
+    }
+state5_first y n q Yes valid = grind (state3_first y n q valid, state3_length y n q, get_or-set_same, length-set)
+state5_first y n q No valid = grind (state3_first y n q valid, state3_length y n q, get_or-set-ne, length-set)
+
+state5_second : (y n q : ℕ) (winner : Side) → Valid y n q →
+    account_at (state5 y n q winner).accounts 1 ≡ record {
+      free = (after_redeem y n q winner).free1;
+      yes = (after_redeem y n q winner).yes1;
+      no = (after_redeem y n q winner).no1
+    }
+state5_second y n q Yes valid = grind (state3_second y n q valid, state3_length y n q, get_or-set-ne, length-set)
+state5_second y n q No valid = grind (state3_second y n q valid, state3_length y n q, get_or-set_same, length-set)
+
+state6_first : (y n q : ℕ) (winner : Side) → Valid y n q →
+    account_at (state6 y n q winner).accounts 0 ≡ record {
+      free = 0;
+      yes = (after_redeem y n q winner).yes0;
+      no = (after_redeem y n q winner).no0
+    }
+state6_first y n q winner valid =
+    grind (state5_first y n q winner valid, state5_length y n q winner, get_or-set_same, get_or-set-ne, length-set)
+
+state6_second : (y n q : ℕ) (winner : Side) → Valid y n q →
+    account_at (state6 y n q winner).accounts 1 ≡ record {
+      free = 0;
+      yes = (after_redeem y n q winner).yes1;
+      no = (after_redeem y n q winner).no1
+    }
+state6_second y n q winner valid =
+    grind (state5_second y n q winner valid, state5_length y n q winner, get_or-set_same, get_or-set-ne, length-set)
+
+agree5 : (y n q : ℕ) (winner : Side) → Valid y n q →
+    step_of (specs.snapshot (state5 y n q winner)) ≡ after_redeem y n q winner
+agree5 y n q Yes valid = same_step (specs.snapshot (state5 y n q Yes)) (after_redeem y n q Yes)
+    (state5_first y n q Yes valid) (state5_second y n q Yes valid) grind (state5_backing y n q Yes valid) grind
+agree5 y n q No valid = same_step (specs.snapshot (state5 y n q No)) (after_redeem y n q No)
+    (state5_first y n q No valid) (state5_second y n q No valid) grind (state5_backing y n q No valid) grind
+
+-- The two withdrawals take out all 2000 coins.
+state6_vault : (y n q : ℕ) (winner : Side) → Valid y n q → (state6 y n q winner).vault ≡ 0
+state6_vault y n q winner valid =
+    let first = state5_first y n q winner valid in
+    let second = state5_second y n q winner valid in
+    let split = refund-split (y + n) q omega in
+    let costs : (y * q ≤ 1000) × (n * q ≤ 1000) = grind in
+    let all : (after_redeem y n q winner).free0 + (after_redeem y n q winner).free1 ≡ 2000 =
+        elim winner as (λ w. (after_redeem y n q w).free0 + (after_redeem y n q w).free1 ≡ 2000) [
+          | Yes ↦ grind (split, costs)
+          | No ↦ grind (split, costs)
+        ] in
+    let still : (account_at (withdrawn (state5 y n q winner) 0 (after_redeem y n q winner).free0).accounts 1).free
+        ≡ (after_redeem y n q winner).free1 =
+        grind (second, get_or-set-ne, length-set) in
+    let before : (state5 y n q winner).vault ≡ 2000 = grind in
+    grind (first, still, all, before)
+
+agree6 : (y n q : ℕ) (winner : Side) → Valid y n q →
+    step_of (specs.snapshot (state6 y n q winner)) ≡ after_withdrawals y n q winner
+agree6 y n q Yes valid = same_step (specs.snapshot (state6 y n q Yes)) (after_withdrawals y n q Yes)
+    (state6_first y n q Yes valid) (state6_second y n q Yes valid) grind (state5_backing y n q Yes valid)
+    (state6_vault y n q Yes valid)
+agree6 y n q No valid = same_step (specs.snapshot (state6 y n q No)) (after_withdrawals y n q No)
+    (state6_first y n q No valid) (state6_second y n q No valid) grind (state5_backing y n q No valid)
+    (state6_vault y n q No valid)
+
+plain-conserved : (y n q : ℕ) (winner : Side) → Valid y n q → valid_conserved y n q winner
+plain-conserved y n q winner valid =
+    let split = refund-split (y + n) q omega in
+    let costs : (y * q ≤ 1000) × (n * q ≤ 1000) = grind in
+    elim winner as (λ w. valid_conserved y n q w) [
+      | Yes ↦ grind (split, costs)
+      | No ↦ grind (split, costs)
+    ]
+
+pub valid_report-returns-clause-conserved {𝓁} : valid_report-returns-clause-conserved-goal {𝓁}
+valid_report-returns-clause-conserved known =
+    plain-conserved known.args.yes_price known.args.no_price known.args.quantity known.args.winner known.requires
+
+pub valid_report-returns-clause-drained {𝓁} : valid_report-returns-clause-drained-goal {𝓁}
+valid_report-returns-clause-drained _ = refl
+
+pub valid_report-returns-clause-rendered {𝓁} : valid_report-returns-clause-rendered-goal {𝓁}
+valid_report-returns-clause-rendered known =
+    let first : known.deposits.result ≡ titled (bytes "deposits") after_deposits =
+        cc (known.deposits.ensures.value.0, known.deposits.ensures.value.1) ∙ ap (titled (bytes "deposits")) agree1 in
+    let second : known.place_orders.result ≡ titled (bytes "orders") (after_orders known.args.yes_price known.args.no_price known.args.quantity) =
+        cc (known.place_orders.ensures.value.0, known.place_orders.ensures.value.1) ∙ ap (titled (bytes "orders")) (agree2 known.args.yes_price known.args.no_price known.args.quantity) in
+    let third : known.match_full.result ≡ titled (bytes "matched") (after_match known.args.yes_price known.args.no_price known.args.quantity) =
+        cc (known.match_full.ensures.value.0, known.match_full.ensures.value.1) ∙ ap (titled (bytes "matched")) (agree3 known.args.yes_price known.args.no_price known.args.quantity known.requires) in
+    let fourth : known.resolve_market.result ≡ titled (bytes "resolved") (after_resolve known.args.yes_price known.args.no_price known.args.quantity) =
+        cc (known.resolve_market.ensures.value.0, known.resolve_market.ensures.value.1) ∙ ap (titled (bytes "resolved")) (agree4 known.args.yes_price known.args.no_price known.args.quantity known.args.winner known.requires) in
+    let fifth : known.redeem_winner.result ≡ titled (bytes "redeemed") (after_redeem known.args.yes_price known.args.no_price known.args.quantity known.args.winner) =
+        cc (known.redeem_winner.ensures.value.0, known.redeem_winner.ensures.value.1) ∙ ap (titled (bytes "redeemed")) (agree5 known.args.yes_price known.args.no_price known.args.quantity known.args.winner known.requires) in
+    let sixth : known.withdraw_all.result ≡ titled (bytes "withdrawn") (after_withdrawals known.args.yes_price known.args.no_price known.args.quantity known.args.winner) =
+        cc (known.withdraw_all.ensures.value.0, known.withdraw_all.ensures.value.1) ∙ ap (titled (bytes "withdrawn")) (agree6 known.args.yes_price known.args.no_price known.args.quantity known.args.winner known.requires) in
+    rw (
+        known.into_bytes.ensures.value,
+        known.push_str-6.ensures.value, known.as_str-6.ensures.value, sixth,
+        known.push_str-5.ensures.value, known.as_str-5.ensures.value, fifth,
+        known.push_str-4.ensures.value, known.as_str-4.ensures.value, fourth,
+        known.push_str-3.ensures.value, known.as_str-3.ensures.value, third,
+        known.push_str-2.ensures.value, known.as_str-2.ensures.value, second,
+        known.push_str.ensures.value, known.as_str.ensures.value, first,
+        known.new-text.ensures.value, append-nil _) refl
+
+pub match_full-returns-in-Err {𝓁} : match_full-returns-in-Err-goal {𝓁}
+match_full-returns-in-Err known = absurd (grind (
+    known.match_orders.ensures.refused known.in-Err.field-0, known.in-Err.is, known.prove))
+
+pub redeem_winner-returns-in-Err {𝓁} : redeem_winner-returns-in-Err-goal {𝓁}
+redeem_winner-returns-in-Err known = absurd (grind (
+    known.redeem.ensures.refused known.in-Err.field-0, known.in-Err.is, known.prove))
+
+pub deposits-returns-in-Err {𝓁} : deposits-returns-in-Err-goal {𝓁}
+deposits-returns-in-Err known = absurd (grind (
+    known.deposit.ensures.refused known.in-Err.field-0, known.in-Err.is, known.prove))
+
+pub deposits-returns-in-Err-2 {𝓁} : deposits-returns-in-Err-2-goal {𝓁}
+deposits-returns-in-Err-2 known = absurd (grind (
+    known.deposit-2.ensures.refused known.in-Err-deposit.field-0, known.in-Err-deposit.is, known.prove-2))
+
+pub place_orders-returns-in-Err {𝓁} : place_orders-returns-in-Err-goal {𝓁}
+place_orders-returns-in-Err known = absurd (grind (
+    known.place.ensures.refused known.in-Err.field-0, known.in-Err.is, known.prove))
+
+pub place_orders-returns-in-Err-2 {𝓁} : place_orders-returns-in-Err-2-goal {𝓁}
+place_orders-returns-in-Err-2 known = absurd (grind (
+    known.place-2.ensures.refused known.in-Err-place.field-0, known.in-Err-place.is, known.prove-2))
+
+pub resolve_market-returns-in-Err {𝓁} : resolve_market-returns-in-Err-goal {𝓁}
+resolve_market-returns-in-Err known = absurd (grind (
+    known.resolve.ensures.refused known.in-Err.field-0, known.in-Err.is, known.prove))
+
+pub withdraw_all-returns-in-Err {𝓁} : withdraw_all-returns-in-Err-goal {𝓁}
+withdraw_all-returns-in-Err known = absurd (grind (
+    known.withdraw.ensures.refused known.in-Err.field-0, known.in-Err.is, known.prove))
+
+pub withdraw_all-returns-in-Err-2 {𝓁} : withdraw_all-returns-in-Err-2-goal {𝓁}
+withdraw_all-returns-in-Err-2 known = absurd (grind (
+    known.withdraw-2.ensures.refused known.in-Err-withdraw.field-0, known.in-Err-withdraw.is, known.prove-2))
+
+-- Two whole reports, worked out by hand from the rules. The first argument is the program's name.
+
+report-60-45-10-yes : specs.report [ bytes "market_demo", bytes "60", bytes "45", bytes "10", bytes "yes" ] ≡
+    bytes "deposits:\naccount 0: free=1000 yes=0 no=0\naccount 1: free=1000 yes=0 no=0\nlocked: 0\nbacking: 0\nvault: 2000\n" ++
+    bytes "orders:\naccount 0: free=400 yes=0 no=0\naccount 1: free=550 yes=0 no=0\nlocked: 1050\nbacking: 0\nvault: 2000\n" ++
+    bytes "matched:\naccount 0: free=400 yes=10 no=0\naccount 1: free=600 yes=0 no=10\nlocked: 0\nbacking: 1000\nvault: 2000\n" ++
+    bytes "resolved:\naccount 0: free=400 yes=10 no=0\naccount 1: free=600 yes=0 no=10\nlocked: 0\nbacking: 1000\nvault: 2000\n" ++
+    bytes "redeemed:\naccount 0: free=1400 yes=0 no=0\naccount 1: free=600 yes=0 no=10\nlocked: 0\nbacking: 0\nvault: 2000\n" ++
+    bytes "withdrawn:\naccount 0: free=0 yes=0 no=0\naccount 1: free=0 yes=0 no=10\nlocked: 0\nbacking: 0\nvault: 0\n"
+report-60-45-10-yes = refl
+
+report-99-99-10-no : specs.report [ bytes "market_demo", bytes "99", bytes "99", bytes "10", bytes "no" ] ≡
+    bytes "deposits:\naccount 0: free=1000 yes=0 no=0\naccount 1: free=1000 yes=0 no=0\nlocked: 0\nbacking: 0\nvault: 2000\n" ++
+    bytes "orders:\naccount 0: free=10 yes=0 no=0\naccount 1: free=10 yes=0 no=0\nlocked: 1980\nbacking: 0\nvault: 2000\n" ++
+    bytes "matched:\naccount 0: free=10 yes=10 no=0\naccount 1: free=990 yes=0 no=10\nlocked: 0\nbacking: 1000\nvault: 2000\n" ++
+    bytes "resolved:\naccount 0: free=10 yes=10 no=0\naccount 1: free=990 yes=0 no=10\nlocked: 0\nbacking: 1000\nvault: 2000\n" ++
+    bytes "redeemed:\naccount 0: free=10 yes=10 no=0\naccount 1: free=1990 yes=0 no=0\nlocked: 0\nbacking: 0\nvault: 2000\n" ++
+    bytes "withdrawn:\naccount 0: free=0 yes=10 no=0\naccount 1: free=0 yes=0 no=0\nlocked: 0\nbacking: 0\nvault: 0\n"
+report-99-99-10-no = refl
+
+abbrev Errno : Type 0
+Errno = std_contracts.io-Errno-Value
+
+abbrev as_result : ℤ → Result ℕ Errno
+as_result = decode Ok λ code. Err (record { field-0 = code })
+
+was_count : (answer : ℤ) (count : ℕ) → as_result answer ≡ Ok count → answer ≡ pos count
+was_count (pos own) count is = let same : own ≡ count = cc only is in ap pos same
+was_count (negsuc _) _ is = absurd (cc only is)
+
+was_error : (answer : ℤ) (it : Errno) → as_result answer ≡ Err it → (code : ℕ) × (answer ≡ negsuc code)
+was_error (pos _) _ is = absurd (cc only is)
+was_error (negsuc code) _ _ = (code, refl)
+
+is_empty : (bytes : List ℕ) → length bytes ≤ 0 → bytes ≡ []
+is_empty [] _ = refl
+is_empty (_ ∷ _) none = absurd (omega only none)
+
+pub print {𝓁} : print-needs {𝓁}
+print = record {
+  loop-bytes-init = λ known.
+      subst (λ calls. Behind known.args.text.now calls known.args.text.now) known.requires.io
+        at_first;
+  write-requires = λ known. record { plain = tt; io = omega };
+  write-always = λ known. own_steps λ _ it. (_, wrote _ _ _ known.loop-bytes.invariant it);
+  split_at-bytes-requires = λ known. grind;
+  returns-in-Err = λ known.
+      let (it, is_result) = known.write.ensures.io in
+      let (code, failed) = was_error it.call.result _ (sym is_result ∙ known.in-Err.is) in
+      record {
+        plain = tt;
+        io = inr (refl, (known.loop-bytes.io, it.call, it.is_next, code, failed));
+      };
+  loop-bytes-preserved = λ known.
+      let (it, is_result) = known.write.ensures.io in
+      let counts = was_count it.call.result _ (sym is_result ∙ known.in-Ok.is) in
+      let waiting = known.loop-bytes.bytes.now in
+      subst (Behind known.args.text.now known.write.io)
+        (ap (λ answer. drop (count_of (record it.call { result = answer })) waiting) counts
+          ∙ sym known.split_at-bytes.ensures.rest)
+        (wrote _ _ waiting known.loop-bytes.invariant it);
+  returns = λ known.
+      let now = known.loop-bytes in
+      record {
+        plain = tt;
+        io = inl (refl,
+            subst (Behind known.args.text.now now.io) (is_empty now.bytes.now omega) now.invariant);
+      };
+}
+
+pub main-returns {𝓁} : main-returns-goal {𝓁}
+main-returns known _ ends = rw (only_own ends)
+    (grind (known.run-answer.ensures.rendered, known.as_slice.ensures.value, known.print.ensures.io))

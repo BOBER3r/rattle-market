@@ -1,0 +1,7 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "market_demo",
+    fallback = False,
+    deps = ["//settle", "@rattle//library/std"],
+)

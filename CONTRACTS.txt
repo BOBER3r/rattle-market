@@ -1,0 +1,119 @@
+The contracts of the settlement core, exactly as they stand above each function in settle/src/lib.rt.
+SPEC.md explains each contract in words.
+
+They rest on:
+- the types and the invariants of `Market`: settle/src/lib.rt
+- everything written `specs.NAME`: settle/specs/Lib.antt, and conserve/specs/Lib.antt for totals
+- the limit on aborts, IO and threads: settle/specs/Allows.antt
+
+--------------------------------------------------------------------------------
+
+#[total]
+pub fn new(count: usize) -> Market
+    ensures { result ≡ specs.empty_market count }
+
+#[total]
+pub fn deposit(market: &mut Market, who: usize, amount: u64) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → market.new ≡ specs.deposited market.old who amount }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.deposit_error market.old who amount ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+
+#[total]
+pub fn withdraw(market: &mut Market, who: usize, amount: u64) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → specs.deposited market.new who amount ≡ market.old }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.withdraw_error market.old who amount ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+
+#[total]
+pub fn place(
+    market: &mut Market,
+    who: usize,
+    side: Side,
+    price: u64,
+    quantity: u64,
+) -> Result<usize, Error>
+    ensures done {
+        (id : ℕ) → result ≡ Ok id →
+        (id ≡ length market.old.orders) ×
+        (record market.new { accounts = specs.credit market.new.accounts who (price * quantity) }
+            ≡ specs.placed market.old who side price quantity)
+    }
+    ensures refused {
+        (e : types.Error) →
+        (result ≡ Err e) ↔ (specs.place_error market.old who price quantity ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+
+#[total]
+pub fn cancel(market: &mut Market, id: usize) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → market.new ≡ specs.canceled market.old id }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.cancel_error market.old id ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+
+#[total]
+pub fn match_orders(
+    market: &mut Market,
+    yes_id: usize,
+    no_id: usize,
+    fill: u64,
+) -> Result<u64, Error>
+    ensures done {
+        (refund : ℕ) → result ≡ Ok refund →
+        (refund + 100 * fill
+            ≡ ((specs.order_at market.old.orders yes_id).price
+                + (specs.order_at market.old.orders no_id).price) * fill) ×
+        (record market.new {
+            orders = specs.refill (specs.refill market.new.orders yes_id fill) no_id fill
+        } ≡ specs.matched market.old yes_id no_id fill refund)
+    }
+    ensures refused {
+        (e : types.Error) →
+        (result ≡ Err e) ↔ (specs.match_error market.old yes_id no_id fill ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+
+#[total]
+pub fn resolve(market: &mut Market, winner: Side) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → market.new ≡ record market.old { outcome = Some winner } }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.resolve_error market.old ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+
+#[total]
+pub fn redeem(market: &mut Market, who: usize) -> Result<u64, Error>
+    ensures done {
+        (paid : ℕ) → result ≡ Ok paid →
+        (paid ≡ 100 * specs.payable market.old.outcome (specs.account_at market.old.accounts who)) ×
+        (record market.new { backing = market.new.backing + paid } ≡ specs.redeemed market.old who)
+    }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.redeem_error market.old who ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+
+#[total]
+pub fn account(market: &Market, who: usize) -> Option<Account>
+    ensures { result ≡ item_at market.now.accounts who }
+
+#[total]
+pub fn order(market: &Market, id: usize) -> Option<Order>
+    ensures { result ≡ item_at market.now.orders id }
+
+#[total]
+pub fn outcome(market: &Market) -> Option<Side>
+    ensures { result ≡ market.now.outcome }
+
+#[total]
+pub fn backing(market: &Market) -> u64
+    ensures { result ≡ market.now.backing }
+
+#[total]
+pub fn vault(market: &Market) -> u64
+    ensures { result ≡ market.now.vault }

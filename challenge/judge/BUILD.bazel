@@ -1,0 +1,7 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "judge",
+    fallback = False,
+    deps = ["//settle", "@rattle//library/std"],
+)

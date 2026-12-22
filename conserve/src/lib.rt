@@ -1,0 +1,3 @@
+#![targets("x86_64-linux")]
+
+//! No code: the definition is in `specs/`, the lemmas are in `lemmas/`.

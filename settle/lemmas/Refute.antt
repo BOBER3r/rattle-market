@@ -1,0 +1,168 @@
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    List, None, Ok, Result, Some, [], length, max, min, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌⊎◌, inl, inr
+from Rattle.settle.specs use
+    Listed, account_at, claims, credit, empty_account, escrow, free_at, give_no, give_yes, matched,
+    order_at, refill, total_free, total_no, total_yes
+from Rattle.settle.specs.Lemmas.Ledger use order-found
+from Rattle.settle.types use Account, Error, Market, No, Order, Yes
+from native.List use get_elem?, get_or-set-ne, get_or-set_same, length-set, set
+from std.Path use ap, refl, sym, ◌∙◌
+
+-- Direct evidence that the contract of `match_orders` rules out two planted bugs.
+-- A clause in `src/lib.rt` can't be named from here, so the next two definitions write out by hand
+-- the `ghost` lines of `Market` and the `done` clause. Compare them with `src/lib.rt`.
+
+abbrev pub Invariants : Market → Type 0
+Invariants market =
+  Listed market.accounts market.orders
+    × (market.outcome ≡ None → total_yes market.accounts ≡ total_no market.accounts)
+    × (market.backing ≡ 100 * claims market.outcome market.accounts)
+    × (total_free market.accounts + escrow market.orders + market.backing ≡ market.vault)
+
+abbrev pub Done : Market → Market → ℕ → ℕ → ℕ → Result ℕ Error → Type 0
+Done old new yes_id no_id fill result =
+  (refund : ℕ) → result ≡ Ok refund →
+  (refund + 100 * fill
+    ≡ ((order_at old.orders yes_id).price + (order_at old.orders no_id).price) * fill) ×
+  (record new { orders = refill (refill new.orders yes_id fill) no_id fill }
+    ≡ matched old yes_id no_id fill refund)
+
+-- Account 0 bid 60 for 10 YES, then account 1 bid 45 for 10 NO. Both had deposited 1000.
+
+abbrev pub book : ℕ → ℕ → Account → Account → Market
+book left backing first second = record {
+  accounts = [ first, second ];
+  orders = [
+    record { owner = 0; side = Yes; price = 60; remaining = left },
+    record { owner = 1; side = No; price = 45; remaining = left },
+  ];
+  outcome = None;
+  backing = backing;
+  vault = 2000;
+}
+
+abbrev pub has : ℕ → ℕ → ℕ → Account
+has free yes_shares no_shares = record { free = free; yes = yes_shares; no = no_shares }
+
+abbrev pub before : Market
+before = book 10 0 (has 400 0 0) (has 550 0 0)
+
+-- The states after `match_orders(0, 1, 10)`: by the code as written, and by each bug.
+abbrev pub correct : Market
+correct = book 0 1000 (has 400 10 0) (has 600 0 10)
+
+-- A: `market.accounts[newer].free += refund;` is deleted.
+abbrev pub lost : Market
+lost = book 0 1000 (has 400 10 0) (has 550 0 10)
+
+-- B: the refund goes to the owner of the older order.
+abbrev pub older : Market
+older = book 0 1000 (has 450 10 0) (has 550 0 10)
+
+pub before-invariants : Invariants before
+before-invariants = (listed, λ _. refl, refl, refl)
+  where
+    listed : Listed before.accounts before.orders
+    listed zero order found =
+      let is : order ≡ record { owner = 0; side = Yes; price = 60; remaining = 10 } = sym (cc found) in
+      rw is (omega, omega)
+    listed (suc zero) order found =
+      let is : order ≡ record { owner = 1; side = No; price = 45; remaining = 10 } = sym (cc found) in
+      rw is (omega, omega)
+    listed (suc (suc i)) order found = absurd (cc found)
+
+-- The positive control: the clause holds of the correct state.
+pub correct-done : Done before correct 0 1 10 (Ok 50)
+correct-done refund returned =
+  let is : 50 ≡ refund = cc returned in
+  let state : record correct { orders = refill (refill correct.orders 0 10) 1 10 }
+      ≡ matched before 0 1 10 50 = refl in
+  (omega is, state ∙ ap (λ r. matched before 0 1 10 r) is)
+
+pub correct-conserved :
+    total_free correct.accounts + escrow correct.orders + correct.backing ≡ correct.vault
+correct-conserved = refl
+
+-- A
+
+pub lost-not-conserved :
+    total_free lost.accounts + escrow lost.orders + lost.backing ≢ lost.vault
+lost-not-conserved holds =
+  let wrong : 1950 ≡ 2000 = holds in
+  absurd (omega wrong)
+
+pub lost-not-done : Done before lost 0 1 10 (Ok 50) → ⊥
+lost-not-done done =
+  let wrong : 950 ≡ 1000 = ap (λ market. total_free market.accounts) (done 50 refl).1 in
+  absurd (omega wrong)
+
+-- B
+
+pub older-not-done : Done before older 0 1 10 (Ok 50) → ⊥
+older-not-done done =
+  let wrong : 450 ≡ 400 = ap (λ market. free_at market.accounts 0) (done 50 refl).1 in
+  absurd (omega wrong)
+
+pub older-conserved :
+    total_free older.accounts + escrow older.orders + older.backing ≡ older.vault
+older-conserved = refl
+
+pub older-invariants : Invariants older
+older-invariants = (listed, λ _. refl, refl, refl)
+  where
+    listed : Listed older.accounts older.orders
+    listed zero order found =
+      let is : order ≡ record { owner = 0; side = Yes; price = 60; remaining = 0 } = sym (cc found) in
+      rw is (omega, omega)
+    listed (suc zero) order found =
+      let is : order ≡ record { owner = 1; side = No; price = 45; remaining = 0 } = sym (cc found) in
+      rw is (omega, omega)
+    listed (suc (suc i)) order found = absurd (cc found)
+
+-- B for every market. Only the accounts of the new state matter.
+
+older-differs : (accounts : List Account) (old new refund : ℕ) →
+    old < length accounts → old ≢ new → refund ≢ 0 →
+    credit accounts old refund ≢ credit accounts new refund
+older-differs accounts old new refund inside apart some same =
+  let more : Account = record (account_at accounts old) { free = free_at accounts old + refund } in
+  let other : Account = record (account_at accounts new) { free = free_at accounts new + refund } in
+  let paid : account_at (credit accounts old refund) old ≡ more =
+    get_or-set_same accounts old more empty_account inside in
+  let unpaid : account_at (credit accounts new refund) old ≡ account_at accounts old =
+    get_or-set-ne accounts new old other empty_account (λ e. apart (sym e)) in
+  let equal : free_at accounts old + refund ≡ free_at accounts old =
+    ap (λ a. a.free) (sym paid ∙ ap (λ xs. account_at xs old) same ∙ unpaid) in
+  some (omega equal)
+
+pub older-never-done : (market new : Market) (yes_id no_id fill refund : ℕ) {a b : Order} →
+    Listed market.accounts market.orders →
+    get_elem? market.orders yes_id ≡ Some a → get_elem? market.orders no_id ≡ Some b →
+    a.owner ≢ b.owner → refund ≢ 0 →
+    new.accounts
+      ≡ credit
+          (give_no (give_yes market.accounts a.owner fill) b.owner fill)
+          (order_at market.orders (min yes_id no_id)).owner
+          refund →
+    Done market new yes_id no_id fill (Ok refund) → ⊥
+older-never-done market new yes_id no_id fill refund {a} {b} listed left right apart some bug done =
+  let shares : List Account = give_no (give_yes market.accounts a.owner fill) b.owner fill in
+  let owner_of : ℕ → ℕ = λ id. (order_at market.orders id).owner in
+  let yes : owner_of yes_id ≡ a.owner =
+    ap (λ o. o.owner) (order-found market.orders yes_id left) in
+  let no : owner_of no_id ≡ b.owner =
+    ap (λ o. o.owner) (order-found market.orders no_id right) in
+  let length_shares : length shares ≡ length market.accounts =
+    length-set (give_yes market.accounts a.owner fill) b.owner _ ∙ length-set market.accounts a.owner _ in
+  let inside_a : a.owner < length market.accounts = (listed yes_id a left).0 in
+  let inside_b : b.owner < length market.accounts = (listed no_id b right).0 in
+  let ends : (owner_of (min yes_id no_id) < length shares)
+      × (owner_of (min yes_id no_id) ≢ owner_of (max yes_id no_id)) =
+    grind in
+  let claimed : new.accounts ≡ credit shares (owner_of (max yes_id no_id)) refund =
+    ap (λ m. m.accounts) (done refund refl).1 ∙ ap (λ o. credit
+      (give_no (give_yes market.accounts (owner_of yes_id) fill) o fill) (owner_of (max yes_id no_id)) refund) no
+      ∙ ap (λ o. credit (give_no (give_yes market.accounts o fill) b.owner fill) (owner_of (max yes_id no_id)) refund) yes in
+  older-differs shares (owner_of (min yes_id no_id)) (owner_of (max yes_id no_id)) refund
+    ends.0 ends.1 some (sym bug ∙ claimed)

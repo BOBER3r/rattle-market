@@ -1,0 +1,255 @@
+//! Applies the operations on standard input to one `Market`, through the library's public functions, and prints
+//! what each did. tests/compare_library.py compares this output with a separate model.
+//!
+//! What is proved: no undefined behavior, no panic. What is NOT proved: anything about what this program reads
+//! or prints, or that it ends. It may still abort for lack of memory or stack. The library's contracts say what
+//! each operation does; nothing here is checked against them by the build.
+//!
+//! The first line is `new COUNT` (the number of accounts). Each further line is one of
+//!   deposit WHO AMOUNT | withdraw WHO AMOUNT | place WHO yes|no PRICE QUANTITY | cancel ID
+//!   match YES_ID NO_ID FILL | resolve yes|no | redeem WHO
+//! Each of those gives one line: `ok`, `ok VALUE` or `err NAME`, then each account and order that it named
+//! (cancel and match also show the orders' owners, place the new order), then outcome, backing and vault.
+//! At the end come every account, every order, and outcome, backing and vault once more.
+//! Bad input prints a message on standard error, nothing on standard output, and exits with 2.
+
+#![targets("x86_64-linux")]
+#![never_panics]
+
+use settle::{Error, Market, Side, account, backing, cancel, deposit, match_orders, new, order, outcome, place, redeem, resolve, vault, withdraw};
+use std::io::{self, Read};
+
+const OUTPUT: u32 = 1;
+const ERRORS: u32 = 2;
+/// A larger `new` could run out of memory and abort without a message.
+const MAX_ACCOUNTS: usize = 1000000;
+
+#[derive(Clone, Copy, Drop)]
+enum Operation {
+    Deposit(usize, u64),
+    Withdraw(usize, u64),
+    Place(usize, Side, u64, u64),
+    Cancel(usize),
+    Match(usize, usize, u64),
+    Resolve(Side),
+    Redeem(usize),
+}
+
+fn parse_side(word: &str) -> Option<Side> {
+    match word {
+        "yes" => Some(Side::Yes),
+        "no" => Some(Side::No),
+        _ => None,
+    }
+}
+
+fn parse_count(line: &str) -> Option<usize> {
+    let mut words = line.split_ascii_whitespace();
+    let "new" = words.next()? else {
+        return None;
+    };
+    let count: usize = words.next()?.parse().ok()?;
+    if words.next().is_some() || count > MAX_ACCOUNTS {
+        return None;
+    }
+    Some(count)
+}
+
+fn parse_operation(line: &str) -> Option<Operation> {
+    let mut words = line.split_ascii_whitespace();
+    let operation = match words.next()? {
+        "deposit" => Operation::Deposit(words.next()?.parse().ok()?, words.next()?.parse().ok()?),
+        "withdraw" => Operation::Withdraw(words.next()?.parse().ok()?, words.next()?.parse().ok()?),
+        "place" => Operation::Place(
+            words.next()?.parse().ok()?,
+            parse_side(words.next()?)?,
+            words.next()?.parse().ok()?,
+            words.next()?.parse().ok()?,
+        ),
+        "cancel" => Operation::Cancel(words.next()?.parse().ok()?),
+        "match" => Operation::Match(
+            words.next()?.parse().ok()?,
+            words.next()?.parse().ok()?,
+            words.next()?.parse().ok()?,
+        ),
+        "resolve" => Operation::Resolve(parse_side(words.next()?)?),
+        "redeem" => Operation::Redeem(words.next()?.parse().ok()?),
+        _ => return None,
+    };
+    if words.next().is_some() {
+        return None;
+    }
+    Some(operation)
+}
+
+fn side_name(side: Side) -> &'static str {
+    match side {
+        Side::Yes => "yes",
+        Side::No => "no",
+    }
+}
+
+fn error_name(error: Error) -> &'static str {
+    match error {
+        Error::NoSuchAccount => "NoSuchAccount",
+        Error::NoSuchOrder => "NoSuchOrder",
+        Error::VaultFull => "VaultFull",
+        Error::InsufficientFunds => "InsufficientFunds",
+        Error::BadPrice => "BadPrice",
+        Error::BadQuantity => "BadQuantity",
+        Error::BookFull => "BookFull",
+        Error::AlreadyResolved => "AlreadyResolved",
+        Error::NotResolved => "NotResolved",
+        Error::OrderClosed => "OrderClosed",
+        Error::WrongSide => "WrongSide",
+        Error::PricesTooLow => "PricesTooLow",
+        Error::NothingToRedeem => "NothingToRedeem",
+    }
+}
+
+fn unit_result(result: Result<(), Error>) -> String {
+    match result {
+        Ok(()) => String::from("ok"),
+        Err(error) => format!("err {}", error_name(error)),
+    }
+}
+
+fn show_account(market: &Market, who: usize) -> String {
+    match account(market, who) {
+        Some(a) => format!("account {} free={} yes={} no={}", who, a.free, a.yes, a.no),
+        None => format!("account {} none", who),
+    }
+}
+
+fn show_order(market: &Market, id: usize) -> String {
+    match order(market, id) {
+        Some(o) => format!(
+            "order {} owner={} side={} price={} remaining={}",
+            id,
+            o.owner,
+            side_name(o.side),
+            o.price,
+            o.remaining,
+        ),
+        None => format!("order {} none", id),
+    }
+}
+
+/// The order, then its owner's account if there is such an order.
+fn show_order_and_owner(market: &Market, id: usize) -> String {
+    let mut text = show_order(market, id);
+    if let Some(o) = order(market, id) {
+        text.push_str(" | ");
+        text.push_str(show_account(market, o.owner).as_str());
+    }
+    text
+}
+
+fn show_totals(market: &Market) -> String {
+    let winner = match outcome(market) {
+        Some(side) => side_name(side),
+        None => "none",
+    };
+    format!("outcome={} backing={} vault={}", winner, backing(market), vault(market))
+}
+
+/// Applies one operation and returns its line, without the totals.
+fn apply(market: &mut Market, operation: Operation) -> String {
+    match operation {
+        Operation::Deposit(who, amount) => {
+            let result = unit_result(deposit(market, who, amount));
+            format!("{} | {}", result, show_account(market, who))
+        }
+        Operation::Withdraw(who, amount) => {
+            let result = unit_result(withdraw(market, who, amount));
+            format!("{} | {}", result, show_account(market, who))
+        }
+        Operation::Place(who, side, price, quantity) => match place(market, who, side, price, quantity) {
+            Ok(id) => format!("ok {} | {} | {}", id, show_account(market, who), show_order(market, id)),
+            Err(error) => format!("err {} | {}", error_name(error), show_account(market, who)),
+        },
+        Operation::Cancel(id) => {
+            let result = unit_result(cancel(market, id));
+            format!("{} | {}", result, show_order_and_owner(market, id))
+        }
+        Operation::Match(yes_id, no_id, fill) => {
+            let result = match match_orders(market, yes_id, no_id, fill) {
+                Ok(refund) => format!("ok {}", refund),
+                Err(error) => format!("err {}", error_name(error)),
+            };
+            format!(
+                "{} | {} | {}",
+                result,
+                show_order_and_owner(market, yes_id),
+                show_order_and_owner(market, no_id),
+            )
+        }
+        Operation::Resolve(winner) => unit_result(resolve(market, winner)),
+        Operation::Redeem(who) => {
+            let result = match redeem(market, who) {
+                Ok(paid) => format!("ok {}", paid),
+                Err(error) => format!("err {}", error_name(error)),
+            };
+            format!("{} | {}", result, show_account(market, who))
+        }
+    }
+}
+
+fn push_line(text: &mut String, line: String) {
+    text.push_str(line.as_str());
+    text.push_str("\n");
+}
+
+/// The whole output, or the message for the first bad line.
+fn replay(input: &str) -> Result<String, String> {
+    let mut lines = input.lines();
+    let Some(count) = lines.next().and_then(parse_count) else {
+        return Err(format!("error: line 1: expected `new COUNT`, COUNT at most {}\n", MAX_ACCOUNTS));
+    };
+    let mut market = new(count);
+    let mut text = String::new();
+    let mut number: u64 = 1;
+    for line in lines {
+        number = number.saturating_add(1);
+        let Some(operation) = parse_operation(line) else {
+            return Err(format!("error: line {}: not an operation: {}\n", number, line));
+        };
+        let done = apply(&mut market, operation);
+        push_line(&mut text, format!("{} | {}", done, show_totals(&market)));
+    }
+    for who in 0..count {
+        push_line(&mut text, show_account(&market, who));
+    }
+    for id in 0..usize::MAX {
+        if order(&market, id).is_none() {
+            break;
+        }
+        push_line(&mut text, show_order(&market, id));
+    }
+    push_line(&mut text, show_totals(&market));
+    Ok(text)
+}
+
+/// Prints the message and returns the exit status. A failed write of a message changes nothing.
+#[unconfined]
+fn fail(message: &str, status: u8) -> u8 {
+    match io::write_all(ERRORS, message.as_bytes()) {
+        Ok(()) => status,
+        Err(_) => status,
+    }
+}
+
+#[unconfined]
+fn main() -> u8 {
+    let mut input = String::new();
+    if io::stdin().read_to_string(&mut input).is_err() {
+        return fail("error: can't read standard input as UTF-8 text\n", 2);
+    }
+    match replay(input.as_str()) {
+        Ok(text) => match io::write_all(OUTPUT, text.as_bytes()) {
+            Ok(()) => 0,
+            Err(_) => fail("error: can't write the output\n", 1),
+        },
+        Err(message) => fail(message.as_str(), 2),
+    }
+}

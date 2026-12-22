@@ -1,0 +1,74 @@
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use List, [], ℕ, ◌+◌, ◌-◌, ◌∷◌, ◌≡◌
+from Rattle.settle.specs use credit, deposited, empty_account, no_order, refill
+from Rattle.settle.types use Account, Market, Order
+from native.List use get_or, set
+from std.Path use ap, refl, sym, ◌∙◌
+
+-- The clauses for withdraw, place, match_orders and redeem say what undoing the change gives back.
+-- These lemmas show that such a clause still fixes the new state: no two states satisfy it.
+
+minus : (a b : ℕ) → (a + b) - b ≡ a
+minus a b = omega
+
+undone {ℓ} : {A : Type ℓ} (up down : A → A) (d : A) → ((x : A) → down (up x) ≡ x) →
+    (xs : List A) (i : ℕ) →
+    set (set xs i (up (get_or xs i d))) i (down (get_or (set xs i (up (get_or xs i d))) i d)) ≡ xs
+undone _ _ _ _ [] _ = refl
+undone _ _ _ back (x ∷ xs) zero = ap (λ first. first ∷ xs) (back x)
+undone up down d back (x ∷ xs) (suc i) = ap (λ rest. x ∷ rest) (undone up down d back xs i)
+
+one_change {ℓ} : {A : Type ℓ} (up down : A → A) (d : A) → ((x : A) → down (up x) ≡ x) →
+    (xs ys : List A) (i : ℕ) →
+    set xs i (up (get_or xs i d)) ≡ set ys i (up (get_or ys i d)) → xs ≡ ys
+one_change up down d back xs ys i same =
+  sym (undone up down d back xs i)
+    ∙ ap (λ zs. set zs i (down (get_or zs i d))) same
+    ∙ undone up down d back ys i
+
+pub credit-exact : (xs ys : List Account) (i amount : ℕ) →
+    credit xs i amount ≡ credit ys i amount → xs ≡ ys
+credit-exact xs ys i amount same =
+  one_change (λ a. record a { free = a.free + amount }) (λ a. record a { free = a.free - amount })
+    empty_account (λ a. ap (λ free. record a { free = free }) (minus a.free amount)) xs ys i same
+
+pub refill-exact : (xs ys : List Order) (i amount : ℕ) →
+    refill xs i amount ≡ refill ys i amount → xs ≡ ys
+refill-exact xs ys i amount same =
+  one_change (λ o. record o { remaining = o.remaining + amount })
+    (λ o. record o { remaining = o.remaining - amount })
+    no_order (λ o. ap (λ left. record o { remaining = left }) (minus o.remaining amount)) xs ys i same
+
+pub withdraw-exact : (one other : Market) (who amount : ℕ) →
+    deposited one who amount ≡ deposited other who amount → one ≡ other
+withdraw-exact one other who amount same =
+  let accounts : one.accounts ≡ other.accounts =
+    credit-exact one.accounts other.accounts who amount (ap (λ market. market.accounts) same) in
+  let vault : one.vault ≡ other.vault =
+    let sums : one.vault + amount ≡ other.vault + amount = ap (λ market. market.vault) same in omega sums in
+  cc (accounts, vault, ap (λ market. market.orders) same, ap (λ market. market.outcome) same, ap (λ market. market.backing) same)
+
+pub place-exact : (one other : Market) (who paid : ℕ) →
+    record one { accounts = credit one.accounts who paid }
+      ≡ record other { accounts = credit other.accounts who paid } → one ≡ other
+place-exact one other who paid same =
+  let accounts : one.accounts ≡ other.accounts =
+    credit-exact one.accounts other.accounts who paid (ap (λ market. market.accounts) same) in
+  cc (accounts, ap (λ market. market.orders) same, ap (λ market. market.outcome) same, ap (λ market. market.backing) same, ap (λ market. market.vault) same)
+
+pub match-exact : (one other : Market) (yes_id no_id fill : ℕ) →
+    record one { orders = refill (refill one.orders yes_id fill) no_id fill }
+      ≡ record other { orders = refill (refill other.orders yes_id fill) no_id fill } → one ≡ other
+match-exact one other yes_id no_id fill same =
+  let orders : one.orders ≡ other.orders =
+    refill-exact one.orders other.orders yes_id fill
+      (refill-exact _ _ no_id fill (ap (λ market. market.orders) same)) in
+  cc (orders, ap (λ market. market.accounts) same, ap (λ market. market.outcome) same, ap (λ market. market.backing) same, ap (λ market. market.vault) same)
+
+pub redeem-exact : (one other : Market) (paid : ℕ) →
+    record one { backing = one.backing + paid } ≡ record other { backing = other.backing + paid } →
+    one ≡ other
+redeem-exact one other paid same =
+  let backing : one.backing ≡ other.backing =
+    let sums : one.backing + paid ≡ other.backing + paid = ap (λ market. market.backing) same in omega sums in
+  cc (backing, ap (λ market. market.accounts) same, ap (λ market. market.orders) same, ap (λ market. market.outcome) same, ap (λ market. market.vault) same)

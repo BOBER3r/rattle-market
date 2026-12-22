@@ -1,0 +1,64 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.conserve.specs.Lemmas.Total use element-at-most-total, total-add, total-take, total-zeros
+from Rattle.core.specs.Lemmas.Auto use with_elements
+from Rattle.pool.crate.needs use
+    give_back-invariant_of-pool-goal, give_back-overflow_add-unused-goal,
+    new-invariant_of-result-goal, take-invariant_of-pool-goal, take-overflow_add-deref_mut-goal
+from Rattle.pool.specs use total_used
+from RattleGenerated.Prelude use Some, ℕ, ◌+◌, ◌-◌, ◌≡◌, ◌≤◌
+from native.List use get_elem?, replicate, set
+from std.Path use refl
+
+pub ruleset default_tactic = (with_elements)
+
+pub new-invariant_of-result {𝓁} : new-invariant_of-result-goal {𝓁}
+new-invariant_of-result known =
+  let zeros : known.from_elem.result ≡ replicate known.args.users 0 = grind (with_elements) in
+  let none_used : total_used (replicate known.args.users 0) ≡ 0 =
+    total-zeros (λ n. n) known.args.users 0 refl in
+  record { conserved = rw zeros (omega none_used) }
+
+pub take-overflow_add-deref_mut {𝓁} : take-overflow_add-deref_mut-goal {𝓁}
+take-overflow_add-deref_mut known =
+  let found : get_elem? known.args.pool.old.used known.args.who ≡ Some known.element-value.value = grind_qf in
+  omega (
+    element-at-most-total (λ n. n) known.args.pool.old.used known.args.who found,
+    known.ranges.pool-invariant.conserved,
+    known.ranges.pool-capacity,
+    known.if-unused-n.is)
+
+pub take-invariant_of-pool {𝓁} : take-invariant_of-pool-goal {𝓁}
+take-invariant_of-pool known =
+  let used = known.args.pool.old.used in
+  let had : ℕ = known.element-value.value in
+  let found : get_elem? used known.args.who ≡ Some had = grind_qf in
+  let written : known.borrow-deref_mut.new ≡ set used known.args.who (had + known.args.n) = grind_qf in
+  let grown : total_used (set used known.args.who (had + known.args.n)) ≡ total_used used + known.args.n =
+    total-add (λ n. n) used known.args.who known.args.n had (had + known.args.n) found refl in
+  record {
+    conserved = rw written (omega (grown, known.ranges.pool-invariant.conserved, known.if-unused-n.is));
+  }
+
+pub give_back-overflow_add-unused {𝓁} : give_back-overflow_add-unused-goal {𝓁}
+give_back-overflow_add-unused known =
+  let found : get_elem? known.args.pool.old.used known.args.who ≡ Some known.element-value.value = grind_qf in
+  omega (
+    element-at-most-total (λ n. n) known.args.pool.old.used known.args.who found,
+    known.ranges.pool-invariant.conserved,
+    known.ranges.pool-capacity,
+    known.if-deref-n.is)
+
+pub give_back-invariant_of-pool {𝓁} : give_back-invariant_of-pool-goal {𝓁}
+give_back-invariant_of-pool known =
+  let used = known.args.pool.old.used in
+  let had : ℕ = known.element-value.value in
+  let found : get_elem? used known.args.who ≡ Some had = grind_qf in
+  let written : known.borrow-deref_mut.new ≡ set used known.args.who (had - known.args.n) = grind_qf in
+  let back : (had - known.args.n) + known.args.n ≡ had = omega (known.if-deref-n.is) in
+  let shrunk : total_used (set used known.args.who (had - known.args.n)) + known.args.n ≡ total_used used =
+    total-take (λ n. n) used known.args.who known.args.n had (had - known.args.n) found back in
+  record {
+    conserved = rw written (omega (shrunk, known.ranges.pool-invariant.conserved));
+  }

@@ -1,0 +1,320 @@
+#![targets("x86_64-linux")]
+
+ghost { from native.List use get_elem? as item_at };
+
+#[derive(Clone, Copy, Drop)]
+pub struct Account {
+    pub free: u64,
+    pub yes: u64,
+    pub no: u64,
+}
+
+#[derive(Clone, Copy, Drop)]
+pub enum Side {
+    Yes,
+    No,
+}
+
+/// An order is open while `remaining` isn't 0. Its id is its index, and is never reused.
+#[derive(Clone, Copy, Drop)]
+pub struct Order {
+    pub owner: usize,
+    pub side: Side,
+    pub price: u64,
+    pub remaining: u64,
+}
+
+/// The whole state. `vault` is what was deposited less what was withdrawn. Each `ghost` line is an
+/// invariant: code that changes a `Market` proves it, and code that has one may use it.
+#[derive(Drop)]
+pub struct Market {
+    accounts: Vec<Account>,
+    orders: Vec<Order>,
+    outcome: Option<Side>,
+    backing: u64,
+    vault: u64,
+    ghost listed: { specs.Listed accounts orders },
+    ghost paired: { outcome ≡ None → specs.total_yes accounts ≡ specs.total_no accounts },
+    ghost backed: { backing ≡ 100 * specs.claims outcome accounts },
+    ghost conserved: { specs.total_free accounts + specs.escrow orders + backing ≡ vault },
+}
+
+#[derive(Clone, Copy, Drop)]
+pub enum Error {
+    NoSuchAccount,
+    NoSuchOrder,
+    VaultFull,
+    InsufficientFunds,
+    BadPrice,
+    BadQuantity,
+    BookFull,
+    AlreadyResolved,
+    NotResolved,
+    OrderClosed,
+    WrongSide,
+    PricesTooLow,
+    NothingToRedeem,
+}
+
+#[total]
+pub fn new(count: usize) -> Market
+    ensures { result ≡ specs.empty_market count }
+{
+    Market {
+        accounts: std::vec::from_elem(Account { free: 0, yes: 0, no: 0 }, count),
+        orders: Vec::new(),
+        outcome: None,
+        backing: 0,
+        vault: 0,
+    }
+}
+
+#[total]
+pub fn deposit(market: &mut Market, who: usize, amount: u64) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → market.new ≡ specs.deposited market.old who amount }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.deposit_error market.old who amount ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+{
+    if who >= market.accounts.len() {
+        return Err(Error::NoSuchAccount);
+    }
+    if market.vault > u64::MAX - amount {
+        return Err(Error::VaultFull);
+    }
+    market.accounts[who].free += amount;
+    market.vault += amount;
+    Ok(())
+}
+
+#[total]
+pub fn withdraw(market: &mut Market, who: usize, amount: u64) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → specs.deposited market.new who amount ≡ market.old }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.withdraw_error market.old who amount ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+{
+    if who >= market.accounts.len() {
+        return Err(Error::NoSuchAccount);
+    }
+    if market.accounts[who].free < amount {
+        return Err(Error::InsufficientFunds);
+    }
+    market.accounts[who].free -= amount;
+    market.vault -= amount;
+    Ok(())
+}
+
+#[total]
+pub fn place(
+    market: &mut Market,
+    who: usize,
+    side: Side,
+    price: u64,
+    quantity: u64,
+) -> Result<usize, Error>
+    ensures done {
+        (id : ℕ) → result ≡ Ok id →
+        (id ≡ length market.old.orders) ×
+        (record market.new { accounts = specs.credit market.new.accounts who (price * quantity) }
+            ≡ specs.placed market.old who side price quantity)
+    }
+    ensures refused {
+        (e : types.Error) →
+        (result ≡ Err e) ↔ (specs.place_error market.old who price quantity ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+{
+    if let Some(_) = market.outcome {
+        return Err(Error::AlreadyResolved);
+    }
+    if who >= market.accounts.len() {
+        return Err(Error::NoSuchAccount);
+    }
+    if price == 0 || price > 99 {
+        return Err(Error::BadPrice);
+    }
+    if quantity == 0 {
+        return Err(Error::BadQuantity);
+    }
+    if market.orders.len() >= 1048576 {
+        return Err(Error::BookFull);
+    }
+    let free = market.accounts[who].free;
+    let Some(cost) = price.checked_mul(quantity) else {
+        return Err(Error::InsufficientFunds);
+    };
+    if free < cost {
+        return Err(Error::InsufficientFunds);
+    }
+    let id = market.orders.len();
+    market.accounts[who].free = free - cost;
+    market.orders.push(Order { owner: who, side, price, remaining: quantity });
+    Ok(id)
+}
+
+#[total]
+pub fn cancel(market: &mut Market, id: usize) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → market.new ≡ specs.canceled market.old id }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.cancel_error market.old id ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+{
+    if id >= market.orders.len() {
+        return Err(Error::NoSuchOrder);
+    }
+    let order = market.orders[id];
+    if order.remaining == 0 {
+        return Err(Error::OrderClosed);
+    }
+    market.orders[id].remaining = 0;
+    market.accounts[order.owner].free += order.price * order.remaining;
+    Ok(())
+}
+
+#[total]
+pub fn resolve(market: &mut Market, winner: Side) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → market.new ≡ record market.old { outcome = Some winner } }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.resolve_error market.old ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+{
+    if let Some(_) = market.outcome {
+        return Err(Error::AlreadyResolved);
+    }
+    market.outcome = Some(winner);
+    Ok(())
+}
+
+#[total]
+pub fn redeem(market: &mut Market, who: usize) -> Result<u64, Error>
+    ensures done {
+        (paid : ℕ) → result ≡ Ok paid →
+        (paid ≡ 100 * specs.payable market.old.outcome (specs.account_at market.old.accounts who)) ×
+        (record market.new { backing = market.new.backing + paid } ≡ specs.redeemed market.old who)
+    }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.redeem_error market.old who ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+{
+    let Some(winner) = market.outcome else {
+        return Err(Error::NotResolved);
+    };
+    if who >= market.accounts.len() {
+        return Err(Error::NoSuchAccount);
+    }
+    let account = market.accounts[who];
+    let shares = shares_on(winner, account);
+    if shares == 0 {
+        return Err(Error::NothingToRedeem);
+    }
+    let paid = 100 * shares;
+    market.accounts[who] = Account { free: account.free + paid, yes: 0, no: 0 };
+    market.backing -= paid;
+    Ok(paid)
+}
+
+#[total]
+fn shares_on(side: Side, account: Account) -> u64
+    ensures { result ≡ specs.payable (Some side) account }
+{
+    match side {
+        Side::Yes => account.yes,
+        Side::No => account.no,
+    }
+}
+
+#[total]
+pub fn match_orders(
+    market: &mut Market,
+    yes_id: usize,
+    no_id: usize,
+    fill: u64,
+) -> Result<u64, Error>
+    ensures done {
+        (refund : ℕ) → result ≡ Ok refund →
+        (refund + 100 * fill
+            ≡ ((specs.order_at market.old.orders yes_id).price
+                + (specs.order_at market.old.orders no_id).price) * fill) ×
+        (record market.new {
+            orders = specs.refill (specs.refill market.new.orders yes_id fill) no_id fill
+        } ≡ specs.matched market.old yes_id no_id fill refund)
+    }
+    ensures refused {
+        (e : types.Error) →
+        (result ≡ Err e) ↔ (specs.match_error market.old yes_id no_id fill ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → market.new ≡ market.old }
+{
+    if let Some(_) = market.outcome {
+        return Err(Error::AlreadyResolved);
+    }
+    if yes_id >= market.orders.len() || no_id >= market.orders.len() {
+        return Err(Error::NoSuchOrder);
+    }
+    let yes = market.orders[yes_id];
+    let no = market.orders[no_id];
+    if let Side::No = yes.side {
+        return Err(Error::WrongSide);
+    }
+    if let Side::Yes = no.side {
+        return Err(Error::WrongSide);
+    }
+    if yes.price + no.price < 100 {
+        return Err(Error::PricesTooLow);
+    }
+    if fill == 0 || yes.remaining < fill || no.remaining < fill {
+        return Err(Error::BadQuantity);
+    }
+    let refund = (yes.price + no.price - 100) * fill;
+    market.orders[yes_id].remaining = yes.remaining - fill;
+    market.orders[no_id].remaining = no.remaining - fill;
+    market.accounts[yes.owner].yes += fill;
+    market.accounts[no.owner].no += fill;
+    let newer = if yes_id < no_id { no.owner } else { yes.owner };
+    market.accounts[newer].free += refund;
+    market.backing += 100 * fill;
+    Ok(refund)
+}
+
+/// The account `who`, or `None` if there is none.
+#[total]
+pub fn account(market: &Market, who: usize) -> Option<Account>
+    ensures { result ≡ item_at market.now.accounts who }
+{
+    if who < market.accounts.len() { Some(market.accounts[who]) } else { None }
+}
+
+/// The order `id`, open or closed, or `None` if there is none.
+#[total]
+pub fn order(market: &Market, id: usize) -> Option<Order>
+    ensures { result ≡ item_at market.now.orders id }
+{
+    if id < market.orders.len() { Some(market.orders[id]) } else { None }
+}
+
+#[total]
+pub fn outcome(market: &Market) -> Option<Side>
+    ensures { result ≡ market.now.outcome }
+{
+    market.outcome
+}
+
+#[total]
+pub fn backing(market: &Market) -> u64
+    ensures { result ≡ market.now.backing }
+{
+    market.backing
+}
+
+#[total]
+pub fn vault(market: &Market) -> u64
+    ensures { result ≡ market.now.vault }
+{
+    market.vault
+}

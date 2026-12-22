@@ -1,0 +1,223 @@
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    List, None, Option, Some, [], inl, inr, length, ℕ, ◌*◌, ◌+◌, ◌++◌, ◌-◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌⊎◌
+from Rattle.settle.specs use
+    Listed, account_at, claims, cost, credit, empty_account, escrow, free_at, give_no, give_yes,
+    no_order, order_at, payable, refill, total_free, total_no, total_yes
+from Rattle.settle.specs.Lemmas.Sum use
+    at-most-sum, sum-append, sum-replicate, sum-set-at, sum-set-in, two-at-most-sum
+from Rattle.settle.types use Account, No, Order, Side, Yes
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound, at_set, at_set_other
+from native.List use
+    get_elem?, get_elem?-eq-get_or, get_or, get_or-set-ne, get_or-set_same,
+    length-replicate, length-set, replicate, set, set-get_or, set-set, set_comm
+from native.Nat use mul-le-mul_right
+from std.Path use ap, refl, sym, ◌∙◌
+
+pub account-found : (accounts : List Account) (i : ℕ) {account : Account} →
+    get_elem? accounts i ≡ Some account → account_at accounts i ≡ account
+account-found accounts i found =
+  cc (get_elem?-eq-get_or accounts empty_account (at_bound accounts i found), found)
+
+pub order-found : (orders : List Order) (i : ℕ) {order : Order} →
+    get_elem? orders i ≡ Some order → order_at orders i ≡ order
+order-found orders i found =
+  cc (get_elem?-eq-get_or orders no_order (at_bound orders i found), found)
+
+pub free-covered : (accounts : List Account) (i : ℕ) {account : Account} →
+    get_elem? accounts i ≡ Some account → account.free ≤ total_free accounts
+free-covered accounts i found = at-most-sum (λ account. account.free) accounts i found
+
+pub claim-covered : (outcome : Option Side) (accounts : List Account) (i : ℕ) {account : Account} →
+    get_elem? accounts i ≡ Some account → payable outcome account ≤ claims outcome accounts
+claim-covered outcome accounts i found = at-most-sum (payable outcome) accounts i found
+
+pub cost-covered : (orders : List Order) (i : ℕ) {order : Order} →
+    get_elem? orders i ≡ Some order → order.price * order.remaining ≤ escrow orders
+cost-covered orders i found = at-most-sum cost orders i found
+
+pub costs-covered : (orders : List Order) (i j : ℕ) {a b : Order} →
+    i ≢ j → get_elem? orders i ≡ Some a → get_elem? orders j ≡ Some b →
+    a.price * a.remaining + b.price * b.remaining ≤ escrow orders
+costs-covered orders i j apart left right = two-at-most-sum cost orders i j apart left right
+
+pub credit-undoes : (accounts : List Account) (i amount : ℕ) →
+    i < length accounts → amount ≤ free_at accounts i →
+    credit (set accounts i (record (account_at accounts i) { free = free_at accounts i - amount })) i amount
+      ≡ accounts
+credit-undoes accounts i amount inside enough =
+  let less : Account = record (account_at accounts i) { free = free_at accounts i - amount } in
+  let read : account_at (set accounts i less) i ≡ less = get_or-set_same accounts i less empty_account inside in
+  let sum : (free_at accounts i - amount) + amount ≡ free_at accounts i = omega in
+  ap (λ now. set (set accounts i less) i (record now { free = now.free + amount })) read
+    ∙ ap (λ free. set (set accounts i less) i (record (account_at accounts i) { free = free })) sum
+    ∙ set-set accounts i less (account_at accounts i)
+    ∙ set-get_or accounts i empty_account
+
+pub escrow-placed : (orders : List Order) (order : Order) →
+    escrow (orders ++ [ order ]) ≡ escrow orders + order.price * order.remaining
+escrow-placed orders order = omega (sum-append cost orders [ order ])
+
+at-snoc {ℓ} : {A : Type ℓ} (xs : List A) (y : A) (i : ℕ) {x : A} →
+    get_elem? (xs ++ [ y ]) i ≡ Some x → (get_elem? xs i ≡ Some x) ⊎ (x ≡ y)
+at-snoc [] y zero found = inr (cc found)
+at-snoc [] y (suc i) found = absurd (cc found)
+at-snoc (x ∷ xs) y zero found = inl found
+at-snoc (x ∷ xs) y (suc i) found = at-snoc xs y i found
+
+pub listed-placed : (accounts : List Account) (orders : List Order) (order : Order) →
+    Listed accounts orders → order.owner < length accounts → order.price ≤ 99 →
+    Listed accounts (orders ++ [ order ])
+listed-placed accounts orders order listed owner price i other found =
+  elim (at-snoc orders order i found) [
+    | inl before ↦ listed i other before
+    | inr same ↦ (rw same owner, rw same price)
+  ]
+
+-- What an update of one account does to the length and the three totals.
+
+abbrev pub Totals : List Account → ℕ → ℕ → ℕ → ℕ → Type 0
+Totals accounts count all_free all_yes all_no =
+  (length accounts ≡ count) × (total_free accounts ≡ all_free) × (total_yes accounts ≡ all_yes)
+    × (total_no accounts ≡ all_no)
+
+pub credit-totals : (accounts : List Account) (i amount : ℕ) → i < length accounts →
+    Totals (credit accounts i amount) (length accounts)
+      (total_free accounts + amount) (total_yes accounts) (total_no accounts)
+credit-totals accounts i amount inside =
+  ( length-set accounts i _
+  , omega (sum-set-in (λ account. account.free) accounts i _ empty_account inside)
+  , omega (sum-set-in (λ account. account.yes) accounts i _ empty_account inside)
+  , omega (sum-set-in (λ account. account.no) accounts i _ empty_account inside) )
+
+pub give_yes-totals : (accounts : List Account) (i amount : ℕ) → i < length accounts →
+    Totals (give_yes accounts i amount) (length accounts)
+      (total_free accounts) (total_yes accounts + amount) (total_no accounts)
+give_yes-totals accounts i amount inside =
+  ( length-set accounts i _
+  , omega (sum-set-in (λ account. account.free) accounts i _ empty_account inside)
+  , omega (sum-set-in (λ account. account.yes) accounts i _ empty_account inside)
+  , omega (sum-set-in (λ account. account.no) accounts i _ empty_account inside) )
+
+pub give_no-totals : (accounts : List Account) (i amount : ℕ) → i < length accounts →
+    Totals (give_no accounts i amount) (length accounts)
+      (total_free accounts) (total_yes accounts) (total_no accounts + amount)
+give_no-totals accounts i amount inside =
+  ( length-set accounts i _
+  , omega (sum-set-in (λ account. account.free) accounts i _ empty_account inside)
+  , omega (sum-set-in (λ account. account.yes) accounts i _ empty_account inside)
+  , omega (sum-set-in (λ account. account.no) accounts i _ empty_account inside) )
+
+-- Filling a YES and a NO order.
+
+pub refill-undoes : (orders : List Order) (i fill : ℕ) {order : Order} →
+    get_elem? orders i ≡ Some order → fill ≤ order.remaining →
+    refill (set orders i (record order { remaining = order.remaining - fill })) i fill ≡ orders
+refill-undoes orders i fill {order} found enough =
+  let less : Order = record order { remaining = order.remaining - fill } in
+  let inside : i < length orders = at_bound orders i found in
+  let read : order_at (set orders i less) i ≡ less = get_or-set_same orders i less no_order inside in
+  let was : order_at orders i ≡ order = order-found orders i found in
+  let sum : (order.remaining - fill) + fill ≡ order.remaining = omega in
+  ap (λ now. set (set orders i less) i (record now { remaining = now.remaining + fill })) read
+    ∙ ap (λ left. set (set orders i less) i (record order { remaining = left })) sum
+    ∙ set-set orders i less order
+    ∙ ap (set orders i) (sym was)
+    ∙ set-get_or orders i no_order
+
+refill-past : (orders : List Order) (i j fill : ℕ) (other : Order) → i ≢ j →
+    refill (set orders j other) i fill ≡ set (refill orders i fill) j other
+refill-past orders i j fill other apart =
+  ap (λ now. set (set orders j other) i (record now { remaining = now.remaining + fill }))
+      (get_or-set-ne orders j i other no_order (λ same. apart (sym same)))
+    ∙ set_comm orders j i other _ (λ same. apart (sym same))
+
+abbrev pub filled : List Order → ℕ → Order → ℕ → Order → ℕ → List Order
+filled orders i a j b fill =
+  set (set orders i (record a { remaining = a.remaining - fill }))
+    j (record b { remaining = b.remaining - fill })
+
+pub filled-undoes : (orders : List Order) (i j fill : ℕ) {a b : Order} → i ≢ j →
+    get_elem? orders i ≡ Some a → get_elem? orders j ≡ Some b →
+    fill ≤ a.remaining → fill ≤ b.remaining →
+    refill (refill (filled orders i a j b fill) i fill) j fill ≡ orders
+filled-undoes orders i j fill {a} {b} apart left right enough also =
+  ap (λ now. refill now j fill)
+      (refill-past (set orders i (record a { remaining = a.remaining - fill })) i j fill _ apart
+        ∙ ap (λ now. set now j (record b { remaining = b.remaining - fill }))
+            (refill-undoes orders i fill left enough))
+    ∙ refill-undoes orders j fill right also
+
+cost-split : (price remaining fill : ℕ) → fill ≤ remaining →
+    price * (remaining - fill) + price * fill ≡ price * remaining
+cost-split price remaining fill enough =
+  let sum : (remaining - fill) + fill ≡ remaining = omega in
+  let spread : price * ((remaining - fill) + fill) ≡ price * (remaining - fill) + price * fill = omega in
+  sym spread ∙ ap (λ all. price * all) sum
+
+pub escrow-filled : (orders : List Order) (i j fill : ℕ) {a b : Order} → i ≢ j →
+    get_elem? orders i ≡ Some a → get_elem? orders j ≡ Some b →
+    fill ≤ a.remaining → fill ≤ b.remaining →
+    escrow (filled orders i a j b fill) + (a.price + b.price) * fill ≡ escrow orders
+escrow-filled orders i j fill {a} {b} apart left right enough also =
+  let less : Order = record a { remaining = a.remaining - fill } in
+  let still : get_elem? (set orders i less) j ≡ Some b =
+    at_set_other orders i j less (λ same. apart (sym same)) ∙ right in
+  let first : escrow (set orders i less) + cost a ≡ escrow orders + cost less =
+    sum-set-at cost orders i a less left in
+  let second = sum-set-at cost (set orders i less) j b (record b { remaining = b.remaining - fill }) still in
+  omega (first, second, cost-split a.price a.remaining fill enough, cost-split b.price b.remaining fill also)
+
+pub listed-filled : (accounts : List Account) (orders : List Order) (i j fill : ℕ) {a b : Order} →
+    Listed accounts orders → get_elem? orders i ≡ Some a → get_elem? orders j ≡ Some b →
+    Listed accounts (filled orders i a j b fill)
+listed-filled accounts orders i j fill {a} {b} listed left right k order found =
+  elim (at_set (set orders i _) j k _ found) [
+    | inl at_j ↦ (rw at_j.1 (listed j b right).0, rw at_j.1 (listed j b right).1)
+    | inr past ↦ elim (at_set orders i k _ past.1) [
+      | inl at_i ↦ (rw at_i.1 (listed i a left).0, rw at_i.1 (listed i a left).1)
+      | inr same ↦ listed k order same.1
+      ]
+  ]
+
+abbrev pub traded : List Account → ℕ → ℕ → ℕ → ℕ → ℕ → List Account
+traded accounts yes_owner no_owner fill newer refund =
+  credit (give_no (give_yes accounts yes_owner fill) no_owner fill) newer refund
+
+pub traded-totals : (accounts : List Account) (yes_owner no_owner fill newer refund : ℕ) →
+    yes_owner < length accounts → no_owner < length accounts → newer < length accounts →
+    Totals (traded accounts yes_owner no_owner fill newer refund) (length accounts)
+      (total_free accounts + refund) (total_yes accounts + fill) (total_no accounts + fill)
+traded-totals accounts yes_owner no_owner fill newer refund yes_in no_in newer_in =
+  let one : List Account = give_yes accounts yes_owner fill in
+  let two : List Account = give_no one no_owner fill in
+  let a = give_yes-totals accounts yes_owner fill yes_in in
+  let b = give_no-totals one no_owner fill (omega (a.0, no_in)) in
+  let c = credit-totals two newer refund (omega (a.0, b.0, newer_in)) in
+  (omega (a.0, b.0, c.0), omega (a.1, b.1, c.1), omega (a.2, b.2, c.2), omega (a.3, b.3, c.3))
+
+pub pairs-covered : (orders : List Order) (i j fill : ℕ) {a b : Order} → i ≢ j →
+    get_elem? orders i ≡ Some a → get_elem? orders j ≡ Some b →
+    fill ≤ a.remaining → fill ≤ b.remaining → 100 ≤ a.price + b.price →
+    100 * fill ≤ escrow orders
+pairs-covered orders i j fill apart left right enough also crossed =
+  omega (escrow-filled orders i j fill apart left right enough also, mul-le-mul_right fill crossed)
+
+pub refund-split : (price fill : ℕ) → 100 ≤ price →
+    (price - 100) * fill + 100 * fill ≡ price * fill
+refund-split price fill crossed =
+  let sum : (price - 100) + 100 ≡ price = omega in
+  let spread : ((price - 100) + 100) * fill ≡ (price - 100) * fill + 100 * fill = omega in
+  sym spread ∙ ap (λ all. all * fill) sum
+
+pub fresh-totals : (count : ℕ) → Totals (replicate count empty_account) count 0 0 0
+fresh-totals count =
+  ( length-replicate count empty_account
+  , sum-replicate (λ account. account.free) count empty_account refl
+  , sum-replicate (λ account. account.yes) count empty_account refl
+  , sum-replicate (λ account. account.no) count empty_account refl )
+
+-- Once no share can be paid, nothing backs one.
+pub drained : (outcome : Option Side) (accounts : List Account) (backing : ℕ) →
+    backing ≡ 100 * claims outcome accounts → claims outcome accounts ≡ 0 → backing ≡ 0
+drained outcome accounts backing backed unclaimed = omega (backed, unclaimed)

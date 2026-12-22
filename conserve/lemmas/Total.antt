@@ -1,0 +1,80 @@
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use List, Some, [], ℕ, ◌+◌, ◌++◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌
+from Rattle.conserve.specs use total
+from native.List use get_elem?, get_or, replicate, set
+from std.Path use ap, refl, ◌∙◌
+
+-- Replace the element at any index; `v` stands in when the index is past the end.
+pub total-set-or {ℓ} : {A : Type ℓ} (f : A → ℕ) (xs : List A) (i : ℕ) (v : A) →
+    total f (set xs i v) + f (get_or xs i v) ≡ total f xs + f v
+total-set-or _ [] _ _ = omega
+total-set-or f (x ∷ xs) zero v = omega
+total-set-or f (x ∷ xs) (suc i) v = omega (total-set-or f xs i v)
+
+-- Replace one element: the old one leaves the total and the new one joins it.
+pub total-set {ℓ} : {A : Type ℓ} (f : A → ℕ) (xs : List A) (i : ℕ) (a v : A) →
+    get_elem? xs i ≡ Some a → total f (set xs i v) + f a ≡ total f xs + f v
+total-set _ [] _ _ _ lookup = absurd (cc lookup)
+total-set f (x ∷ xs) zero a v lookup =
+  let same : f x ≡ f a = cc lookup in omega same
+total-set f (x ∷ xs) (suc i) a v lookup = omega (total-set f xs i a v lookup)
+
+-- Add `n` to one element: the total goes up by `n`.
+pub total-add {ℓ} : {A : Type ℓ} (f : A → ℕ) (xs : List A) (i n : ℕ) (a b : A) →
+    get_elem? xs i ≡ Some a → f b ≡ f a + n → total f (set xs i b) ≡ total f xs + n
+total-add f xs i n a b lookup grew = omega (total-set f xs i a b lookup, grew)
+
+-- Take `n` from one element: the total goes down by `n`.
+pub total-take {ℓ} : {A : Type ℓ} (f : A → ℕ) (xs : List A) (i n : ℕ) (a b : A) →
+    get_elem? xs i ≡ Some a → f b + n ≡ f a → total f (set xs i b) + n ≡ total f xs
+total-take f xs i n a b lookup shrank = omega (total-set f xs i a b lookup, shrank)
+
+-- Writing at `i` leaves position `j` alone. The same lemma in `core` works only at level 0.
+kept {ℓ} : {A : Type ℓ} (xs : List A) (i j : ℕ) (v : A) →
+    i ≢ j → get_elem? (set xs i v) j ≡ get_elem? xs j
+kept [] _ _ _ _ = refl
+kept (_ ∷ _) zero zero _ apart = absurd (apart refl)
+kept (_ ∷ _) zero (suc _) _ _ = refl
+kept (_ ∷ _) (suc _) zero _ _ = refl
+kept (_ ∷ xs) (suc i) (suc j) v apart = kept xs i j v (λ same. apart (ap suc same))
+
+-- Move `n` between two different positions: the total stays.
+pub total-move {ℓ} : {A : Type ℓ} (f : A → ℕ) (xs : List A) (i j n : ℕ) (a b less more : A) →
+    i ≢ j → get_elem? xs i ≡ Some a → get_elem? xs j ≡ Some b →
+    f less + n ≡ f a → f more ≡ f b + n → total f (set (set xs i less) j more) ≡ total f xs
+total-move f xs i j n a b less more apart left right shrank grew =
+  let still : get_elem? (set xs i less) j ≡ Some b = kept xs i j less apart ∙ right in
+  omega (total-take f xs i n a less left shrank, total-add f (set xs i less) j n b more still grew)
+
+-- Joining two lists adds their totals.
+pub total-append {ℓ} : {A : Type ℓ} (f : A → ℕ) (xs ys : List A) →
+    total f (xs ++ ys) ≡ total f xs + total f ys
+total-append _ [] _ = omega
+total-append f (x ∷ xs) ys = omega (total-append f xs ys)
+
+-- A list made of `n` zeros totals 0.
+pub total-zeros {ℓ} : {A : Type ℓ} (f : A → ℕ) (n : ℕ) (a : A) →
+    f a ≡ 0 → total f (replicate n a) ≡ 0
+unfolding replicate
+total-zeros _ zero _ _ = refl
+total-zeros f (suc n) a empty = omega (empty, total-zeros f n a empty)
+
+-- One element holds at most the total.
+pub element-at-most-total {ℓ} : {A : Type ℓ} (f : A → ℕ) (xs : List A) (i : ℕ) {a : A} →
+    get_elem? xs i ≡ Some a → f a ≤ total f xs
+element-at-most-total _ [] _ lookup = absurd (cc lookup)
+element-at-most-total f (x ∷ xs) zero {a} lookup =
+  let same : f x ≡ f a = cc lookup in omega same
+element-at-most-total f (x ∷ xs) (suc i) lookup = omega (element-at-most-total f xs i lookup)
+
+-- Two elements at different positions together hold at most the total.
+pub two-at-most-total {ℓ} : {A : Type ℓ} (f : A → ℕ) (xs : List A) (i j : ℕ) {a b : A} →
+    i ≢ j → get_elem? xs i ≡ Some a → get_elem? xs j ≡ Some b → f a + f b ≤ total f xs
+two-at-most-total _ [] _ _ _ lookup _ = absurd (cc lookup)
+two-at-most-total _ (_ ∷ _) zero zero apart _ _ = absurd (apart refl)
+two-at-most-total f (x ∷ xs) zero (suc j) {a} _ left right =
+  let same : f x ≡ f a = cc left in omega (same, element-at-most-total f xs j right)
+two-at-most-total f (x ∷ xs) (suc i) zero {b} _ left right =
+  let same : f x ≡ f b = cc right in omega (same, element-at-most-total f xs i left)
+two-at-most-total f (x ∷ xs) (suc i) (suc j) apart left right =
+  omega (two-at-most-total f xs i j (λ same. apart (ap suc same)) left right)

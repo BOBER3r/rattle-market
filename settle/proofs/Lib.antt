@@ -1,0 +1,305 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from RattleGenerated.Prelude use List, None, Some, inl, inr, length, max, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌⊎◌
+from native.List use get_elem?, get_elem?-eq-get_or, get_elem?-eq-none, length-set, set
+from Rattle.core.specs.Lemmas.Auto use with_elements
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_back, at_bound, at_front, at_set, at_set_other, at_set_same
+from Rattle.settle.specs.Lemmas.Sum use at-most-sum, sum-set
+from Rattle.settle.specs.Lemmas.Ledger use
+    account-found, claim-covered, cost-covered, credit-undoes, escrow-filled, escrow-placed, filled, filled-undoes, fresh-totals,
+    free-covered, give_no-totals, give_yes-totals, listed-filled, listed-placed, order-found, pairs-covered, refund-split, traded, traded-totals
+from Rattle.settle.crate.needs use
+    match_orders-overflow_add-yes-goal, match_orders-overflow_add-no-goal,
+    match_orders-overflow_mul-backing-goal, match_orders-invariant_of-market-goal,
+    match_orders-returns-clause-done-goal, match_orders-overflow_add-backing-goal, match_orders-overflow_add-free-goal
+from Rattle.settle.specs use account_at, claims, empty_account, escrow, give_no, give_yes, matched, no_order, order_at, refill, total_free, total_no, total_yes
+from std.Path use ap, sym, ◌∙◌
+from Rattle.settle.types use Account, Order
+
+pub ruleset default_tactic = (with_elements, get_elem?-eq-none, at_set_other, at_set_same, sum-set, free-covered, claim-covered, cost-covered, credit-undoes, escrow-placed, listed-placed, fresh-totals)
+
+pub match_orders-overflow_mul-backing {𝓁} : match_orders-overflow_mul-backing-goal {𝓁}
+match_orders-overflow_mul-backing known =
+  let orders : List Order = known.args.market.old.orders in
+  let accounts : List Account = known.args.market.old.accounts in
+  let fill : ℕ = known.args.fill in
+  let a : Order = known.element-value.value in
+  let b : Order = known.element-value-2.value in
+  let left : get_elem? orders known.args.yes_id ≡ Some a = grind_qf in
+  let right : get_elem? orders known.args.no_id ≡ Some b = grind_qf in
+  let apart : known.args.yes_id ≢ known.args.no_id = (λ same. grind_qf) in
+  let enough : fill ≤ a.remaining = grind_qf in
+  let also : fill ≤ b.remaining = grind_qf in
+  let crossed : 100 ≤ a.price + b.price = grind_qf in
+  let covered : 100 * fill ≤ escrow orders =
+    pairs-covered orders known.args.yes_id known.args.no_id fill apart left right enough also crossed in
+  let kept = known.ranges.market-invariant in
+  let open_now : known.args.market.old.outcome ≡ None = grind_qf in
+  let yes_backed : known.args.market.old.backing ≡ 100 * total_yes accounts =
+    kept.backed ∙ ap (λ outcome. 100 * claims outcome accounts) open_now in
+  omega (covered, kept.conserved, known.ranges.market-vault)
+
+pub match_orders-overflow_add-yes {𝓁} : match_orders-overflow_add-yes-goal {𝓁}
+match_orders-overflow_add-yes known =
+  let orders : List Order = known.args.market.old.orders in
+  let accounts : List Account = known.args.market.old.accounts in
+  let fill : ℕ = known.args.fill in
+  let a : Order = known.element-value.value in
+  let b : Order = known.element-value-2.value in
+  let left : get_elem? orders known.args.yes_id ≡ Some a = grind_qf in
+  let right : get_elem? orders known.args.no_id ≡ Some b = grind_qf in
+  let apart : known.args.yes_id ≢ known.args.no_id = (λ same. grind_qf) in
+  let enough : fill ≤ a.remaining = grind_qf in
+  let also : fill ≤ b.remaining = grind_qf in
+  let crossed : 100 ≤ a.price + b.price = grind_qf in
+  let covered : 100 * fill ≤ escrow orders =
+    pairs-covered orders known.args.yes_id known.args.no_id fill apart left right enough also crossed in
+  let kept = known.ranges.market-invariant in
+  let open_now : known.args.market.old.outcome ≡ None = grind_qf in
+  let yes_backed : known.args.market.old.backing ≡ 100 * total_yes accounts =
+    kept.backed ∙ ap (λ outcome. 100 * claims outcome accounts) open_now in
+  let found : get_elem? accounts a.owner ≡ Some known.element-value-5.value = grind_qf in
+  omega (covered, kept.conserved, known.ranges.market-vault, yes_backed,
+    at-most-sum (λ account. account.yes) accounts a.owner found)
+
+pub match_orders-overflow_add-no {𝓁} : match_orders-overflow_add-no-goal {𝓁}
+match_orders-overflow_add-no known =
+  let orders : List Order = known.args.market.old.orders in
+  let accounts : List Account = known.args.market.old.accounts in
+  let fill : ℕ = known.args.fill in
+  let a : Order = known.element-value.value in
+  let b : Order = known.element-value-2.value in
+  let left : get_elem? orders known.args.yes_id ≡ Some a = grind_qf in
+  let right : get_elem? orders known.args.no_id ≡ Some b = grind_qf in
+  let apart : known.args.yes_id ≢ known.args.no_id = (λ same. grind_qf) in
+  let enough : fill ≤ a.remaining = grind_qf in
+  let also : fill ≤ b.remaining = grind_qf in
+  let crossed : 100 ≤ a.price + b.price = grind_qf in
+  let covered : 100 * fill ≤ escrow orders =
+    pairs-covered orders known.args.yes_id known.args.no_id fill apart left right enough also crossed in
+  let kept = known.ranges.market-invariant in
+  let open_now : known.args.market.old.outcome ≡ None = grind_qf in
+  let yes_backed : known.args.market.old.backing ≡ 100 * total_yes accounts =
+    kept.backed ∙ ap (λ outcome. 100 * claims outcome accounts) open_now in
+  let yes_in : a.owner < length accounts = (kept.listed known.args.yes_id a left).0 in
+  let no_in : b.owner < length accounts = (kept.listed known.args.no_id b right).0 in
+  let one : List Account = give_yes accounts a.owner fill in
+  let first_found : get_elem? accounts a.owner ≡ Some known.element-value-5.value = grind_qf in
+  let first_read : account_at accounts a.owner ≡ known.element-value-5.value =
+    account-found accounts a.owner first_found in
+  let found : get_elem? one b.owner ≡ Some known.element-value-6.value = grind_qf in
+  omega (covered, kept.conserved, known.ranges.market-vault, yes_backed, kept.paired open_now,
+    (give_yes-totals accounts a.owner fill yes_in).3,
+    at-most-sum (λ account. account.no) one b.owner found)
+
+pub match_orders-invariant_of-market {𝓁} : match_orders-invariant_of-market-goal {𝓁}
+match_orders-invariant_of-market known =
+  let orders : List Order = known.args.market.old.orders in
+  let accounts : List Account = known.args.market.old.accounts in
+  let fill : ℕ = known.args.fill in
+  let a : Order = known.element-value.value in
+  let b : Order = known.element-value-2.value in
+  let left : get_elem? orders known.args.yes_id ≡ Some a = grind_qf in
+  let right : get_elem? orders known.args.no_id ≡ Some b = grind_qf in
+  let apart : known.args.yes_id ≢ known.args.no_id = (λ same. grind_qf) in
+  let enough : fill ≤ a.remaining = grind_qf in
+  let also : fill ≤ b.remaining = grind_qf in
+  let crossed : 100 ≤ a.price + b.price = grind_qf in
+  let covered : 100 * fill ≤ escrow orders =
+    pairs-covered orders known.args.yes_id known.args.no_id fill apart left right enough also crossed in
+  let kept = known.ranges.market-invariant in
+  let open_now : known.args.market.old.outcome ≡ None = grind_qf in
+  let yes_backed : known.args.market.old.backing ≡ 100 * total_yes accounts =
+    kept.backed ∙ ap (λ outcome. 100 * claims outcome accounts) open_now in
+  let yes_in : a.owner < length accounts = (kept.listed known.args.yes_id a left).0 in
+  let no_in : b.owner < length accounts = (kept.listed known.args.no_id b right).0 in
+  let newer : ℕ = known.if-yes_id-no_id.newer in
+  let left_read : order_at orders known.args.yes_id ≡ a =
+    order-found orders known.args.yes_id left in
+  let right_read : order_at orders known.args.no_id ≡ b =
+    order-found orders known.args.no_id right in
+  let newer_is : newer ≡ (order_at orders (max known.args.yes_id known.args.no_id)).owner =
+    elim known.if-yes_id-no_id.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] in
+  let newer_in : newer < length accounts =
+    elim known.if-yes_id-no_id.branch [
+      | inl way ↦ rw way.newer-is no_in
+      | inr way ↦ rw way.newer-is yes_in
+    ] in
+  let refund : ℕ = known.refund.result in
+  let refund_is : refund + 100 * fill ≡ (a.price + b.price) * fill =
+    omega (refund-split (a.price + b.price) fill crossed, known.refund.is) in
+  let one : List Account = give_yes accounts a.owner fill in
+  let two : List Account = give_no one b.owner fill in
+  let first_found : get_elem? accounts a.owner ≡ Some known.element-value-5.value = grind_qf in
+  let first_read : account_at accounts a.owner ≡ known.element-value-5.value =
+    account-found accounts a.owner first_found in
+  let one_is : known.borrow-deref_mut-3.new ≡ one = grind_qf in
+  let one_long : length one ≡ length accounts = length-set accounts a.owner _ in
+  let two_long : length two ≡ length accounts = length-set one b.owner _ ∙ one_long in
+  let second_found : get_elem? one b.owner ≡ Some known.element-value-6.value = grind_qf in
+  let second_read : account_at one b.owner ≡ known.element-value-6.value =
+    account-found one b.owner second_found in
+  let two_is : known.borrow-deref_mut-4.new ≡ two = grind_qf in
+  let third_found : get_elem? two newer ≡ Some known.element-value-7.value = grind_qf in
+  let third_read : account_at two newer ≡ known.element-value-7.value =
+    account-found two newer third_found in
+  let new_accounts : known.borrow-deref_mut-5.new ≡ traded accounts a.owner b.owner fill newer refund = grind_qf in
+  let less : Order = record a { remaining = a.remaining - fill } in
+  let beside : get_elem? (set orders known.args.yes_id less) known.args.no_id ≡ Some b =
+    at_set_other orders known.args.yes_id known.args.no_id less (λ same. apart (sym same)) ∙ right in
+  let new_orders : known.borrow-deref_mut-2.new ≡ filled orders known.args.yes_id a known.args.no_id b fill = grind_qf in
+  let totals = traded-totals accounts a.owner b.owner fill newer refund yes_in no_in newer_in in
+  let escrowed = escrow-filled orders known.args.yes_id known.args.no_id fill apart left right enough also in
+  let listed = listed-filled accounts orders known.args.yes_id known.args.no_id fill kept.listed left right in
+  let paired_now : total_yes known.borrow-deref_mut-5.new ≡ total_no known.borrow-deref_mut-5.new =
+    rw new_accounts (omega (totals.2, totals.3, kept.paired open_now)) in
+  record {
+    listed = rw (new_accounts, new_orders) (λ i order found. (omega (totals.0, (listed i order found).0), (listed i order found).1));
+    paired = λ _. paired_now;
+    backed = rw (new_accounts, open_now) (omega (totals.2, yes_backed));
+    conserved = rw (new_accounts, new_orders) (omega (totals.1, escrowed, refund_is, kept.conserved));
+  }
+
+pub match_orders-returns-clause-done {𝓁} : match_orders-returns-clause-done-goal {𝓁}
+match_orders-returns-clause-done known =
+  let orders : List Order = known.args.market.old.orders in
+  let accounts : List Account = known.args.market.old.accounts in
+  let fill : ℕ = known.args.fill in
+  let a : Order = known.element-value.value in
+  let b : Order = known.element-value-2.value in
+  let left : get_elem? orders known.args.yes_id ≡ Some a = grind_qf in
+  let right : get_elem? orders known.args.no_id ≡ Some b = grind_qf in
+  let apart : known.args.yes_id ≢ known.args.no_id = (λ same. grind_qf) in
+  let enough : fill ≤ a.remaining = grind_qf in
+  let also : fill ≤ b.remaining = grind_qf in
+  let crossed : 100 ≤ a.price + b.price = grind_qf in
+  let covered : 100 * fill ≤ escrow orders =
+    pairs-covered orders known.args.yes_id known.args.no_id fill apart left right enough also crossed in
+  let kept = known.ranges.market-invariant in
+  let open_now : known.args.market.old.outcome ≡ None = grind_qf in
+  let yes_backed : known.args.market.old.backing ≡ 100 * total_yes accounts =
+    kept.backed ∙ ap (λ outcome. 100 * claims outcome accounts) open_now in
+  let yes_in : a.owner < length accounts = (kept.listed known.args.yes_id a left).0 in
+  let no_in : b.owner < length accounts = (kept.listed known.args.no_id b right).0 in
+  let newer : ℕ = known.if-yes_id-no_id.newer in
+  let left_read : order_at orders known.args.yes_id ≡ a =
+    order-found orders known.args.yes_id left in
+  let right_read : order_at orders known.args.no_id ≡ b =
+    order-found orders known.args.no_id right in
+  let newer_is : newer ≡ (order_at orders (max known.args.yes_id known.args.no_id)).owner =
+    elim known.if-yes_id-no_id.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] in
+  let newer_in : newer < length accounts =
+    elim known.if-yes_id-no_id.branch [
+      | inl way ↦ rw way.newer-is no_in
+      | inr way ↦ rw way.newer-is yes_in
+    ] in
+  let refund : ℕ = known.refund.result in
+  let refund_is : refund + 100 * fill ≡ (a.price + b.price) * fill =
+    omega (refund-split (a.price + b.price) fill crossed, known.refund.is) in
+  let one : List Account = give_yes accounts a.owner fill in
+  let two : List Account = give_no one b.owner fill in
+  let first_found : get_elem? accounts a.owner ≡ Some known.element-value-5.value = grind_qf in
+  let first_read : account_at accounts a.owner ≡ known.element-value-5.value =
+    account-found accounts a.owner first_found in
+  let one_is : known.borrow-deref_mut-3.new ≡ one = grind_qf in
+  let one_long : length one ≡ length accounts = length-set accounts a.owner _ in
+  let two_long : length two ≡ length accounts = length-set one b.owner _ ∙ one_long in
+  let second_found : get_elem? one b.owner ≡ Some known.element-value-6.value = grind_qf in
+  let second_read : account_at one b.owner ≡ known.element-value-6.value =
+    account-found one b.owner second_found in
+  let two_is : known.borrow-deref_mut-4.new ≡ two = grind_qf in
+  let third_found : get_elem? two newer ≡ Some known.element-value-7.value = grind_qf in
+  let third_read : account_at two newer ≡ known.element-value-7.value =
+    account-found two newer third_found in
+  let new_accounts : known.borrow-deref_mut-5.new ≡ traded accounts a.owner b.owner fill newer refund = grind_qf in
+  let less : Order = record a { remaining = a.remaining - fill } in
+  let beside : get_elem? (set orders known.args.yes_id less) known.args.no_id ≡ Some b =
+    at_set_other orders known.args.yes_id known.args.no_id less (λ same. apart (sym same)) ∙ right in
+  let new_orders : known.borrow-deref_mut-2.new ≡ filled orders known.args.yes_id a known.args.no_id b fill = grind_qf in
+  let restored : refill (refill known.borrow-deref_mut-2.new known.args.yes_id fill) known.args.no_id fill ≡ orders =
+    rw new_orders (filled-undoes orders known.args.yes_id known.args.no_id fill apart left right enough also) in
+  let settled : known.borrow-deref_mut-5.new ≡ (matched known.args.market.old known.args.yes_id known.args.no_id fill refund).accounts =
+    rw (left_read, right_read, ← newer_is) new_accounts in
+  λ paid same.
+    let is_refund : paid ≡ refund = cc same in
+    ( rw (is_refund, left_read, right_read) refund_is
+    , grind_qf only (is_refund, restored, settled, known.end-market) )
+
+pub match_orders-overflow_add-backing {𝓁} : match_orders-overflow_add-backing-goal {𝓁}
+match_orders-overflow_add-backing known =
+  let orders : List Order = known.args.market.old.orders in
+  let accounts : List Account = known.args.market.old.accounts in
+  let fill : ℕ = known.args.fill in
+  let a : Order = known.element-value.value in
+  let b : Order = known.element-value-2.value in
+  let left : get_elem? orders known.args.yes_id ≡ Some a = grind_qf in
+  let right : get_elem? orders known.args.no_id ≡ Some b = grind_qf in
+  let apart : known.args.yes_id ≢ known.args.no_id = (λ same. grind_qf) in
+  let enough : fill ≤ a.remaining = grind_qf in
+  let also : fill ≤ b.remaining = grind_qf in
+  let crossed : 100 ≤ a.price + b.price = grind_qf in
+  let covered : 100 * fill ≤ escrow orders =
+    pairs-covered orders known.args.yes_id known.args.no_id fill apart left right enough also crossed in
+  let kept = known.ranges.market-invariant in
+  let open_now : known.args.market.old.outcome ≡ None = grind_qf in
+  let yes_backed : known.args.market.old.backing ≡ 100 * total_yes accounts =
+    kept.backed ∙ ap (λ outcome. 100 * claims outcome accounts) open_now in
+  omega (covered, kept.conserved, known.ranges.market-vault)
+
+pub match_orders-overflow_add-free {𝓁} : match_orders-overflow_add-free-goal {𝓁}
+match_orders-overflow_add-free known =
+  let orders : List Order = known.args.market.old.orders in
+  let accounts : List Account = known.args.market.old.accounts in
+  let fill : ℕ = known.args.fill in
+  let a : Order = known.element-value.value in
+  let b : Order = known.element-value-2.value in
+  let left : get_elem? orders known.args.yes_id ≡ Some a = grind_qf in
+  let right : get_elem? orders known.args.no_id ≡ Some b = grind_qf in
+  let apart : known.args.yes_id ≢ known.args.no_id = (λ same. grind_qf) in
+  let enough : fill ≤ a.remaining = grind_qf in
+  let also : fill ≤ b.remaining = grind_qf in
+  let crossed : 100 ≤ a.price + b.price = grind_qf in
+  let covered : 100 * fill ≤ escrow orders =
+    pairs-covered orders known.args.yes_id known.args.no_id fill apart left right enough also crossed in
+  let kept = known.ranges.market-invariant in
+  let open_now : known.args.market.old.outcome ≡ None = grind_qf in
+  let yes_backed : known.args.market.old.backing ≡ 100 * total_yes accounts =
+    kept.backed ∙ ap (λ outcome. 100 * claims outcome accounts) open_now in
+  let yes_in : a.owner < length accounts = (kept.listed known.args.yes_id a left).0 in
+  let no_in : b.owner < length accounts = (kept.listed known.args.no_id b right).0 in
+  let newer : ℕ = known.if-yes_id-no_id.newer in
+  let left_read : order_at orders known.args.yes_id ≡ a =
+    order-found orders known.args.yes_id left in
+  let right_read : order_at orders known.args.no_id ≡ b =
+    order-found orders known.args.no_id right in
+  let newer_is : newer ≡ (order_at orders (max known.args.yes_id known.args.no_id)).owner =
+    elim known.if-yes_id-no_id.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] in
+  let newer_in : newer < length accounts =
+    elim known.if-yes_id-no_id.branch [
+      | inl way ↦ rw way.newer-is no_in
+      | inr way ↦ rw way.newer-is yes_in
+    ] in
+  let refund : ℕ = known.refund.result in
+  let refund_is : refund + 100 * fill ≡ (a.price + b.price) * fill =
+    omega (refund-split (a.price + b.price) fill crossed, known.refund.is) in
+  let one : List Account = give_yes accounts a.owner fill in
+  let two : List Account = give_no one b.owner fill in
+  let first_found : get_elem? accounts a.owner ≡ Some known.element-value-5.value = grind_qf in
+  let first_read : account_at accounts a.owner ≡ known.element-value-5.value =
+    account-found accounts a.owner first_found in
+  let one_is : known.borrow-deref_mut-3.new ≡ one = grind_qf in
+  let one_long : length one ≡ length accounts = length-set accounts a.owner _ in
+  let two_long : length two ≡ length accounts = length-set one b.owner _ ∙ one_long in
+  let second_found : get_elem? one b.owner ≡ Some known.element-value-6.value = grind_qf in
+  let second_read : account_at one b.owner ≡ known.element-value-6.value =
+    account-found one b.owner second_found in
+  let two_is : known.borrow-deref_mut-4.new ≡ two = grind_qf in
+  let third_found : get_elem? two newer ≡ Some known.element-value-7.value = grind_qf in
+  let third_read : account_at two newer ≡ known.element-value-7.value =
+    account-found two newer third_found in
+  let released = escrow-filled orders known.args.yes_id known.args.no_id fill apart left right enough also in
+  let first = give_yes-totals accounts a.owner fill yes_in in
+  let second = give_no-totals one b.owner fill (omega (one_long, no_in)) in
+  omega (released, refund_is, kept.conserved, known.ranges.market-vault, first.1, second.1,
+    at-most-sum (λ account. account.free) two newer third_found)

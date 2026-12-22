@@ -1,0 +1,360 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+// Modified: the output loop and its proof are adapted from Rattle's
+// tests/programs/inputs/echo; the rest was written for this project.
+
+#![targets("x86_64-linux")]
+#![never_panics]
+
+ghost { from text.TextBytes use bytes };
+
+use settle::{Account, Market, Order, Side, account, backing, deposit, match_orders, new, order, outcome, place, redeem, resolve, vault, withdraw};
+use std::env::{self, Args};
+use std::io;
+
+const OUTPUT: u32 = 1;
+const USAGE: &str = "error: expected YES_PRICE NO_PRICE QUANTITY yes|no; prices 1..99, sum >= 100, quantity >= 1, each order costs at most 1000\n";
+
+#[derive(Clone, Copy, Drop)]
+struct Snapshot {
+    first: Account,
+    second: Account,
+    yes_order: Order,
+    no_order: Order,
+    locked: u64,
+    backing: u64,
+    vault: u64,
+}
+
+#[total]
+fn decimal_digit(byte: u8) -> Option<u64>
+    ensures { result ≡ specs.decimal_digit byte }
+{
+    if byte < b'0' || byte > b'9' {
+        None
+    } else {
+        Some((byte - b'0') as u64)
+    }
+}
+
+#[total]
+fn parse_number(bytes: &[u8]) -> Option<u64>
+    ensures { result ≡ specs.parse_number bytes.now }
+{
+    if bytes.len() == 0 {
+        return None;
+    }
+    let mut value = 0;
+    for &byte in bytes {
+        let Some(digit) = decimal_digit(byte) else {
+            return None;
+        };
+        if value > (u64::MAX - digit) / 10 {
+            return None;
+        }
+        value = value * 10 + digit;
+    }
+    Some(value)
+}
+
+#[total]
+fn parse_winner(bytes: &[u8]) -> Option<Side>
+    ensures { result ≡ specs.parse_winner bytes.now }
+{
+    if bytes == b"yes" {
+        Some(Side::Yes)
+    } else if bytes == b"no" {
+        Some(Side::No)
+    } else {
+        None
+    }
+}
+
+#[total]
+fn valid_arguments(yes_price: u64, no_price: u64, quantity: u64) -> bool
+    ensures { result ≡ specs.valid_bool yes_price no_price quantity }
+{
+    if yes_price < 1 || yes_price > 99 || no_price < 1 || no_price > 99 {
+        return false;
+    }
+    if quantity == 0 || yes_price + no_price < 100 {
+        return false;
+    }
+    let Some(yes_cost) = yes_price.checked_mul(quantity) else {
+        return false;
+    };
+    let Some(no_cost) = no_price.checked_mul(quantity) else {
+        return false;
+    };
+    yes_cost <= 1000 && no_cost <= 1000
+}
+
+#[total]
+fn account_value(market: &Market, who: usize) -> Account
+    ensures { result ≡ specs.account_at market.now.accounts who }
+{
+    match account(market, who) {
+        Some(value) => value,
+        None => Account { free: 0, yes: 0, no: 0 },
+    }
+}
+
+#[total]
+fn order_value(market: &Market, id: usize) -> Order
+    ensures { result ≡ specs.order_at market.now.orders id }
+{
+    match order(market, id) {
+        Some(value) => value,
+        None => Order { owner: 0, side: Side::Yes, price: 0, remaining: 0 },
+    }
+}
+
+#[total]
+fn read_snapshot(market: &Market) -> Snapshot
+    requires { specs.short market.now }
+    ensures { result ≡ specs.snapshot market.now }
+{
+    let current_vault = vault(market);
+    let yes_order = order_value(market, 0);
+    let no_order = order_value(market, 1);
+    Snapshot {
+        first: account_value(market, 0),
+        second: account_value(market, 1),
+        locked: yes_order.price * yes_order.remaining + no_order.price * no_order.remaining,
+        yes_order,
+        no_order,
+        backing: backing(market),
+        vault: current_vault,
+    }
+}
+
+#[total]
+fn render_snapshot(snapshot: Snapshot) -> String
+    ensures { result ≡ specs.show_snapshot snapshot }
+{
+    format!(
+        "account 0: free={} yes={} no={}\naccount 1: free={} yes={} no={}\nlocked: {}\nbacking: {}\nvault: {}\n",
+        snapshot.first.free,
+        snapshot.first.yes,
+        snapshot.first.no,
+        snapshot.second.free,
+        snapshot.second.yes,
+        snapshot.second.no,
+        snapshot.locked,
+        snapshot.backing,
+        snapshot.vault,
+    )
+}
+
+#[total]
+fn render_step(name: &str, market: &Market) -> String
+    requires { specs.short market.now }
+    ensures { result ≡ specs.show_step name.now market.now }
+{
+    let mut text = String::from(name);
+    text.push_str(":\n");
+    text.push_str(render_snapshot(read_snapshot(market)).as_str());
+    text
+}
+
+#[total]
+fn deposits(market: &mut Market) -> String
+    requires { market.old ≡ specs.empty_market 2 }
+    ensures { market.new ≡ specs.state1 × result ≡ specs.show_step (bytes "deposits") market.new }
+{
+    prove! { specs.deposit_error market.old 0 1000 ≡ None };
+    match deposit(market, 0, 1000) {
+        Ok(()) => {}
+        Err(_) => return String::new(),
+    }
+    prove! { specs.deposit_error market.old 1 1000 ≡ None };
+    match deposit(market, 1, 1000) {
+        Ok(()) => {}
+        Err(_) => return String::new(),
+    }
+    render_step("deposits", market)
+}
+
+#[total]
+fn place_orders(market: &mut Market, yes_price: u64, no_price: u64, quantity: u64) -> String
+    requires { market.old ≡ specs.state1 × specs.Valid yes_price no_price quantity }
+    ensures {
+        market.new ≡ specs.state2 yes_price no_price quantity ×
+        result ≡ specs.show_step (bytes "orders") market.new
+    }
+{
+    prove! { specs.place_error market.old 0 yes_price quantity ≡ None };
+    match place(market, 0, Side::Yes, yes_price, quantity) {
+        Ok(_) => {}
+        Err(_) => return String::new(),
+    }
+    prove! { specs.place_error market.old 1 no_price quantity ≡ None };
+    match place(market, 1, Side::No, no_price, quantity) {
+        Ok(_) => {}
+        Err(_) => return String::new(),
+    }
+    render_step("orders", market)
+}
+
+#[total]
+fn match_full(market: &mut Market, yes_price: u64, no_price: u64, quantity: u64) -> String
+    requires { market.old ≡ specs.state2 yes_price no_price quantity × specs.Valid yes_price no_price quantity }
+    ensures {
+        market.new ≡ specs.state3 yes_price no_price quantity ×
+        result ≡ specs.show_step (bytes "matched") market.new
+    }
+{
+    prove! { specs.match_error market.old 0 1 quantity ≡ None };
+    match match_orders(market, 0, 1, quantity) {
+        Ok(_) => {}
+        Err(_) => return String::new(),
+    }
+    render_step("matched", market)
+}
+
+#[total]
+fn resolve_market(market: &mut Market, yes_price: u64, no_price: u64, quantity: u64, winner: Side) -> String
+    requires { market.old ≡ specs.state3 yes_price no_price quantity }
+    ensures {
+        market.new ≡ specs.state4 yes_price no_price quantity winner ×
+        result ≡ specs.show_step (bytes "resolved") market.new
+    }
+{
+    prove! { specs.resolve_error market.old ≡ None };
+    match resolve(market, winner) {
+        Ok(()) => {}
+        Err(_) => return String::new(),
+    }
+    render_step("resolved", market)
+}
+
+#[total]
+fn redeem_winner(market: &mut Market, yes_price: u64, no_price: u64, quantity: u64, winner: Side) -> String
+    requires { market.old ≡ specs.state4 yes_price no_price quantity winner × specs.Valid yes_price no_price quantity }
+    ensures {
+        market.new ≡ specs.state5 yes_price no_price quantity winner ×
+        result ≡ specs.show_step (bytes "redeemed") market.new
+    }
+{
+    let who = match winner {
+        Side::Yes => 0,
+        Side::No => 1,
+    };
+    prove! { specs.redeem_error market.old who ≡ None };
+    match redeem(market, who) {
+        Ok(_) => {}
+        Err(_) => return String::new(),
+    }
+    render_step("redeemed", market)
+}
+
+#[total]
+fn withdraw_all(market: &mut Market, yes_price: u64, no_price: u64, quantity: u64, winner: Side) -> String
+    requires { market.old ≡ specs.state5 yes_price no_price quantity winner }
+    ensures {
+        market.new ≡ specs.state6 yes_price no_price quantity winner ×
+        result ≡ specs.show_step (bytes "withdrawn") market.new
+    }
+{
+    let first = account_value(market, 0).free;
+    prove! { specs.withdraw_error market.old 0 first ≡ None };
+    match withdraw(market, 0, first) {
+        Ok(()) => {}
+        Err(_) => return String::new(),
+    }
+    let second = account_value(market, 1).free;
+    prove! { specs.withdraw_error market.old 1 second ≡ None };
+    match withdraw(market, 1, second) {
+        Ok(()) => {}
+        Err(_) => return String::new(),
+    }
+    render_step("withdrawn", market)
+}
+
+#[total]
+fn valid_report(yes_price: u64, no_price: u64, quantity: u64, winner: Side) -> Vec<u8>
+    requires { specs.Valid yes_price no_price quantity }
+    ensures rendered { result ≡ specs.report_valid yes_price no_price quantity winner }
+    ensures conserved { specs.valid_conserved yes_price no_price quantity winner }
+    ensures drained { specs.valid_drained yes_price no_price quantity winner }
+{
+    let mut market = new(2);
+    let mut text = String::new();
+    text.push_str(deposits(&mut market).as_str());
+    text.push_str(place_orders(&mut market, yes_price, no_price, quantity).as_str());
+    text.push_str(match_full(&mut market, yes_price, no_price, quantity).as_str());
+    text.push_str(resolve_market(&mut market, yes_price, no_price, quantity, winner).as_str());
+    text.push_str(redeem_winner(&mut market, yes_price, no_price, quantity, winner).as_str());
+    text.push_str(withdraw_all(&mut market, yes_price, no_price, quantity, winner).as_str());
+    text.into_bytes()
+}
+
+#[total]
+fn usage_report() -> (Vec<u8>, u8)
+    ensures { result ≡ (specs.usage, 2) }
+{
+    (String::from(USAGE).into_bytes(), 2)
+}
+
+fn run(mut arguments: Args) -> (Vec<u8>, u8)
+    ensures rendered { result ≡ (specs.report arguments, specs.status arguments) }
+    ensures conserved { specs.conserved arguments × specs.drained arguments }
+{
+    let _path = arguments.next_bytes();
+    let (Some(yes_bytes), Some(no_bytes), Some(quantity_bytes), Some(winner_bytes)) = (
+        arguments.next_bytes(),
+        arguments.next_bytes(),
+        arguments.next_bytes(),
+        arguments.next_bytes(),
+    ) else {
+        return usage_report();
+    };
+    if arguments.next_bytes().is_some() {
+        return usage_report();
+    }
+    let (Some(yes_price), Some(no_price), Some(quantity), Some(winner)) = (
+        parse_number(yes_bytes),
+        parse_number(no_bytes),
+        parse_number(quantity_bytes),
+        parse_winner(winner_bytes),
+    ) else {
+        return usage_report();
+    };
+    if !valid_arguments(yes_price, no_price, quantity) {
+        return usage_report();
+    }
+    (valid_report(yes_price, no_price, quantity, winner), 0)
+}
+
+fn print(text: &[u8], success: u8) -> u8
+    requires io { [] ≡ io.old }
+    always io { specs.Own (specs.Printing text.now) io.log }
+    ensures io { specs.Exits text.now success result io.new }
+{
+    let mut bytes = text;
+    while bytes.len() > 0 {
+        match io::write(OUTPUT, bytes) {
+            Ok(written) => bytes = bytes.split_at(written).1,
+            Err(_) => return 1,
+        }
+    }
+    success
+}
+
+#[never_panics]
+fn main() -> u8
+    always io {
+        specs.Own (specs.Printing (specs.report this-call.inputs.arguments)) io.log
+    }
+    ensures { specs.conserved this-call.inputs.arguments × specs.drained this-call.inputs.arguments }
+    ensures io {
+        specs.Exits
+            (specs.report this-call.inputs.arguments)
+            (specs.status this-call.inputs.arguments)
+            result
+            (specs.all_calls io.log)
+    }
+{
+    let answer = run(env::args());
+    print(answer.0.as_slice(), answer.1)
+}

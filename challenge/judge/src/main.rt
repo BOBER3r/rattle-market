@@ -1,0 +1,117 @@
+// Runs a list of operations on the market that it is built with, and prints each answer and the whole
+// state after it. It decides nothing: check.py compares what it prints with the rules.
+
+#![targets("x86_64-linux")]
+#![dialect(Rust)]
+
+use settle::{Error, Market, Side};
+
+fn number(words: &mut std::env::Args) -> u64 {
+    words.next().unwrap().parse().unwrap()
+}
+
+fn side(words: &mut std::env::Args) -> Side {
+    if words.next().unwrap() == "yes" { Side::Yes } else { Side::No }
+}
+
+fn side_name(side: Side) -> &'static str {
+    match side {
+        Side::Yes => "yes",
+        Side::No => "no",
+    }
+}
+
+fn error_name(error: Error) -> &'static str {
+    match error {
+        Error::NoSuchAccount => "NoSuchAccount",
+        Error::NoSuchOrder => "NoSuchOrder",
+        Error::VaultFull => "VaultFull",
+        Error::InsufficientFunds => "InsufficientFunds",
+        Error::BadPrice => "BadPrice",
+        Error::BadQuantity => "BadQuantity",
+        Error::BookFull => "BookFull",
+        Error::AlreadyResolved => "AlreadyResolved",
+        Error::NotResolved => "NotResolved",
+        Error::OrderClosed => "OrderClosed",
+        Error::WrongSide => "WrongSide",
+        Error::PricesTooLow => "PricesTooLow",
+        Error::NothingToRedeem => "NothingToRedeem",
+    }
+}
+
+fn done(result: Result<(), Error>) -> String {
+    match result {
+        Ok(()) => String::from("ok"),
+        Err(error) => String::from(error_name(error)),
+    }
+}
+
+fn paid(result: Result<u64, Error>) -> String {
+    match result {
+        Ok(value) => format!("ok {value}"),
+        Err(error) => String::from(error_name(error)),
+    }
+}
+
+// One account and one order too many are read, to see that they aren't there.
+fn show(market: &Market, accounts: usize, orders: usize) {
+    for who in 0..accounts + 1 {
+        match settle::account(market, who) {
+            Some(it) => println!("account {who}: free {} yes {} no {}", it.free, it.yes, it.no),
+            None => println!("account {who}: none"),
+        }
+    }
+    for id in 0..orders + 1 {
+        match settle::order(market, id) {
+            Some(it) => println!("order {id}: owner {} {} price {} remaining {}", it.owner, side_name(it.side), it.price, it.remaining),
+            None => println!("order {id}: none"),
+        }
+    }
+    match settle::outcome(market) {
+        Some(side) => println!("outcome: {}", side_name(side)),
+        None => println!("outcome: none"),
+    }
+    println!("backing: {}", settle::backing(market));
+    println!("vault: {}", settle::vault(market));
+}
+
+fn main() {
+    let mut words = std::env::args();
+    words.next();
+    let accounts = number(&mut words) as usize;
+    let mut market = settle::new(accounts);
+    let mut places = 0;
+    show(&market, accounts, places);
+    while let Some(name) = words.next() {
+        let answer = match name.as_str() {
+            "deposit" => {
+                let who = number(&mut words) as usize;
+                done(settle::deposit(&mut market, who, number(&mut words)))
+            }
+            "withdraw" => {
+                let who = number(&mut words) as usize;
+                done(settle::withdraw(&mut market, who, number(&mut words)))
+            }
+            "place" => {
+                places += 1;
+                let who = number(&mut words) as usize;
+                let side = side(&mut words);
+                let price = number(&mut words);
+                match settle::place(&mut market, who, side, price, number(&mut words)) {
+                    Ok(id) => format!("ok {id}"),
+                    Err(error) => String::from(error_name(error)),
+                }
+            }
+            "cancel" => done(settle::cancel(&mut market, number(&mut words) as usize)),
+            "match" => {
+                let yes_id = number(&mut words) as usize;
+                let no_id = number(&mut words) as usize;
+                paid(settle::match_orders(&mut market, yes_id, no_id, number(&mut words)))
+            }
+            "resolve" => done(settle::resolve(&mut market, side(&mut words))),
+            _ => paid(settle::redeem(&mut market, number(&mut words) as usize)),
+        };
+        println!("{name}: {answer}");
+        show(&market, accounts, places);
+    }
+}

@@ -1,0 +1,210 @@
+pub mod Sum
+pub mod Lemmas
+pub mod Allows
+
+from RattleGenerated.Prelude use
+    Bool, List, None, Option, Some, [], cond, eqb, false, leb, length, ltb, max, not, true, ℕ, ◌*◌,
+    ◌+◌, ◌++◌, ◌<◌, ◌||◌, ◌∷◌, ◌≡◌, ◌≤◌
+from Rattle.settle.specs.Sum use sum
+from Rattle.settle.types use
+    Account, AlreadyResolved, BadPrice, BadQuantity, BookFull, Error, InsufficientFunds, Market, No,
+    NoSuchAccount, NoSuchOrder, NotResolved, NothingToRedeem, Order, OrderClosed, PricesTooLow, Side,
+    VaultFull, WrongSide, Yes
+from native.List use get_elem?, get_or, replicate, set
+
+abbrev pub max_u64 : ℕ
+max_u64 = 18446744073709551615
+
+abbrev pub max_orders : ℕ
+max_orders = 1048576
+
+-- Reading the state. An index that is out of range reads as an empty account or a closed order.
+
+abbrev pub empty_account : Account
+empty_account = record { free = 0; yes = 0; no = 0 }
+
+abbrev pub no_order : Order
+no_order = record { owner = 0; side = Yes; price = 0; remaining = 0 }
+
+abbrev pub account_at : List Account → ℕ → Account
+account_at accounts i = get_or accounts i empty_account
+
+abbrev pub order_at : List Order → ℕ → Order
+order_at orders i = get_or orders i no_order
+
+abbrev pub free_at : List Account → ℕ → ℕ
+free_at accounts i = (account_at accounts i).free
+
+abbrev pub yes_at : List Account → ℕ → ℕ
+yes_at accounts i = (account_at accounts i).yes
+
+abbrev pub no_at : List Account → ℕ → ℕ
+no_at accounts i = (account_at accounts i).no
+
+-- Totals. `escrow` is what the open orders have locked.
+
+abbrev pub total_free : List Account → ℕ
+total_free accounts = sum (λ account. account.free) accounts
+
+abbrev pub total_yes : List Account → ℕ
+total_yes accounts = sum (λ account. account.yes) accounts
+
+abbrev pub total_no : List Account → ℕ
+total_no accounts = sum (λ account. account.no) accounts
+
+abbrev pub cost : Order → ℕ
+cost order = order.price * order.remaining
+
+abbrev pub escrow : List Order → ℕ
+escrow orders = sum cost orders
+
+-- The shares that 100 may still be paid for. Before resolution each pair counts once, by its YES.
+abbrev pub payable : Option Side → Account → ℕ
+payable None account = account.yes
+payable (Some Yes) account = account.yes
+payable (Some No) account = account.no
+
+abbrev pub claims : Option Side → List Account → ℕ
+claims outcome accounts = sum (payable outcome) accounts
+
+-- Every order has an account to refund and a price that two orders can add without overflow.
+abbrev pub Listed : List Account → List Order → Type 0
+Listed accounts orders =
+  (i : ℕ) (order : Order) → get_elem? orders i ≡ Some order →
+  (order.owner < length accounts) × (order.price ≤ 99)
+
+-- Changes to the state. All of them add: a clause for a debit says what adding it back gives.
+
+abbrev pub empty_market : ℕ → Market
+empty_market count =
+  record { accounts = replicate count empty_account; orders = []; outcome = None; backing = 0; vault = 0 }
+
+abbrev pub credit : List Account → ℕ → ℕ → List Account
+credit accounts i amount =
+  set accounts i (record (account_at accounts i) { free = free_at accounts i + amount })
+
+abbrev pub give_yes : List Account → ℕ → ℕ → List Account
+give_yes accounts i amount =
+  set accounts i (record (account_at accounts i) { yes = yes_at accounts i + amount })
+
+abbrev pub give_no : List Account → ℕ → ℕ → List Account
+give_no accounts i amount =
+  set accounts i (record (account_at accounts i) { no = no_at accounts i + amount })
+
+abbrev pub refill : List Order → ℕ → ℕ → List Order
+refill orders i amount =
+  set orders i (record (order_at orders i) { remaining = (order_at orders i).remaining + amount })
+
+abbrev pub close : List Order → ℕ → List Order
+close orders i = set orders i (record (order_at orders i) { remaining = 0 })
+
+abbrev pub deposited : Market → ℕ → ℕ → Market
+deposited market who amount = record market {
+  accounts = credit market.accounts who amount;
+  vault = market.vault + amount;
+}
+
+abbrev pub placed : Market → ℕ → Side → ℕ → ℕ → Market
+placed market who side price quantity = record market {
+  orders = market.orders ++ [ record { owner = who; side = side; price = price; remaining = quantity } ];
+}
+
+abbrev pub canceled : Market → ℕ → Market
+canceled market id =
+  let order : Order = order_at market.orders id in
+  record market {
+    accounts = credit market.accounts order.owner (cost order);
+    orders = close market.orders id;
+  }
+
+-- `refund` goes to the owner of the newer order, so a trade is made at the older order's price.
+abbrev pub matched : Market → ℕ → ℕ → ℕ → ℕ → Market
+matched market yes_id no_id fill refund =
+  let owner_of : ℕ → ℕ = λ id. (order_at market.orders id).owner in
+  record market {
+    accounts =
+      credit
+        (give_no (give_yes market.accounts (owner_of yes_id) fill) (owner_of no_id) fill)
+        (owner_of (max yes_id no_id))
+        refund;
+    backing = market.backing + 100 * fill;
+  }
+
+abbrev pub redeemed : Market → ℕ → Market
+redeemed market who =
+  let account : Account = account_at market.accounts who in
+  record market {
+    accounts = set market.accounts who (record {
+      free = account.free + 100 * payable market.outcome account;
+      yes = 0;
+      no = 0;
+    });
+  }
+
+abbrev pub is_resolved : Option Side → Bool
+is_resolved None = false
+is_resolved (Some _) = true
+
+abbrev pub is_yes : Side → Bool
+is_yes Yes = true
+is_yes No = false
+
+abbrev pub is_no : Side → Bool
+is_no Yes = false
+is_no No = true
+
+-- The error that an operation returns: the first check that is true, or none.
+
+abbrev pub first : List (Bool × Error) → Option Error
+first [] = None
+first (check ∷ checks) = cond check.0 (Some check.1) (first checks)
+
+abbrev pub deposit_error : Market → ℕ → ℕ → Option Error
+deposit_error market who amount = first [
+  (leb (length market.accounts) who, NoSuchAccount),
+  (ltb max_u64 (market.vault + amount), VaultFull),
+]
+
+abbrev pub withdraw_error : Market → ℕ → ℕ → Option Error
+withdraw_error market who amount = first [
+  (leb (length market.accounts) who, NoSuchAccount),
+  (ltb (free_at market.accounts who) amount, InsufficientFunds),
+]
+
+abbrev pub place_error : Market → ℕ → ℕ → ℕ → Option Error
+place_error market who price quantity = first [
+  (is_resolved market.outcome, AlreadyResolved),
+  (leb (length market.accounts) who, NoSuchAccount),
+  (eqb price 0 || ltb 99 price, BadPrice),
+  (eqb quantity 0, BadQuantity),
+  (leb max_orders (length market.orders), BookFull),
+  (ltb (free_at market.accounts who) (price * quantity), InsufficientFunds),
+]
+
+abbrev pub cancel_error : Market → ℕ → Option Error
+cancel_error market id = first [
+  (leb (length market.orders) id, NoSuchOrder),
+  (eqb (order_at market.orders id).remaining 0, OrderClosed),
+]
+
+abbrev pub match_error : Market → ℕ → ℕ → ℕ → Option Error
+match_error market yes_id no_id fill =
+  let left : Order = order_at market.orders yes_id in
+  let right : Order = order_at market.orders no_id in
+  first [
+    (is_resolved market.outcome, AlreadyResolved),
+    (leb (length market.orders) yes_id || leb (length market.orders) no_id, NoSuchOrder),
+    (is_no left.side || is_yes right.side, WrongSide),
+    (ltb (left.price + right.price) 100, PricesTooLow),
+    (eqb fill 0 || (ltb left.remaining fill || ltb right.remaining fill), BadQuantity),
+  ]
+
+abbrev pub resolve_error : Market → Option Error
+resolve_error market = first [ (is_resolved market.outcome, AlreadyResolved) ]
+
+abbrev pub redeem_error : Market → ℕ → Option Error
+redeem_error market who = first [
+  (not (is_resolved market.outcome), NotResolved),
+  (leb (length market.accounts) who, NoSuchAccount),
+  (eqb (payable market.outcome (account_at market.accounts who)) 0, NothingToRedeem),
+]

@@ -1,0 +1,16 @@
+new 3
+deposit 0 1000
+deposit 1 1000
+place 0 yes 60 10
+place 1 no 45 10
+place 2 no 45 10
+match 0 1 4
+cancel 0
+cancel 0
+withdraw 1 9999
+resolve yes
+redeem 0
+redeem 0
+redeem 1
+withdraw 0 1160
+withdraw 1 570

@@ -1,0 +1,9 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# The build proves that this program has no undefined behavior and never panics. It proves nothing about what it
+# prints, or that it ends. tests/compare_library.py compares its output with a model.
+rattle_binary(
+    name = "replay",
+    fallback = False,
+    deps = ["//settle", "@rattle//library/std"],
+)

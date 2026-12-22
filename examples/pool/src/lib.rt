@@ -1,0 +1,65 @@
+#![targets("x86_64-linux")]
+
+/// A quota shared by a fixed set of users. A user's id is its index. The `ghost` line is an
+/// invariant: code that changes a `Pool` proves it, and code that has one may use it.
+#[derive(Drop)]
+pub struct Pool {
+    capacity: u64,
+    unused: u64,
+    used: Vec<u64>,
+    ghost conserved: { unused + specs.total_used used ≡ capacity },
+}
+
+#[derive(Clone, Copy, Drop)]
+pub enum Error {
+    NoSuchUser,
+    NotEnough,
+    NotHeld,
+}
+
+#[total]
+pub fn new(users: usize, capacity: u64) -> Pool
+    ensures { result ≡ specs.fresh users capacity }
+{
+    Pool { capacity, unused: capacity, used: std::vec::from_elem(0, users) }
+}
+
+/// Gives `who` another `n` units of the unused quota.
+#[total]
+pub fn take(pool: &mut Pool, who: usize, n: u64) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → pool.new ≡ specs.taken pool.old who n }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.take_error pool.old who n ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → pool.new ≡ pool.old }
+{
+    if who >= pool.used.len() {
+        return Err(Error::NoSuchUser);
+    }
+    if pool.unused < n {
+        return Err(Error::NotEnough);
+    }
+    pool.unused -= n;
+    pool.used[who] += n;
+    Ok(())
+}
+
+/// Returns `n` of the units that `who` holds.
+#[total]
+pub fn give_back(pool: &mut Pool, who: usize, n: u64) -> Result<(), Error>
+    ensures done { result ≡ Ok tt → pool.new ≡ specs.given_back pool.old who n }
+    ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.give_back_error pool.old who n ≡ Some e)
+    }
+    ensures unchanged { (e : types.Error) → result ≡ Err e → pool.new ≡ pool.old }
+{
+    if who >= pool.used.len() {
+        return Err(Error::NoSuchUser);
+    }
+    if pool.used[who] < n {
+        return Err(Error::NotHeld);
+    }
+    pool.used[who] -= n;
+    pool.unused += n;
+    Ok(())
+}

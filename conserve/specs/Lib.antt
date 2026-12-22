@@ -1,0 +1,8 @@
+pub mod Lemmas
+
+from RattleGenerated.Prelude use List, [], ℕ, ◌+◌, ◌∷◌
+
+-- What all the elements hold together, where `f` says what one element holds.
+abbrev pub total {ℓ} : {A : Type ℓ} → (A → ℕ) → List A → ℕ
+total _ [] = 0
+total f (x ∷ xs) = f x + total f xs

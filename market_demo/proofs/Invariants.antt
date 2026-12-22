@@ -1,0 +1,19 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Modified: the output loop and its proof are adapted from Rattle's
+-- tests/programs/inputs/echo; the rest was written for this project.
+
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.market_demo.crate.given use parse_number-given, print-given
+from Rattle.market_demo.specs use Behind, parse_digits
+from RattleGenerated.Prelude use ℕ, ◌≡◌
+
+abbrev pub parse_number {𝓁} : parse_number-given {𝓁, _}
+parse_number = record {
+  loop-byte = λ now. parse_digits now.byte-iterator now.value ≡ parse_digits now.args.bytes.now 0;
+}
+
+abbrev pub print {𝓁} : print-given {𝓁, _}
+print = record { loop-bytes = λ now. Behind now.args.text.now now.io.now now.bytes.now }

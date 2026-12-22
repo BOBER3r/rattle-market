@@ -1,0 +1,304 @@
+-- Copyright 2026 Anthropic PBC
+-- SPDX-License-Identifier: Apache-2.0
+-- Modified: the output loop and its proof are adapted from Rattle's
+-- tests/programs/inputs/echo; the rest was written for this project.
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, None, Option, Some, [], cond, drop, eqb, false, leb, length, ltb, not, true,
+    ℕ, ⊤, ◌&&◌, ◌*◌, ◌+◌, ◌-◌, ◌++◌, ◌∷◌, ◌≡◌, ◌||◌, ◌≤◌
+pub from Rattle.std.specs.System.Io use Own, all_calls
+from Rattle.std.specs.System.Io use Exchange, Writes, count_of
+pub from Rattle.settle.specs use
+    account_at, deposit_error, empty_market, match_error, order_at, place_error, redeem_error,
+    resolve_error, withdraw_error
+from Rattle.settle.specs use
+    cost, credit, deposited, free_at, matched, no_order, payable, placed, redeemed, refill
+from Rattle.settle.specs.Lemmas.Ledger use filled
+from Rattle.settle.types use Account, Market, No, Order, Side, Yes
+from Rattle.market_demo.types use Snapshot
+from Rattle.core.specs.Numbers.Decimal use of_natural
+from RattleIntegers.Integer use negsuc
+from native.List use get_or, set
+from std.Logic use ◌⊎◌
+from text.TextBytes use bytes
+
+abbrev pub decimal_digit : ℕ → Option ℕ
+decimal_digit byte = cond (leb 48 byte && leb byte 57) (Some (byte - 48)) None
+
+abbrev pub add_digit : ℕ → ℕ → Option ℕ
+add_digit value digit = cond (leb (value * 10 + digit) 18446744073709551615)
+    (Some (value * 10 + digit)) None
+
+abbrev pub parse_digits : List ℕ → ℕ → Option ℕ
+parse_digits [] value = Some value
+parse_digits (byte ∷ rest) value = elim (decimal_digit byte) [
+  | None ↦ None
+  | Some digit ↦ elim (add_digit value digit) [
+    | None ↦ None
+    | Some next ↦ parse_digits rest next
+  ]
+]
+
+abbrev pub parse_number : List ℕ → Option ℕ
+parse_number [] = None
+parse_number bytes = parse_digits bytes 0
+
+abbrev pub parse_winner : List ℕ → Option Side
+parse_winner (first ∷ second ∷ []) = cond (eqb first 110 && eqb second 111) (Some No) None
+parse_winner (first ∷ second ∷ third ∷ []) =
+    cond (eqb first 121 && eqb second 101 && eqb third 115) (Some Yes) None
+parse_winner _ = None
+
+abbrev pub Valid : ℕ → ℕ → ℕ → Type 0
+Valid yes_price no_price quantity =
+    (1 ≤ yes_price) × (yes_price ≤ 99) × (1 ≤ no_price) × (no_price ≤ 99) ×
+    (100 ≤ yes_price + no_price) × (1 ≤ quantity) ×
+    (yes_price * quantity ≤ 1000) × (no_price * quantity ≤ 1000)
+
+abbrev pub valid_bool : ℕ → ℕ → ℕ → Bool
+valid_bool yes_price no_price quantity =
+    leb 1 yes_price && leb yes_price 99 && leb 1 no_price && leb no_price 99 &&
+    leb 100 (yes_price + no_price) && leb 1 quantity &&
+    leb (yes_price * quantity) 1000 && leb (no_price * quantity) 1000
+
+abbrev pub parse_arguments : List (List ℕ) → Option (ℕ × ℕ × ℕ × Side)
+parse_arguments (_ ∷ yes-text ∷ no-text ∷ quantity ∷ winner ∷ []) = elim (parse_number yes-text) [
+  | None ↦ None
+  | Some yes-price ↦ elim (parse_number no-text) [
+    | None ↦ None
+    | Some no-price ↦ elim (parse_number quantity) [
+      | None ↦ None
+      | Some parsed-quantity ↦ elim (parse_winner winner) [
+        | None ↦ None
+        | Some side ↦ cond (valid_bool yes-price no-price parsed-quantity)
+          (Some (yes-price, no-price, parsed-quantity, side)) None
+      ]
+    ]
+  ]
+]
+parse_arguments _ = None
+
+-- The report in plain numbers, straight from the arguments: what `main` promises.
+-- `y` and `n` are the YES and NO prices, `q` is the quantity. Account 0 buys YES, account 1 buys NO.
+
+pub record Step : Type 0 where
+  pub free0 : ℕ
+  pub yes0 : ℕ
+  pub no0 : ℕ
+  pub free1 : ℕ
+  pub yes1 : ℕ
+  pub no1 : ℕ
+  pub locked : ℕ
+  pub backing : ℕ
+  pub vault : ℕ
+
+abbrev pub after_deposits : Step
+after_deposits = record {
+  free0 = 1000; yes0 = 0; no0 = 0;
+  free1 = 1000; yes1 = 0; no1 = 0;
+  locked = 0; backing = 0; vault = 2000;
+}
+
+abbrev pub after_orders : ℕ → ℕ → ℕ → Step
+after_orders y n q = record {
+  free0 = 1000 - y * q; yes0 = 0; no0 = 0;
+  free1 = 1000 - n * q; yes1 = 0; no1 = 0;
+  locked = (y + n) * q; backing = 0; vault = 2000;
+}
+
+abbrev pub after_match : ℕ → ℕ → ℕ → Step
+after_match y n q = record {
+  free0 = 1000 - y * q; yes0 = q; no0 = 0;
+  free1 = 1000 - n * q + (y + n - 100) * q; yes1 = 0; no1 = q;
+  locked = 0; backing = 100 * q; vault = 2000;
+}
+
+-- Resolving moves no coins and no shares.
+abbrev pub after_resolve : ℕ → ℕ → ℕ → Step
+after_resolve y n q = after_match y n q
+
+-- The winner is paid and loses the winning shares. The loser keeps the worthless ones.
+abbrev pub after_redeem : ℕ → ℕ → ℕ → Side → Step
+after_redeem y n q Yes = record (after_resolve y n q) {
+  free0 = (after_resolve y n q).free0 + 100 * q; yes0 = 0;
+  backing = 0;
+}
+after_redeem y n q No = record (after_resolve y n q) {
+  free1 = (after_resolve y n q).free1 + 100 * q; no1 = 0;
+  backing = 0;
+}
+
+abbrev pub after_withdrawals : ℕ → ℕ → ℕ → Side → Step
+after_withdrawals y n q winner = record (after_redeem y n q winner) {
+  free0 = 0; free1 = 0; backing = 0; vault = 0;
+}
+
+abbrev pub show_numbers : Step → List ℕ
+show_numbers step =
+    bytes "account 0: free=" ++ of_natural step.free0 ++ bytes " yes=" ++ of_natural step.yes0 ++
+    bytes " no=" ++ of_natural step.no0 ++ bytes "\naccount 1: free=" ++ of_natural step.free1 ++
+    bytes " yes=" ++ of_natural step.yes1 ++ bytes " no=" ++ of_natural step.no1 ++
+    bytes "\nlocked: " ++ of_natural step.locked ++ bytes "\nbacking: " ++ of_natural step.backing ++
+    bytes "\nvault: " ++ of_natural step.vault ++ bytes "\n"
+
+abbrev pub titled : List ℕ → Step → List ℕ
+titled name step = name ++ bytes ":\n" ++ show_numbers step
+
+abbrev pub report_valid : ℕ → ℕ → ℕ → Side → List ℕ
+report_valid y n q winner =
+    titled (bytes "deposits") after_deposits ++
+    titled (bytes "orders") (after_orders y n q) ++
+    titled (bytes "matched") (after_match y n q) ++
+    titled (bytes "resolved") (after_resolve y n q) ++
+    titled (bytes "redeemed") (after_redeem y n q winner) ++
+    titled (bytes "withdrawn") (after_withdrawals y n q winner)
+
+abbrev pub usage : List ℕ
+usage = bytes "error: expected YES_PRICE NO_PRICE QUANTITY yes|no; prices 1..99, sum >= 100, quantity >= 1, each order costs at most 1000\n"
+
+abbrev pub report : List (List ℕ) → List ℕ
+report arguments = elim (parse_arguments arguments) [
+  | None ↦ usage
+  | Some values ↦ report_valid values.0 values.1 values.2 values.3
+]
+
+abbrev pub status : List (List ℕ) → ℕ
+status arguments = elim (parse_arguments arguments) [ None ↦ 2 | Some _ ↦ 0 ]
+
+abbrev pub balanced : Step → Type 0
+balanced step = step.free0 + step.free1 + step.locked + step.backing ≡ step.vault
+
+abbrev pub all_balanced : List Step → Type 0
+all_balanced [] = ⊤
+all_balanced (step ∷ rest) = balanced step × all_balanced rest
+
+abbrev pub valid_conserved : ℕ → ℕ → ℕ → Side → Type 0
+valid_conserved y n q winner = all_balanced [
+  after_deposits,
+  after_orders y n q,
+  after_match y n q,
+  after_resolve y n q,
+  after_redeem y n q winner,
+  after_withdrawals y n q winner
+]
+
+abbrev pub valid_drained : ℕ → ℕ → ℕ → Side → Type 0
+valid_drained y n q winner = (after_withdrawals y n q winner).vault ≡ 0
+
+abbrev pub conserved : List (List ℕ) → Type 0
+conserved arguments = elim (parse_arguments arguments) [
+  | None ↦ ⊤
+  | Some values ↦ valid_conserved values.0 values.1 values.2 values.3
+]
+
+abbrev pub drained : List (List ℕ) → Type 0
+drained arguments = elim (parse_arguments arguments) [
+  | None ↦ ⊤
+  | Some values ↦ valid_drained values.0 values.1 values.2 values.3
+]
+
+-- The library's states, which the inner functions use. The proofs show that they match the numbers above.
+
+abbrev pub state1 : Market
+state1 = deposited (deposited (empty_market 2) 0 1000) 1 1000
+
+abbrev pub debited : List Account → ℕ → ℕ → List Account
+debited accounts who amount = set accounts who (record (account_at accounts who) {
+  free = free_at accounts who - amount
+})
+
+abbrev pub placed_state : Market → ℕ → Side → ℕ → ℕ → Market
+placed_state market who side price quantity = record (placed market who side price quantity) {
+  accounts = debited market.accounts who (price * quantity)
+}
+
+abbrev pub state2 : ℕ → ℕ → ℕ → Market
+state2 yes_price no_price quantity =
+    placed_state (placed_state state1 0 Yes yes_price quantity) 1 No no_price quantity
+
+abbrev pub refund : ℕ → ℕ → ℕ → ℕ
+refund yes_price no_price quantity = (yes_price + no_price - 100) * quantity
+
+abbrev pub matched_state : Market → ℕ → ℕ → ℕ → ℕ → Market
+matched_state market yes_id no_id fill refund = record (matched market yes_id no_id fill refund) {
+  orders = filled market.orders yes_id (order_at market.orders yes_id)
+    no_id (order_at market.orders no_id) fill
+}
+
+abbrev pub state3 : ℕ → ℕ → ℕ → Market
+state3 yes_price no_price quantity = matched_state (state2 yes_price no_price quantity) 0 1 quantity
+    (refund yes_price no_price quantity)
+
+abbrev pub state4 : ℕ → ℕ → ℕ → Side → Market
+state4 yes_price no_price quantity winner = record (state3 yes_price no_price quantity) { outcome = Some winner }
+
+abbrev pub state5 : ℕ → ℕ → ℕ → Side → Market
+state5 yes_price no_price quantity winner =
+    let before = state4 yes_price no_price quantity winner in
+    let who : ℕ = elim winner [ Yes ↦ 0 | No ↦ 1 ] in
+    record (redeemed before who) {
+      backing = before.backing - 100 * payable before.outcome (account_at before.accounts who)
+    }
+
+abbrev pub withdrawn : Market → ℕ → ℕ → Market
+withdrawn market who amount = record market {
+  accounts = set market.accounts who (record (account_at market.accounts who) {
+    free = (account_at market.accounts who).free - amount
+  });
+  vault = market.vault - amount;
+}
+
+abbrev pub state6 : ℕ → ℕ → ℕ → Side → Market
+state6 yes_price no_price quantity winner =
+    let before = state5 yes_price no_price quantity winner in
+    let first = withdrawn before 0 (account_at before.accounts 0).free in
+    withdrawn first 1 (account_at first.accounts 1).free
+
+abbrev pub snapshot : Market → Snapshot
+snapshot market = record {
+  first = account_at market.accounts 0;
+  second = account_at market.accounts 1;
+  yes_order = order_at market.orders 0;
+  no_order = order_at market.orders 1;
+  locked = cost (order_at market.orders 0) + cost (order_at market.orders 1);
+  backing = market.backing;
+  vault = market.vault;
+}
+
+abbrev pub short : Market → Type 0
+short market = length market.orders ≤ 2
+
+abbrev pub step_of : Snapshot → Step
+step_of state = record {
+  free0 = state.first.free; yes0 = state.first.yes; no0 = state.first.no;
+  free1 = state.second.free; yes1 = state.second.yes; no1 = state.second.no;
+  locked = state.locked; backing = state.backing; vault = state.vault;
+}
+
+abbrev pub show_snapshot : Snapshot → List ℕ
+show_snapshot state = show_numbers (step_of state)
+
+abbrev pub show_state : Market → List ℕ
+show_state market = show_snapshot (snapshot market)
+
+abbrev pub show_step : List ℕ → Market → List ℕ
+show_step name market = name ++ bytes ":\n" ++ show_state market
+
+pub data Behind (text : List ℕ) : (calls : List Exchange) (waiting : List ℕ) → Type 0 where
+  at_first : Behind text [] text
+  wrote : (before after : List Exchange) (waiting : List ℕ)
+      → Behind text before waiting
+      → (it : Writes 1 waiting before after) → Behind text after (drop (count_of it.call) waiting)
+
+abbrev pub Printing : (text : List ℕ) → List Exchange → Type 0
+Printing text calls = (waiting : List ℕ) × Behind text calls waiting
+
+abbrev pub HasFailed : List Exchange → Type 0
+HasFailed calls =
+    (earlier : List Exchange) × (last : Exchange) × (earlier ++ [ last ] ≡ calls)
+    × (error : ℕ) × (last.result ≡ negsuc error)
+
+abbrev pub Exits : (text : List ℕ) (success status : ℕ) → List Exchange → Type 0
+Exits text success status calls =
+    ((status ≡ success) × Behind text calls []) ⊎ ((status ≡ 1) × HasFailed calls)

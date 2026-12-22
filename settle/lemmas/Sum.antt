@@ -1,0 +1,17 @@
+from RattleGenerated.Prelude use List, [], length, ℕ, ◌+◌, ◌<◌, ◌∷◌, ◌≡◌
+from Rattle.settle.specs.Sum use sum
+from native.List use get_or, get_or_irrel, set
+from std.Path use refl
+
+pub from Rattle.conserve.specs.Lemmas.Total use
+    element-at-most-total as at-most-sum, total-append as sum-append, total-set as sum-set-at,
+    total-set-or as sum-set, total-zeros as sum-replicate, two-at-most-total as two-at-most-sum
+
+pub sum-set-in {ℓ} : {A : Type ℓ} (f : A → ℕ) (xs : List A) (i : ℕ) (v d : A) →
+    i < length xs → sum f (set xs i v) + f (get_or xs i d) ≡ sum f xs + f v
+sum-set-in f xs i v d inside = rw (← get_or_irrel xs v d inside) (sum-set f xs i v)
+
+pub sum-both {ℓ} : {A : Type ℓ} (f g : A → ℕ) (xs : List A) →
+    sum (λ x. f x + g x) xs ≡ sum f xs + sum g xs
+sum-both _ _ [] = refl
+sum-both f g (x ∷ xs) = omega (sum-both f g xs)

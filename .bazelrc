@@ -1,0 +1,6 @@
+startup --host_jvm_args=-Xmx800m
+common --disk_cache=/root/.cache/disk
+common --lockfile_mode=off
+build --jobs=3
+# No bazel-* links in the source folder
+build --symlink_prefix=/

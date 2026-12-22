@@ -1,0 +1,45 @@
+from RattleGenerated.Prelude use
+    Bool, List, None, Option, Some, [], cond, leb, length, ltb, ℕ, ◌+◌, ◌-◌, ◌∷◌
+from Rattle.conserve.specs use total
+from Rattle.pool.types use Error, NoSuchUser, NotEnough, NotHeld, Pool
+from native.List use get_or, replicate, set
+
+abbrev pub total_used : List ℕ → ℕ
+total_used used = total (λ n. n) used
+
+-- A user that doesn't exist holds nothing.
+abbrev pub held : List ℕ → ℕ → ℕ
+held used who = get_or used who 0
+
+abbrev pub fresh : ℕ → ℕ → Pool
+fresh users capacity = record { capacity = capacity; unused = capacity; used = replicate users 0 }
+
+abbrev pub taken : Pool → ℕ → ℕ → Pool
+taken pool who n = record pool {
+  unused = pool.unused - n;
+  used = set pool.used who (held pool.used who + n);
+}
+
+abbrev pub given_back : Pool → ℕ → ℕ → Pool
+given_back pool who n = record pool {
+  unused = pool.unused + n;
+  used = set pool.used who (held pool.used who - n);
+}
+
+-- The error that an operation returns: the first check that is true, or none.
+
+abbrev pub first : List (Bool × Error) → Option Error
+first [] = None
+first (check ∷ checks) = cond check.0 (Some check.1) (first checks)
+
+abbrev pub take_error : Pool → ℕ → ℕ → Option Error
+take_error pool who n = first [
+  (leb (length pool.used) who, NoSuchUser),
+  (ltb pool.unused n, NotEnough),
+]
+
+abbrev pub give_back_error : Pool → ℕ → ℕ → Option Error
+give_back_error pool who n = first [
+  (leb (length pool.used) who, NoSuchUser),
+  (ltb (held pool.used who) n, NotHeld),
+]

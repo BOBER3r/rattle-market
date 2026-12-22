@@ -1,0 +1,81 @@
+from RattleGenerated.Prelude use None, Option, Some, [], ℕ, ◌+◌, ◌*◌, ◌∷◌, ◌≡◌
+from Rattle.settle.specs use
+    cancel_error, canceled, escrow, match_error, matched, redeem_error, redeemed, refill, total_free
+from Rattle.settle.types use
+    Account, AlreadyResolved, BadQuantity, Error, Market, No, NothingToRedeem, Order, OrderClosed,
+    Side, WrongSide, Yes
+from std.Path use refl
+
+-- The definitions computed on one small market, to check that they say what SPEC.md says.
+-- Both accounts deposited 1000. Then 0 bid 60 for 10 YES, and 1 bid 45 for 10 NO.
+
+abbrev book : ℕ → ℕ → Option Side → ℕ → Account → Account → Market
+book yes_left no_left outcome backing first second = record {
+  accounts = [ first, second ];
+  orders = [
+    record { owner = 0; side = Yes; price = 60; remaining = yes_left },
+    record { owner = 1; side = No; price = 45; remaining = no_left },
+  ];
+  outcome = outcome;
+  backing = backing;
+  vault = 2000;
+}
+
+abbrev has : ℕ → ℕ → ℕ → Account
+has free yes_shares no_shares = record { free = free; yes = yes_shares; no = no_shares }
+
+abbrev start : Market
+start = book 10 10 None 0 (has 400 0 0) (has 550 0 0)
+
+-- 10 pairs release 1050: 1000 back them, and 50 go to account 1, whose order is newer.
+abbrev traded_all : Market
+traded_all = book 0 0 None 1000 (has 400 10 0) (has 600 0 10)
+
+surplus : 50 + 100 * 10 ≡ (60 + 45) * 10
+surplus = refl
+
+trade : record traded_all { orders = refill (refill traded_all.orders 0 10) 1 10 }
+    ≡ matched start 0 1 10 50
+trade = refl
+
+-- 4 of the 10. The other 6 of each order stay open.
+abbrev traded_some : Market
+traded_some = book 6 6 None 400 (has 400 4 0) (has 570 0 4)
+
+part_trade : record traded_some { orders = refill (refill traded_some.orders 0 4) 1 4 }
+    ≡ matched start 0 1 4 20
+part_trade = refl
+
+part_adds_up :
+    total_free traded_some.accounts + escrow traded_some.orders + traded_some.backing ≡ traded_some.vault
+part_adds_up = refl
+
+too_much : match_error traded_some 0 1 7 ≡ Some BadQuantity
+too_much = refl
+
+swapped_ids : match_error start 1 0 1 ≡ Some WrongSide
+swapped_ids = refl
+
+cancel_rest : canceled traded_some 1 ≡ book 6 0 None 400 (has 400 4 0) (has 840 0 4)
+cancel_rest = refl
+
+cancel_twice : cancel_error (canceled traded_some 1) 1 ≡ Some OrderClosed
+cancel_twice = refl
+
+abbrev no_wins : Market
+no_wins = record traded_some { outcome = Some No }
+
+match_late : match_error no_wins 0 1 1 ≡ Some AlreadyResolved
+match_late = refl
+
+cancel_late : cancel_error no_wins 1 ≡ None
+cancel_late = refl
+
+winner : redeemed no_wins 1 ≡ book 6 6 (Some No) 400 (has 400 4 0) (has 970 0 0)
+winner = refl
+
+redeem_twice : redeem_error (redeemed no_wins 1) 1 ≡ Some NothingToRedeem
+redeem_twice = refl
+
+loser : redeem_error no_wins 0 ≡ Some NothingToRedeem
+loser = refl
