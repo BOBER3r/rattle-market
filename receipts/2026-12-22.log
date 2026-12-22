@@ -1,0 +1,1936 @@
+compiler f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+0373526b08e43d9e8b631a55882246e156dc50c6d4490392f120aa40a4dd0cc2 .bazelrc
+ea5c03ac72d50565d704d4bb619237f8cdbd0f1f72f91c49762e66521e9a6126 .bazelversion
+a138713fddf403f111881aab4dc6ac96c1c5e31f9b9ce1628eb774eb61092cd4 .gitignore
+f5a509f70db66aa1bcf97f5c814ea09d9974cb261fa7b8380ccd1a4473871058 CONTRACTS.txt
+9c8ecb504456fc2d71d58b1a30c70a0dba91a4c655a9b146b6825b078fdd9903 Dockerfile
+198220fcf898e85a568e628f6aeaaa813a0ab485f5126101b6eefca55c9e01b2 HOUSE.md
+a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2 LICENSE
+2c1afdfe737a62e0f87b1252e06ceaa7c4f7bf107dbb9f547df193537e1f1ecd MODULE.bazel
+70eeb904e44e1d39ccece15272c61cb7a219041a567aac82001764da2013c2c2 NOTICE
+23dab47917f932c4f307076f3bac8986e5202038bb3d2de01a8cbff7def79432 README.md
+b88fb60325568f04e17ef5cbcb267dde45d8948a881c4339ce078b34dbc69dcd SPEC.md
+bd0439f5bd2286a08e604a6396ad3037841569aa20068dd7c3347180129afbfd challenge/README.md
+bb9d3362ca76f0b2b11ddc84351d5bfe4b99d6602c3bb34fd4af7ebdc811de73 challenge/check.py
+6fb1cd3ee90c4da61ced131784399f2362328de04856d9a4bd3ec03c35153288 challenge/judge/BUILD.bazel
+71b9814a805f0fe22183e13625a832616ef1aee4c743fd312ffe81768d4d908c challenge/judge/src/main.rt
+9294d0b70c7780dc78bac63659d42886a02ee1b299a0f6ad2304b20d91907ac4 challenge/tests/run.py
+858ee4623869d9864c4cd9de5938c0729562facd6871ba9e4127776ac1be2bff challenge/theft.txt
+68c50b16d40f755d4363fbf37651ba036b5fde5a82b5fe3a73e836cd41528f2e conserve/BUILD.bazel
+bba26d5ab738cfe0fd868ff9e7bb518588aa9a7f368943179f38a2dd3c3f0674 conserve/README.md
+5a0bd7f22e3f1c06b0076c403afccfc259df07aaecb4e4f8832867e074b5459c conserve/lemmas/Total.antt
+9032407aa64bd4533d25486cd80d055ab3e6b0f50f639769eca7b8ad0e45dbe7 conserve/specs/Lemmas.antt
+4600d04e907150c81d4f7cbaa154573f83a8b091673dcbf8b3982a7670ae60e6 conserve/specs/Lib.antt
+58199a0a7c0c700b5ab5a3a548d77c09c8a87b587aabc19624cb6a73e5d317a2 conserve/src/lib.rt
+bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b docs/fonts/Fraunces-OFL.txt
+d27b85137453d4eb0893eee45bdc6eb79a661693680856f3f7df8bc77dfe902f docs/fonts/JuliaMono-LICENSE.txt
+e6ae82376d7d5c4a30584c0830bef44d843d5d47eea2ac3dec45868efd46dc67 docs/index.html
+52a5fa9a01dc47fe019b24bacc9feaf37d0e90ab80ced396585442ccc071a05a docs/market.html
+aa5672c15b51277d078ea73b7e2bd5d368ba0da3b4c88ccebf6a29e691ddb760 examples/pool/BUILD.bazel
+8b2844fbca5b2768d1a747abbcfd61325f46d3a26d4f5527476f3725760545b8 examples/pool/proofs/Lib.antt
+05699b1e6f4e95c98f993a8a75d771c01d8471dcd4fb33b92675c8814372a6b1 examples/pool/specs/Lib.antt
+146ed5275e1368e6a625d4317b48ebdf87767e13ac50169e9caae21272ce2e44 examples/pool/src/lib.rt
+5303a36157d8fdd205ca81ea2fcaeaa3c573d8dd270593a1df1b218794d77269 house/BUILD.bazel
+d8866163a823db7d476bc0a83d4cb5e7f918b32c66c8faea0bb07e1a89ccb1b9 house/README.md
+5dd7b6ecd85354506f802507d9117375a93f520074d5713c9bf39d4bd7cb858c house/lemmas/Examples.antt
+673ba1acaa411e4ed8ef77aaf44bca08c61e7b227834d3811876aade01d67c9f house/lemmas/Promise.antt
+434f7562e4ce9a9e10006002532ec60c51e7ae2d349c52cdd20a168e8f6b2ad0 house/proofs/Book.antt
+a2ab834aa7a6bfb7e735884551beadcc1671c82cc6740b9814a3d4104a239d5d house/proofs/Lib.antt
+79b739a8cba1c23e55462e649fe38ce5b9ce746c13d82c009e204acd21c97739 house/specs/Allows.antt
+667f74026a14507993db51eea8c5b25a1f0d119eb0b303724442edbddf387097 house/specs/Lemmas.antt
+e1a9c09042e4c49f1b0ac22cd4f2c654d6958d3baf6247a66850ffeb7c7bee2c house/specs/Lib.antt
+e8a288f5f8b737b3505eda5fb4bbdb98379d19f951e4588d60a2bd07a690a5e6 house/src/lib.rt
+d90c52111235634a66e515869255b641935d22f8a526ae40ffb2e1f0a8d1bef4 house_client/BUILD.bazel
+878c6e1d2f10e76cc3b8a69f4146bf9d8e52cf0baa798c6a07b8c85e94ce720b house_client/proofs/Lib.antt
+b94b1701259c609f89b102ce2b81063bfd13f9239622b99d47cd0a5ba757d2fd house_client/src/lib.rt
+770cb1082a44564dc749e5bc7cec7497f86be3aec340bf9c91776b36d8f67134 house_replay/BUILD.bazel
+45c2e7a5a4fed745043fa221eb2bbf2abf32d86aa094e02b88332ee392524cec house_replay/proofs/Lib.antt
+e1b0e2ba92c935c5e5fbb54e0f06be3de9a36aad3508b9510de139cd6254c1d1 house_replay/src/main.rt
+a06a536c96b6ac31eed70940356cf1f2130c35e52721b39284c1ab7c5fafd807 market_demo/BUILD.bazel
+25b75a0bc692c3118d1bbe144b5e73a7988ffe7231f4df26a9cb11a4a7302d09 market_demo/proofs/Invariants.antt
+7f287cd4614021845ae736bf53e7a4886358e8283ad446a8320c84eaf930e162 market_demo/proofs/Lib.antt
+b720e648c07bb1a89a5e7eed30aab960842270723fa2f2fcb0e35ed7f6d64764 market_demo/specs/Lib.antt
+5134bf4af8b059c680fe3c6c2f6714312df70f9ee3d022309b2126549e9992d4 market_demo/src/main.rt
+f42171d37db51735dac4a4712ae05842c1ec550ed6997e6e168b905729115f2f media/house-thumbnail.jpg
+b6c52d5a351e8539fd720d69b23a066ec62e47b7b768273b9572a624c51c5cb3 media/house.mp4
+e9a373bb899b96071cf2bb93ffb78862e00a6146c0604365dc17e429576f2391 media/market.mp4
+dfc6ed6050221c0d97129606d6b3f83f7f49091691723af57c9e425cd136683c media/thumbnail.jpg
+99309b3fa1461182ee7cdee7ffec2a12becb85eafd575a8b654394d591eb8b23 prove.sh
+7176f19e86609d349374f55b8037671c591218fa271db004c0710611462d0772 replay/BUILD.bazel
+45c2e7a5a4fed745043fa221eb2bbf2abf32d86aa094e02b88332ee392524cec replay/proofs/Lib.antt
+0bc3ec1e75a669c53a42fc7405ba8a5f606a0f01924fa9d8cfa859c17f3b2cb4 replay/src/main.rt
+ab16604b7e79fc5382f4aa1b26d72aa6b52de9f748315b06655eef0d1f4f7264 settle/BUILD.bazel
+a6d53db9532cca2ad15d46fc27155ba47293d1c824451f0688e07d4df77c896f settle/lemmas/Exact.antt
+d9355c7be82b5b80c76b35c8bc585ae520f0717edfb3765e5382ddbfb8f15871 settle/lemmas/Examples.antt
+00f44a1d49bec9a9a9fdaa8c657cc0b816f543183e93bc7582fef68a8eb4d959 settle/lemmas/Ledger.antt
+b64b457904477e3b7529218182306b5dd99adec79eed6576c99e9bf8f4cec839 settle/lemmas/Refute.antt
+badb282ed471bcc1a2063a9befb4b50f2eedc0947f354dd23ca3b9cb8101b874 settle/lemmas/Sum.antt
+642eb2efe635bca6d67d78a9f185c65ddab1bc98f06e11830b76eaee3473a7c8 settle/proofs/Lib.antt
+18d161a6aebf8ed526b7e0f51a60663e21ebf21f31d99f2f87c633f880e60493 settle/specs/Allows.antt
+ede8a60de691446565e2f678e20df0383b2331bcde4cbd2c4faf504f7f3f2c4c settle/specs/Lemmas.antt
+522093f28166f2296d3fa3d271d1761feebcfd12a9fa2b67eb4f6dd93cadd2a4 settle/specs/Lib.antt
+d9976c130d3aac250455602f59b13b38629c38977beb85c18dbc7b26a2049854 settle/specs/Sum.antt
+4ebbf405fa1960768486fdf128ed2f0d3a75d7897d729865688179e6ed413fe1 settle/src/lib.rt
+1ff85d5bf15973a7f66b1a125c388a925c155f0b23f4b8395f089069d6d4b307 tests/compare_demo.py
+03174066802abcdc7eea3ee7a9acf32d34d3df32c8a506e8d481377bc3c0d1e5 tests/compare_house.py
+c006d03eab4e3b080d71ce77af738d0880b0ad02cd9f1d9f62fde91d1823e689 tests/compare_library.py
+f9624a7b978b2a5bf5cb4955ad00690e6c04cb33b2c38c676acc96a4b3711869 tests/contract_model.py
+36d1675ea941203561505a2e64a73633bbc9b24b0292271c121455a285729eca tests/run.py
+feaed194744fdf5395e5a64e590a1bb36dbfcd4a3afc91d6f7365d9ba2c15047 tests/test_house_page.py
+cb1e9c03cf4157217b6e2799e42d204a71a3d32b17de0970d4b28ffd74684f72 tests/test_page.py
+--- twin_cancel, in cancel
+- if order.remaining == 0 {
++ if order.remaining < 1 {
+--- twin_match, in match_orders
+- if fill == 0 || yes
++ if fill < 1 || yes
+--- deposit_to_account_0, in deposit
+- market.accounts[who].free += amount;
++ market.accounts[0].free += amount;
+--- withdraw_no_debit, in withdraw
+- market.accounts[who].free -= amount;
++ 
+--- place_wrong_owner, in place
+- owner: who, side
++ owner: 0, side
+--- cancel_twice, in cancel
+- market.orders[id].remaining = 0;
++ 
+--- match_lose_surplus, in match_orders
+- market.accounts[newer].free += refund;
++ 
+--- match_surplus_to_older, in match_orders
+- if yes_id < no_id { no.owner } else { yes.owner }
++ if yes_id < no_id { yes.owner } else { no.owner }
+--- resolve_always_yes, in resolve
+- Some(winner)
++ Some(Side::Yes)
+--- redeem_twice, in redeem
+- yes: 0, no: 0 }
++ yes: account.yes, no: account.no }
+--- twin, in print
+- while bytes.len() > 0 {
++ while 0 < bytes.len() {
+--- one_share_filled, in match_full
+- match_orders(market, 0, 1, quantity)
++ match_orders(market, 0, 1, 1)
+--- payout_to_loser, in redeem_winner
+- Side::Yes => 0,
+        Side::No => 1,
++ Side::Yes => 1,
+        Side::No => 0,
+--- wrong_winner, in resolve_market
+- match resolve(market, winner) {
++ match resolve(market, Side::Yes) {
+--- one_coin_too_many, in deposits
+- deposit(market, 1, 1000)
++ deposit(market, 1, 1001)
+--- one_balance_twice, in read_snapshot
+- first: account_value(market, 0),
++ first: account_value(market, 1),
+--- hidden_locked_coins, in read_snapshot
+- locked: yes_order.price * yes_order.remaining + no_order.price * no_order.remaining,
++ locked: yes_order.price * yes_order.remaining,
+--- accepts_bad_prices, in valid_arguments
+- yes_price + no_price < 100
++ yes_price + no_price < 99
+--- rewrite, in take
+- pool.unused -= n;
+    pool.used[who] += n;
++ pool.used[who] += n;
+    pool.unused -= n;
+--- loses_a_unit, in take
+- pool.used[who] += n;
++ pool.used[who] += n - 1;
+--- charges_user_0, in take
+- pool.used[who] += n;
++ pool.used[0] += n;
+--- twin, in due
+- if sides < market.stakes {
++ if market.stakes > sides {
+--- cash_out_over_limit, in cash_out
+- if amount > house.limit + house.taken - house.paid - others - due(after) {
++ if amount - amount > house.limit + house.taken - house.paid - others - due(after) {
+--- refunds_left_out, in due
+- if sides < market.stakes { market.stakes } else { sides }
++ sides
+--- smaller_side, in due
+- if market.yes < market.no { market.no } else { market.yes }
++ if market.yes < market.no { market.yes } else { market.no }
+--- claim_twice, in claim
+- house.bets[id].live = false;
++ house.bets[id].live = true;
+--- loser_paid, in claim
+- if !same(winner, bet.side) {
++ if !same(winner, winner) {
+--- claim_pays_stake, in claim
+- bet.payout
++ bet.stake.saturating_add(0)
+--- cash_out_keeps_sums, in cash_out
+- house.markets[bet.market] = after;
++ house.markets[bet.market] = before;
+--- cash_out_closes_bet_0, in cash_out
+- house.bets[id].live = false;
++ house.bets[0].live = false;
+--- resolve_flips_winner, in resolve
+- Status::Won(winner)
++ Status::Won(match winner { Side::Yes => Side::No, Side::No => Side::Yes })
+--- canceled_pays_payout, in claim
+- Status::Canceled => bet.stake,
++ Status::Canceled => bet.payout.saturating_add(0),
+--- place_ignores_side, in place
+- payout > room - on_side {
++ payout > room - on_side + on_side {
+--- unproved surplus_to_older, in match_orders
+- if yes_id < no_id { no.owner } else { yes.owner }
++ if yes_id < no_id { yes.owner } else { no.owner }
+--- unproved partial_fill_closes_order, in match_orders
+- market.orders[yes_id].remaining = yes.remaining - fill;
++ market.orders[yes_id].remaining = 0;
+--- unproved vault_full_too_early, in deposit
+- if market.vault > u64::MAX - amount {
++ if market.vault >= u64::MAX - amount {
+--- unproved cash_out_over_limit, in cash_out
+- if amount > house.limit + house.taken - house.paid - others - due(after) {
++ if amount - amount > house.limit + house.taken - house.paid - others - due(after) {
+--- unproved refunds_left_out, in due
+- if sides < market.stakes { market.stakes } else { sides }
++ sides
+--- unproved smaller_side, in due
+- if market.yes < market.no { market.no } else { market.yes }
++ if market.yes < market.no { market.yes } else { market.no }
+--- unproved claim_twice, in claim
+- house.bets[id].live = false;
++ house.bets[id].live = true;
+--- unproved loser_paid, in claim
+- if !same(winner, bet.side) {
++ if !same(winner, winner) {
+--- unproved claim_pays_stake, in claim
+- bet.payout
++ bet.stake.saturating_add(0)
+--- unproved cash_out_keeps_sums, in cash_out
+- house.markets[bet.market] = after;
++ house.markets[bet.market] = before;
+--- unproved cash_out_closes_bet_0, in cash_out
+- house.bets[id].live = false;
++ house.bets[0].live = false;
+--- unproved resolve_flips_winner, in resolve
+- Status::Won(winner)
++ Status::Won(match winner { Side::Yes => Side::No, Side::No => Side::Yes })
+--- unproved canceled_pays_payout, in claim
+- Status::Canceled => bet.stake,
++ Status::Canceled => bet.payout.saturating_add(0),
+--- unproved place_ignores_side, in place
+- payout > room - on_side {
++ payout > room - on_side + on_side {
+--- dropped_clause, in claim
+- ensures refused {
+        (e : types.Error) → (result ≡ Err e) ↔ (specs.claim_error house.old id ≡ Some e)
+    }
++ 
+--- dropped_clause, in claim
+- bet.payout
++ if bet.payout > bet.stake {
+                return Err(Error::NothingToClaim);
+            }
+            bet.payout
+
+Building 60 variants. Bazel will report errors and a failed build, because the planted bugs have to fail.
+
+Starting local Bazel server (9.3.1) and connecting to it...
+INFO: Invocation ID: ba645e28-7439-4f18-be88-e1a16c04a627
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 60 targets (64 packages loaded, 6 targets configured)
+Analyzing: 60 targets (64 packages loaded, 6 targets configured)
+
+Analyzing: 60 targets (239 packages loaded, 8462 targets configured)
+
+INFO: Analyzed 60 targets (249 packages loaded, 8912 targets configured).
+[201 / 608] Checking the contracts of //pool_good/pool:pool; 4s disk-cache, processwrapper-sandbox ... (3 actions, 2 running)
+[340 / 608] Checking the theorem of //house_cash_out_keeps_sums/house:house; 7s disk-cache, processwrapper-sandbox ... (3 actions, 2 running)
+ERROR: /tmp/variants/house_cash_out_keeps_sums/house/BUILD.bazel:3:15: Checking the theorem of //house_cash_out_keeps_sums/house:house failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //house_cash_out_keeps_sums/house:house) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name house --output bazel-out/k8-fastbuild/bin/house_cash_out_keeps_sums/house/house.theorem --threads 4 --logic-hashes ... (remaining 115 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> house_cash_out_keeps_sums/house/proofs/Lib.antt:366:87
+    |
+366 |   let markets-now : known.borrow-deref_mut.new ≡ set house.markets bet.market after = grind_qf in
+    |                                                                                       ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Target`, `All known.borrow-deref_mut-2.new (λ item. BothFacts {𝓁} (item.owner < address_space known.target) (BothFacts {𝓁} (item.market < address_space known.target) (BothFacts {𝓁} (item.stake < 2 ^ 64) (item.payout < 2 ^ 64))))`
+      `All known.borrow-deref_mut.new (λ item. BothFacts {𝓁} (item.yes < 2 ^ 64) (BothFacts {𝓁} (item.no < 2 ^ 64) (item.stakes < 2 ^ 64)))`
+      and more: 18. By the other facts alone, the goal fails, where it asks for `known.borrow-deref_mut.new ≡ set known.args.house.old.markets known.element-value.value.market record {yes = known.element-value-2.value.yes - on_yes known.element-value.value.side known.element-value.value.payout; no = known.element-value-2.value.no - on_no known.element-value.value.side
+        known.element-value.value.payout; stakes = known.element-value-2.value.stakes - known.element-value.value.st…`
+      at `known.element-value-2.value.status` = `Open`, `known.element-value-2.value.yes` = `1`, `known.element-value.value.side` = `Yes`, `known.element-value.value.payout` = `1`, `known.element-value.value.market` = `0`, `known.element-value-2.value.no` = `0`, `known.element-value-2.value.stakes` = `0`, `known.element-value.value.stake` = `0`, `known.element-value-4.value.side` = `Yes`,
+        `known.element-value-4.value.payout` = `1`, `get_elem? known.deref_mut.result.old known.element-value.value.market`
+      = `Some known.element-value-2.value`, `length_in {𝓁} Bet-Value known.deref_mut-2.result.new` = `1`, and 53 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.alloc.specs.Vec use All; from Rattle.house.contracts use Bet-Value; from RattleGenerated.Prelude use ◌^◌; from RattleLanguage.Target use Target, address_space; from RattleTyping.Ranges use length_in; from RattleTyping.Rules.StatedFacts use BothFacts)
+
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> house_cash_out_keeps_sums/house/proofs/Lib.antt:396:87
+    |
+396 |   let markets-now : known.borrow-deref_mut.new ≡ set house.markets bet.market after = grind_qf in
+    |                                                                                       ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Target`, `All known.borrow-deref_mut-2.new (λ item. BothFacts {𝓁} (item.owner < address_space known.target) (BothFacts {𝓁} (item.market < address_space known.target) (BothFacts {𝓁} (item.stake < 2 ^ 64) (item.payout < 2 ^ 64))))`
+      `All known.borrow-deref_mut.new (λ item. BothFacts {𝓁} (item.yes < 2 ^ 64) (BothFacts {𝓁} (item.no < 2 ^ 64) (item.stakes < 2 ^ 64)))`
+      and more: 18. By the other facts alone, the goal fails, where it asks for `known.borrow-deref_mut.new ≡ set known.args.house.old.markets known.element-value.value.market record {yes = known.element-value-2.value.yes - on_yes known.element-value.value.side known.element-value.value.payout; no = known.element-value-2.value.no - on_no known.element-value.value.side
+        known.element-value.value.payout; stakes = known.element-value-2.value.stakes - known.element-value.value.st…`
+      at `known.element-value-2.value.yes` = `1`, `known.element-value.value.side` = `Yes`, `known.element-value.value.payout` = `1`, `known.element-value-2.value.status` = `Open`, `known.element-value.value.market` = `0`, `known.element-value-2.value.no` = `0`, `known.element-value-2.value.stakes` = `0`, `known.element-value.value.stake` = `0`, `known.element-value-4.value.side` = `Yes`,
+        `known.element-value-4.value.payout` = `1`, `length_in {𝓁} Bet-Value known.deref_mut-2.result.new` = `1`, `length_in {𝓁} Bet-Value known.deref_mut-2.result.old` = `1`, and 53 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.alloc.specs.Vec use All; from Rattle.house.contracts use Bet-Value; from RattleGenerated.Prelude use ◌^◌; from RattleLanguage.Target use Target, address_space; from RattleTyping.Ranges use length_in; from RattleTyping.Rules.StatedFacts use BothFacts)
+
+found 2 errors
+ERROR: /tmp/variants/house_refunds_left_out/house/BUILD.bazel:3:15: Checking the theorem of //house_refunds_left_out/house:house failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //house_refunds_left_out/house:house) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name house --output bazel-out/k8-fastbuild/bin/house_refunds_left_out/house/house.theorem --threads 4 --logic-hashes ... (remaining 115 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `due` has goals that its tactic doesn't prove
+   --> house_refunds_left_out/house/src/lib.rt:246:1
+    |
+246 | fn due(market: Market) -> u64
+    | ^
+      this-call : ThisCall
+      args : { market : Market-Value; }
+      ranges : { market-yes : args.market.yes < (2 ^ 64); market-no : args.market.no < (2 ^ 64); market-stakes : args.market.stakes < (2 ^ 64); }
+      match-status : { value : ℕ; branch :
+      | inl way
+        in-Open : { is : args.market.status ≡ Status-make-Open; }
+        if-yes-no : { sides : ℕ; branch :
+        | inl way
+          if-yes-no : { is : args.market.yes < args.market.no; }
+          sides-is : if-yes-no.sides ≡ args.market.no
+        | inr way
+          if-yes-no : { is : args.market.no ≤ args.market.yes; }
+          sides-is : if-yes-no.sides ≡ args.market.yes
+        }
+        ranges-if-yes-no : { sides : if-yes-no.sides < (2 ^ 64); }
+        value-is : match-status.value ≡ if-yes-no.sides
+      | inr (inl way)
+        in-Won : { field-0 : Side-Value; is : args.market.status ≡ Status-make-Won in-Won.field-0; }
+        match-status-in-Won : { value : ℕ; branch :
+        | inl way
+          in-Yes : { is : in-Won.field-0 ≡ Side-make-Yes; }
+          value-is : match-status-in-Won.value ≡ args.market.yes
+        | inr way
+          in-No : { is : in-Won.field-0 ≡ Side-make-No; }
+          value-is : match-status-in-Won.value ≡ args.market.no
+        }
+        ranges-match-status-in-Won : { value : match-status-in-Won.value < (2 ^ 64); }
+        value-is : match-status.value ≡ match-status-in-Won.value
+      | inr (inr way)
+        in-Canceled : { is : args.market.status ≡ Status-make-Canceled; }
+        value-is : match-status.value ≡ args.market.stakes
+      }
+      ranges-match-status : { value : match-status.value < (2 ^ 64); }
+    goal returns, line 257 : ⟦result ≡ specs.due market⟧ where market = args.market, result = match-status.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.house.crate.needs use due-returns-goal
+      pub due-returns {𝓁} : due-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      due-returns known = grind_qf
+
+found 1 error
+[431 / 608] Checking the theorem of //settle_withdraw_no_debit/settle:settle; 10s disk-cache, processwrapper-sandbox ... (3 actions running)
+ERROR: /tmp/variants/settle_withdraw_no_debit/settle/BUILD.bazel:3:15: Checking the theorem of //settle_withdraw_no_debit/settle:settle failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //settle_withdraw_no_debit/settle:settle) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name settle --output bazel-out/k8-fastbuild/bin/settle_withdraw_no_debit/settle/settle.theorem --threads 4 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `withdraw` has goals that its tactic doesn't prove
+  --> settle_withdraw_no_debit/settle/src/lib.rt:92:1
+   |
+92 | pub fn withdraw(market: &mut Market, who: usize, amount: u64) -> Result<(), Error>
+   | ^
+      this-call : ThisCall
+      args : { market : MutValue Market-Value; who : ℕ; amount : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { market-invariant : Market-invariant-as-written args.market.old; market-accounts-facts : vec-Vec-facts Account-Value alloc-Global-Value target (λ item. BothFacts (item.free < (2 ^ 64)) (BothFacts (item.yes < (2 ^ 64)) (item.no < (2 ^ 64)))) (λ item. NoFact) args.market.old.accounts; market-orders-facts : vec-Vec-facts Order-Value alloc-Global-Value target (λ item. BothFacts (item.owner < (address_space target)) (BothFacts (item.price < (2 ^ 64)) (item.remaining < (2 ^ 64)))) (λ item. NoFact) args.market.old.orders; market-backing : args.market.old.backing < (2 ^ 64); market-vault : args.market.old.vault < (2 ^ 64); who : args.who < (address_space target); amount : args.amount < (2 ^ 64); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.market.old.accounts; }, result = len.result; }; range : len.result < (address_space target); }
+      if-who-len : { is : len.result ≤ args.who; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: if-who-len, end-market
+      if-who-len : { is : args.who < len.result; }
+      deref : { result : slice-RefSlice-Value Account-Value; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.market.old.accounts; }, result = deref.result; }; range-length : (length deref.result.now) < (address_space target); range-items-free : EachItem Account-Value (λ item. item.free < (2 ^ 64)) deref.result.now; range-items-yes : EachItem Account-Value (λ item. item.yes < (2 ^ 64)) deref.result.now; range-items-no : EachItem Account-Value (λ item. item.no < (2 ^ 64)) deref.result.now; }
+      element-value : { value : Account-Value; is : get_elem? deref.result.now args.who ≡ Some element-value.value; }
+      ranges-value-free : { value : element-value.value.free < (2 ^ 64); }
+      if-free-amount : { is : element-value.value.free < args.amount; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: if-free-amount, end-market
+      if-free-amount : { is : args.amount ≤ element-value.value.free; }
+    goal invariant_of-market, line 106 : Market-invariant-as-written { accounts = args.market.old.accounts; orders = args.market.old.orders; outcome = args.market.old.outcome; backing = args.market.old.backing; vault = args.market.old.vault - args.amount; }
+      -- the invariant of `Market` is ⟦listed : specs.Listed accounts orders; paired : outcome ≡ None → specs.total_yes accounts ≡ specs.total_no accounts; backed : backing ≡ 100 * specs.claims outcome accounts; conserved : specs.total_free accounts + specs.escrow orders + backing ≡ vault⟧
+      end-market : args.market.new ≡ { accounts = args.market.old.accounts; orders = args.market.old.orders; outcome = args.market.old.outcome; backing = args.market.old.backing; vault = args.market.old.vault - args.amount; }
+    goal returns-clause-done, line 106 : ⟦result ≡ Ok tt → specs.deposited market.new who amount ≡ market.old⟧ where market = args.market, who = args.who, amount = args.amount, result = result-Result-make-Ok ⊤ Error-Value { }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.settle.crate.needs use withdraw-invariant_of-market-goal
+      pub withdraw-invariant_of-market {𝓁} : withdraw-invariant_of-market-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      withdraw-invariant_of-market known = grind_qf
+
+found 1 error
+ERROR: /tmp/variants/settle_place_wrong_owner/settle/BUILD.bazel:3:15: Checking the theorem of //settle_place_wrong_owner/settle:settle failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //settle_place_wrong_owner/settle:settle) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name settle --output bazel-out/k8-fastbuild/bin/settle_place_wrong_owner/settle/settle.theorem --threads 4 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `place` has goals that its tactic doesn't prove
+   --> settle_place_wrong_owner/settle/src/lib.rt:111:1
+    |
+111 | pub fn place(
+    | ^
+      this-call : ThisCall
+      args : { market : MutValue Market-Value; who : ℕ; side : Side-Value; price : ℕ; quantity : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { market-invariant : Market-invariant-as-written args.market.old; market-accounts-facts : vec-Vec-facts Account-Value alloc-Global-Value target (λ item. BothFacts (item.free < (2 ^ 64)) (BothFacts (item.yes < (2 ^ 64)) (item.no < (2 ^ 64)))) (λ item. NoFact) args.market.old.accounts; market-orders-facts : vec-Vec-facts Order-Value alloc-Global-Value target (λ item. BothFacts (item.owner < (address_space target)) (BothFacts (item.price < (2 ^ 64)) (item.remaining < (2 ^ 64)))) (λ item. NoFact) args.market.old.orders; market-backing : args.market.old.backing < (2 ^ 64); market-vault : args.market.old.vault < (2 ^ 64); who : args.who < (address_space target); price : args.price < (2 ^ 64); quantity : args.quantity < (2 ^ 64); }
+      in-Some : { field-0 : Side-Value; is : args.market.old.outcome ≡ option-Option-make-Some Side-Value in-Some.field-0; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: in-Some, end-market
+      in-None : { is : args.market.old.outcome ≡ option-Option-make-None Side-Value; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.market.old.accounts; }, result = len.result; }; range : len.result < (address_space target); }
+      if-who-len : { is : len.result ≤ args.who; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: if-who-len, end-market
+      if-who-len : { is : args.who < len.result; }
+      after-if-price-eq0-2 : { branch :
+      | inl way
+        if-price-eq0 : { is : args.price ≡ 0; }
+      | inr way
+        if-price-eq0 : { is : ¬ (args.price ≡ 0); }
+        if-price-gt99 : { is : 99 < args.price; }
+      }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: after-if-price-eq0-2, end-market
+      if-price-eq0 : { is : ¬ (args.price ≡ 0); }
+      if-price-gt99 : { is : args.price ≤ 99; }
+      if-quantity-eq0 : { is : args.quantity ≡ 0; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: if-quantity-eq0, end-market
+      if-quantity-eq0 : { is : ¬ (args.quantity ≡ 0); }
+      len-2 : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.market.old.orders; }, result = len-2.result; }; range : len-2.result < (address_space target); }
+      if-len-ge1048576 : { is : 1048576 ≤ len-2.result; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: if-len-ge1048576, end-market
+      if-len-ge1048576 : { is : len-2.result < 1048576; }
+      deref-free : { result : slice-RefSlice-Value Account-Value; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.market.old.accounts; }, result = deref-free.result; }; range-length : (length deref-free.result.now) < (address_space target); range-items-free : EachItem Account-Value (λ item. item.free < (2 ^ 64)) deref-free.result.now; range-items-yes : EachItem Account-Value (λ item. item.yes < (2 ^ 64)) deref-free.result.now; range-items-no : EachItem Account-Value (λ item. item.no < (2 ^ 64)) deref-free.result.now; }
+      element-value : { value : Account-Value; is : get_elem? deref-free.result.now args.who ≡ Some element-value.value; }
+      ranges-free : { free : element-value.value.free < (2 ^ 64); }
+      checked_mul-cost : { result : option-Option-Value ℕ; ensures : { value : ⟦$at usize_bits λ bits. specs.int.SomeIf result (self * other < 2 ^ bits) (self * other)⟧ where self = args.price, other = args.quantity, result = checked_mul-cost.result; }; range-variants : { Some : (this-field-0 : ℕ) → (checked_mul-cost.result ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (2 ^ 64); }; }
+      in-None-checked_mul : { is : checked_mul-cost.result ≡ option-Option-make-None ℕ; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: in-None-checked_mul, end-market
+      in-Some-checked_mul : { field-0 : ℕ; is : checked_mul-cost.result ≡ option-Option-make-Some ℕ in-Some-checked_mul.field-0; }
+      ranges-cost : { cost : in-Some-checked_mul.field-0 < (2 ^ 64); }
+      if-free-cost : { is : element-value.value.free < in-Some-checked_mul.field-0; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: if-free-cost, end-market
+      if-free-cost : { is : in-Some-checked_mul.field-0 ≤ element-value.value.free; }
+      len-id : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.market.old.orders; }, result = len-id.result; }; range : len-id.result < (address_space target); }
+      borrow-deref_mut : { new : vec-Vec-Value Account-Value alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value Account-Value; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = args.market.old.accounts; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length; range-items-free; range-items-yes; range-items-no; }
+      element-value-2 : { value : Account-Value; is : get_elem? deref_mut.result.old args.who ≡ Some element-value-2.value; }
+      end-value : deref_mut.result.new ≡ set deref_mut.result.old args.who { free = element-value.value.free - in-Some-checked_mul.field-0; yes = element-value-2.value.yes; no = element-value-2.value.no; }
+      ranges-returned-market-accounts : { market-accounts-facts; }
+      borrow-push : { new : vec-Vec-Value Order-Value alloc-Global-Value; }
+      push : { result : ⊤; ensures : { value : ⟦self.new ≡ self.old ++ [ value ]⟧ where self = { old = args.market.old.orders; new = borrow-push.new; }, value = { owner = 0; side = args.side; price = args.price; remaining = args.quantity; }; }; }
+      ranges-returned-market-orders : { market-orders-facts; }
+      end-market : args.market.new ≡ { accounts = borrow-deref_mut.new; orders = borrow-push.new; outcome = args.market.old.outcome; backing = args.market.old.backing; vault = args.market.old.vault; }
+    goal returns-clause-done, line 155 : ⟦(id : ℕ) → result ≡ Ok id → (id ≡ length market.old.orders) × (record market.new { accounts = specs.credit market.new.accounts who (price * quantity) } ≡ specs.placed market.old who side price quantity)⟧ where market = args.market, who = args.who, side = args.side, price = args.price, quantity = args.quantity, result = result-Result-make-Ok ℕ Error-Value len-id.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.settle.crate.needs use place-returns-clause-done-goal
+      pub place-returns-clause-done {𝓁} : place-returns-clause-done-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      place-returns-clause-done known = grind_qf
+
+found 1 error
+[444 / 608] Checking the theorem of //pool_loses_a_unit/pool:pool; 18s disk-cache, processwrapper-sandbox ... (3 actions running)
+ERROR: /tmp/variants/pool_loses_a_unit/pool/BUILD.bazel:3:15: Checking the theorem of //pool_loses_a_unit/pool:pool failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //pool_loses_a_unit/pool:pool) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name pool --output bazel-out/k8-fastbuild/bin/pool_loses_a_unit/pool/pool.theorem --threads 4 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+  --> pool_loses_a_unit/pool/proofs/Lib.antt:37:93
+   |
+37 |   let written : known.borrow-deref_mut.new ≡ set used known.args.who (had + known.args.n) = grind_qf in
+   |                                                                                             ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Target`, `All known.borrow-deref_mut.new (λ item. item < 2 ^ 64)`, `EachItem {𝓁, 0} ℕ (λ item. item < 2 ^ 64) known.deref_mut.result.old`
+      and more: 1. By the other facts alone, the goal fails, where it asks for `known.borrow-deref_mut.new ≡ set known.args.pool.old.used known.args.who (known.element-value.value + known.args.n)`
+      at `known.args.n` = `1`, `known.args.who` = `0`, `known.element-value.value` = `0`, `get_elem? used known.args.who` = `Some known.element-value.value`, `get_elem? known.deref_mut.result.old known.args.who` = `Some known.element-value.value`, `length known.borrow-deref_mut.new` = `1`, `known.target.pointer_size` = `bits64`, `word_bytes known.target` = `8`, `256 ^ word_bytes known.target` =
+        `18446744073709551616`, `length_in {𝓁} ℕ known.deref_mut.result.new` = `1`, `length_in {𝓁} ℕ known.deref_mut.result.old` = `1`, `known.args.pool.old.unused` = `1`, and 6 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.alloc.specs.Vec use All; from RattleChecker.Goals.EachItem use EachItem; from RattleGenerated.Prelude use ◌<◌, ◌^◌; from RattleLanguage.Target use Target, bits64, word_bytes; from RattleTyping.Ranges use length_in; from native.List use length)
+
+error: `take` has goals that its tactic doesn't prove
+  --> pool_loses_a_unit/pool/src/lib.rt:29:1
+   |
+29 | pub fn take(pool: &mut Pool, who: usize, n: u64) -> Result<(), Error>
+   | ^
+      this-call : ThisCall
+      args : { pool : MutValue Pool-Value; who : ℕ; n : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { pool-invariant : Pool-invariant-as-written args.pool.old; pool-capacity : args.pool.old.capacity < (2 ^ 64); pool-unused : args.pool.old.unused < (2 ^ 64); pool-used-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 64)) (λ item. NoFact) args.pool.old.used; who : args.who < (address_space target); n : args.n < (2 ^ 64); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.pool.old.used; }, result = len.result; }; range : len.result < (address_space target); }
+      if-who-len : { is : len.result ≤ args.who; }
+      end-pool : args.pool.new ≡ args.pool.old
+      -- no longer known: if-who-len, end-pool
+      if-who-len : { is : args.who < len.result; }
+      if-unused-n : { is : args.pool.old.unused < args.n; }
+      end-pool : args.pool.new ≡ args.pool.old
+      -- no longer known: if-unused-n, end-pool
+      if-unused-n : { is : args.n ≤ args.pool.old.unused; }
+    goal overflow_sub-deref_mut, line 43 : 1 ≤ args.n
+      borrow-deref_mut : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value ℕ; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = args.pool.old.used; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length : (2 * (length deref_mut.result.old)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 64)) deref_mut.result.old; }
+      element-value : { value : ℕ; is : get_elem? deref_mut.result.old args.who ≡ Some element-value.value; }
+      ranges-value : { value : element-value.value < (2 ^ 64); }
+      end-value : deref_mut.result.new ≡ set deref_mut.result.old args.who (element-value.value + (args.n - 1))
+      ranges-returned-pool-used : { pool-used-facts; }
+      end-pool : args.pool.new ≡ { capacity = args.pool.old.capacity; unused = args.pool.old.unused - args.n; used = borrow-deref_mut.new; }
+    goal returns-clause-done, line 44 : ⟦result ≡ Ok tt → pool.new ≡ specs.taken pool.old who n⟧ where pool = args.pool, who = args.who, n = args.n, result = result-Result-make-Ok ⊤ Error-Value { }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.pool.crate.needs use take-overflow_sub-deref_mut-goal
+      pub take-overflow_sub-deref_mut {𝓁} : take-overflow_sub-deref_mut-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      take-overflow_sub-deref_mut known = grind_qf
+
+found 2 errors
+ERROR: /tmp/variants/market_demo_accepts_bad_prices/market_demo/BUILD.bazel:3:14: Checking the theorem of //market_demo_accepts_bad_prices/market_demo:market_demo failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //market_demo_accepts_bad_prices/market_demo:market_demo) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name market_demo --output bazel-out/k8-fastbuild/bin/market_demo_accepts_bad_prices/market_demo/market_demo.theorem --threads 4 ... (remaining 116 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `valid_arguments` has goals that its tactic doesn't prove
+  --> market_demo_accepts_bad_prices/market_demo/src/main.rt:74:1
+   |
+74 | fn valid_arguments(yes_price: u64, no_price: u64, quantity: u64) -> bool
+   | ^
+      this-call : ThisCall
+      args : { yes_price : ℕ; no_price : ℕ; quantity : ℕ; }
+      ranges : { yes_price : args.yes_price < (2 ^ 64); no_price : args.no_price < (2 ^ 64); quantity : args.quantity < (2 ^ 64); }
+      after-if-yes_price-lt1-2 : { branch :
+      | inl way
+        after-if-yes_price-lt1-3 : { branch :
+        | inl way
+          after-if-yes_price-lt1-4 : { branch :
+          | inl way
+            if-yes_price-lt1 : { is : args.yes_price < 1; }
+          | inr way
+            if-yes_price-lt1 : { is : 1 ≤ args.yes_price; }
+            if-yes_price-gt99 : { is : 99 < args.yes_price; }
+          }
+        | inr way
+          if-yes_price-lt1 : { is : 1 ≤ args.yes_price; }
+          if-yes_price-gt99 : { is : args.yes_price ≤ 99; }
+          if-no_price-lt1 : { is : args.no_price < 1; }
+        }
+      | inr way
+        if-yes_price-lt1 : { is : 1 ≤ args.yes_price; }
+        if-yes_price-gt99 : { is : args.yes_price ≤ 99; }
+        if-no_price-lt1 : { is : 1 ≤ args.no_price; }
+        if-no_price-gt99 : { is : 99 < args.no_price; }
+      }
+      -- no longer known: after-if-yes_price-lt1-2
+      if-yes_price-lt1 : { is : 1 ≤ args.yes_price; }
+      if-yes_price-gt99 : { is : args.yes_price ≤ 99; }
+      if-no_price-lt1 : { is : 1 ≤ args.no_price; }
+      if-no_price-gt99 : { is : args.no_price ≤ 99; }
+      if-quantity-eq0 : { is : ¬ (args.quantity ≡ 0); }
+      -- no longer known: if-quantity-eq0
+      after-if-quantity-eq0-2 : { branch :
+      | inl way
+        if-quantity-eq0 : { is : args.quantity ≡ 0; }
+      | inr way
+        if-quantity-eq0 : { is : ¬ (args.quantity ≡ 0); }
+        if-yes_price-lt99 : { is : (args.yes_price + args.no_price) < 99; }
+      }
+      -- no longer known: after-if-quantity-eq0-2
+      if-quantity-eq0 : { is : ¬ (args.quantity ≡ 0); }
+      if-yes_price-lt99 : { is : 99 ≤ (args.yes_price + args.no_price); }
+      checked_mul-yes_cost : { result : option-Option-Value ℕ; ensures : { value : ⟦$at usize_bits λ bits. specs.int.SomeIf result (self * other < 2 ^ bits) (self * other)⟧ where self = args.yes_price, other = args.quantity, result = checked_mul-yes_cost.result; }; range-variants : { Some : (this-field-0 : ℕ) → (checked_mul-yes_cost.result ≡ option-Option-make-Some ℕ this-field-0) → this-field-0 < (2 ^ 64); }; }
+      in-None : { is : checked_mul-yes_cost.result ≡ option-Option-make-None ℕ; }
+      -- no longer known: in-None
+      in-Some : { field-0 : ℕ; is : checked_mul-yes_cost.result ≡ option-Option-make-Some ℕ in-Some.field-0; }
+      ranges-yes_cost : { yes_cost : in-Some.field-0 < (2 ^ 64); }
+      checked_mul-no_cost : { result : option-Option-Value ℕ; ensures : { value : ⟦$at usize_bits λ bits. specs.int.SomeIf result (self * other < 2 ^ bits) (self * other)⟧ where self = args.no_price, other = args.quantity, result = checked_mul-no_cost.result; }; range-variants; }
+      in-None-checked_mul : { is : checked_mul-no_cost.result ≡ option-Option-make-None ℕ; }
+      -- no longer known: in-None-checked_mul
+      in-Some-checked_mul : { field-0 : ℕ; is : checked_mul-no_cost.result ≡ option-Option-make-Some ℕ in-Some-checked_mul.field-0; }
+      ranges-no_cost : { no_cost : in-Some-checked_mul.field-0 < (2 ^ 64); }
+      after-if-yes_cost-le1000 : { value : Bool; branch :
+      | inl way
+        if-yes_cost-le1000 : { is : in-Some.field-0 ≤ 1000; }
+        if-no_cost-le1000 : { is : in-Some-checked_mul.field-0 ≤ 1000; }
+        value-is : after-if-yes_cost-le1000.value ≡ true
+      | inr way
+        not-then-yes_cost-le1000 : { branch :
+        | inl way
+          if-yes_cost-le1000 : { is : 1000 < in-Some.field-0; }
+        | inr way
+          if-yes_cost-le1000 : { is : in-Some.field-0 ≤ 1000; }
+          if-no_cost-le1000 : { is : 1000 < in-Some-checked_mul.field-0; }
+        }
+        value-is : after-if-yes_cost-le1000.value ≡ false
+      }
+    goal returns, line 89 : ⟦result ≡ specs.valid_bool yes_price no_price quantity⟧ where yes_price = args.yes_price, no_price = args.no_price, quantity = args.quantity, result = after-if-yes_cost-le1000.value
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.market_demo.crate.contracts.valid_arguments-ensures-as-written {𝓁} record {} known.this-call known.args.yes_price known.args.no_price known.args.quantity known.after-if-yes_cost-le1000.value`
+      -- at `Rattle.market_demo.specs.valid_bool known.args.yes_price known.args.no_price known.args.quantity` = `std.Bool.false`, `known.after-if-yes_cost-le1000.value` = `std.Bool.true`
+      -- `known.args.yes_price` = `98`, `native.Bool.leb 1 known.args.yes_price` = `std.Bool.true`, `native.Bool.leb known.args.yes_price 99` = `std.Bool.true`, `known.args.no_price` = `1`, `native.Bool.leb 1 known.args.no_price` = `std.Bool.true`, `native.Bool.leb known.args.no_price 99` = `std.Bool.true`, `known.args.quantity` = `2`, `Prim.Native.Nat.compare 1 known.args.quantity` =
+      -- `Prim.Native.Nat.lt`, `native.Bool.leb 1 known.args.quantity` = `std.Bool.true`, `known.in-Some-checked_mul.field-0` = `2`, and 17 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.market_demo.crate.needs use valid_arguments-returns-goal
+      pub valid_arguments-returns {𝓁} : valid_arguments-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      valid_arguments-returns known = grind_qf
+
+found 1 error
+[448 / 608] Checking the theorem of //settle_match_surplus_to_older/settle:settle; 37s disk-cache, processwrapper-sandbox ... (2 actions running)
+ERROR: /tmp/variants/settle_match_surplus_to_older/settle/BUILD.bazel:3:15: Checking the theorem of //settle_match_surplus_to_older/settle:settle failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //settle_match_surplus_to_older/settle:settle) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name settle --output bazel-out/k8-fastbuild/bin/settle_match_surplus_to_older/settle/settle.theorem --threads 4 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> settle_match_surplus_to_older/settle/proofs/Lib.antt:123:51
+    |
+123 |     elim known.if-yes_id-no_id.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] in
+    |                                                   ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Listed known.args.market.old.accounts known.args.market.old.orders`
+      `Target`, `All known.borrow-deref_mut-5.new (λ item. BothFacts {𝓁} (item.free < 2 ^ 64) (BothFacts {𝓁} (item.yes < 2 ^ 64) (item.no < 2 ^ 64)))`
+      and more: 28. By the other facts alone, the goal fails, where it asks for `known.if-yes_id-no_id.newer ≡ (get_or known.args.market.old.orders (max known.args.yes_id known.args.no_id) record {owner = 0; side = Yes; price = 0; remaining = 0}).owner`
+      at `(get_or known.args.market.old.orders (max known.args.yes_id known.args.no_id) record {owner = 0; side = Yes; price = 0; remaining = 0}).owner` = `0`, `known.if-yes_id-no_id.newer` = `1`
+      `get_elem? known.deref_mut-5.result.old known.if-yes_id-no_id.newer` = `Some known.element-value-7.value`, `length known.borrow-deref_mut-5.new` = `2`
+      `length_in {𝓁} Account-Value known.deref_mut-5.result.new` = `2`, `length_in {𝓁} Account-Value known.deref_mut-5.result.old` = `2`, `length known.borrow-deref_mut-4.new` = `2`, `length_in {𝓁} Account-Value known.deref_mut-4.result.new` = `2`, `length_in {𝓁} Account-Value known.deref_mut-4.result.old` = `2`, `length known.borrow-deref_mut-3.new` = `2`,
+        `length_in {𝓁} Account-Value known.deref_mut-3.result.new` = `2`, `length_in {𝓁} Account-Value known.deref_mut-3.result.old` = `2`, and 56 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.alloc.specs.Vec use All; from Rattle.settle.contracts use Account-Value; from Rattle.settle.specs use Listed; from Rattle.settle.types use Yes; from RattleGenerated.Prelude use ◌^◌; from RattleLanguage.Target use Target; from RattleTyping.Ranges use length_in; from RattleTyping.Rules.StatedFacts use BothFacts; from native.List use get_or)
+
+error: expected type `suc known.element-value.value.owner ≤ length known.args.market.old.accounts`, but this has type `known.element-value-2.value.owner < length known.args.market.old.accounts`
+   --> settle_match_surplus_to_older/settle/proofs/Lib.antt:126:35
+    |
+126 |       | inl way ↦ rw way.newer-is no_in
+    |                                   ^^^^^
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      (to paste this, add: from Prim.Native.Nat use suc)
+
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> settle_match_surplus_to_older/settle/proofs/Lib.antt:191:51
+    |
+191 |     elim known.if-yes_id-no_id.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] in
+    |                                                   ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Listed known.args.market.old.accounts known.args.market.old.orders`
+      `Target`, `All known.borrow-deref_mut-5.new (λ item. BothFacts {𝓁} (item.free < 2 ^ 64) (BothFacts {𝓁} (item.yes < 2 ^ 64) (item.no < 2 ^ 64)))`
+      and more: 28. By the other facts alone, the goal fails, where it asks for `known.if-yes_id-no_id.newer ≡ (get_or known.args.market.old.orders (max known.args.yes_id known.args.no_id) record {owner = 0; side = Yes; price = 0; remaining = 0}).owner`
+      at `(get_or known.args.market.old.orders (max known.args.yes_id known.args.no_id) record {owner = 0; side = Yes; price = 0; remaining = 0}).owner` = `0`, `known.if-yes_id-no_id.newer` = `1`
+      `get_elem? known.deref_mut-5.result.old known.if-yes_id-no_id.newer` = `Some known.element-value-7.value`, `length known.borrow-deref_mut-5.new` = `2`
+      `length_in {𝓁} Account-Value known.deref_mut-5.result.new` = `2`, `length_in {𝓁} Account-Value known.deref_mut-5.result.old` = `2`, `length known.borrow-deref_mut-4.new` = `2`, `length_in {𝓁} Account-Value known.deref_mut-4.result.new` = `2`, `length_in {𝓁} Account-Value known.deref_mut-4.result.old` = `2`, `length known.borrow-deref_mut-3.new` = `2`,
+        `length_in {𝓁} Account-Value known.deref_mut-3.result.new` = `2`, `length_in {𝓁} Account-Value known.deref_mut-3.result.old` = `2`, and 56 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.alloc.specs.Vec use All; from Rattle.settle.contracts use Account-Value; from Rattle.settle.specs use Listed; from Rattle.settle.types use Yes; from RattleGenerated.Prelude use ◌^◌; from RattleLanguage.Target use Target; from RattleTyping.Ranges use length_in; from RattleTyping.Rules.StatedFacts use BothFacts; from native.List use get_or)
+
+error: expected type `suc known.element-value.value.owner ≤ length known.args.market.old.accounts`, but this has type `known.element-value-2.value.owner < length known.args.market.old.accounts`
+   --> settle_match_surplus_to_older/settle/proofs/Lib.antt:194:35
+    |
+194 |       | inl way ↦ rw way.newer-is no_in
+    |                                   ^^^^^
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      (to paste this, add: from Prim.Native.Nat use suc)
+
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> settle_match_surplus_to_older/settle/proofs/Lib.antt:277:51
+    |
+277 |     elim known.if-yes_id-no_id.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] in
+    |                                                   ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Listed known.args.market.old.accounts known.args.market.old.orders`
+      `Target`, `EachItem {𝓁, 0} Account-Value (λ item. item.free < 2 ^ 64) known.deref_mut-5.result.old`
+      and more: 27. By the other facts alone, the goal fails, where it asks for `known.if-yes_id-no_id.newer ≡ (get_or known.args.market.old.orders (max known.args.yes_id known.args.no_id) record {owner = 0; side = Yes; price = 0; remaining = 0}).owner`
+      at `(get_or known.args.market.old.orders (max known.args.yes_id known.args.no_id) record {owner = 0; side = Yes; price = 0; remaining = 0}).owner` = `0`, `known.if-yes_id-no_id.newer` = `1`
+      `known.element-value-2.value.remaining` = `1`, `get_elem? known.deref_mut-5.result.old known.if-yes_id-no_id.newer` = `Some known.element-value-7.value`
+      `length_in {𝓁} Account-Value known.deref_mut-5.result.new` = `2`, `length_in {𝓁} Account-Value known.deref_mut-5.result.old` = `2`, `length known.borrow-deref_mut-4.new` = `2`, `length_in {𝓁} Account-Value known.deref_mut-4.result.new` = `2`, `length_in {𝓁} Account-Value known.deref_mut-4.result.old` = `2`, `length known.borrow-deref_mut-3.new` = `2`,
+        `length_in {𝓁} Account-Value known.deref_mut-3.result.new` = `2`, `length_in {𝓁} Account-Value known.deref_mut-3.result.old` = `2`, and 55 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.settle.contracts use Account-Value; from Rattle.settle.specs use Listed; from Rattle.settle.types use Yes; from RattleChecker.Goals.EachItem use EachItem; from RattleGenerated.Prelude use ◌^◌; from RattleLanguage.Target use Target; from RattleTyping.Ranges use length_in; from native.List use get_or)
+
+error: expected type `suc known.element-value.value.owner ≤ length known.args.market.old.accounts`, but this has type `known.element-value-2.value.owner < length known.args.market.old.accounts`
+   --> settle_match_surplus_to_older/settle/proofs/Lib.antt:280:35
+    |
+280 |       | inl way ↦ rw way.newer-is no_in
+    |                                   ^^^^^
+      `omega` may prove what is wanted; `omega h` also reads a term `h`
+      (to paste this, add: from Prim.Native.Nat use suc)
+
+found 6 errors
+ERROR: /tmp/variants/house_place_ignores_side/house/BUILD.bazel:3:15: Checking the theorem of //house_place_ignores_side/house:house failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //house_place_ignores_side/house:house) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name house --output bazel-out/k8-fastbuild/bin/house_place_ignores_side/house/house.theorem --threads 4 --logic-hashes ... (remaining 115 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.element-value.value.yes` = 1, `on_yes known.args.side known.args.payout` = 1, `known.room.result` = 1, `known.args.payout` = 1, `known.match-side.on_side` = 1, `due known.element-value.value` = 1, `known.due.result` = 1, `total_due known.args.house.old.markets` = 1, and others: 14 in all, 9 of them at 0. It read 65 hypotheses about numbers, 52 of them from the fields of hypotheses that are records, and split 1 time(s), of which this is one case. 26 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 12 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+   --> house_place_ignores_side/house/proofs/Lib.antt:143:11
+    |
+143 |         ( omega (yes-side, way.on_side-is, known.if-payout-room.is, covers.0, known.due.ensures.value,
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; `omega` takes `on_yes known.args.side known.args.payout` for an unknown number, and does not try each value of `known.args.side`: call `grind` with the same list, which does; if `leb (length known.args.house.old.markets) known.args.market ≡ false`
+        is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.element-value.value.yes` = 1, `on_yes known.args.side known.args.payout` = 1, `known.room.result` = 1, `known.args.payout` = 1, `known.match-side.on_side` = 1, `due known.element-value.value` = 1, `known.due.result` = 1, `total_due known.args.house.old.markets` = 1, and others: 14 in all, 9 of them at 0. It read 69 hypotheses about numbers, 56 of them from the fields of hypotheses that are records, and split 1 time(s), of which this is one case. 26 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 16 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+   --> house_place_ignores_side/house/proofs/Lib.antt:198:11
+    |
+198 |         ( omega (yes-side, way.on_side-is, known.if-payout-room.is, covers.0, known.due.ensures.value,
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; `omega` takes `on_yes known.args.side known.args.payout` for an unknown number, and does not try each value of `known.args.side`: call `grind` with the same list, which does; if `known.element-value.value.status ≡ Open` is needed, list by its name
+        a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule
+
+error: `place` has goals that its tactic doesn't prove
+  --> house_place_ignores_side/house/src/lib.rt:84:1
+   |
+84 | pub fn place(
+   | ^
+      this-call : ThisCall
+      args : { house : MutValue House-Value; owner : ℕ; market : ℕ; side : Side-Value; stake : ℕ; payout : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { house-invariant : House-invariant-as-written args.house.old; house-limit : args.house.old.limit < (2 ^ 64); house-taken : args.house.old.taken < (2 ^ 64); house-paid : args.house.old.paid < (2 ^ 64); house-at_risk : args.house.old.at_risk < (2 ^ 64); house-markets-facts : vec-Vec-facts Market-Value alloc-Global-Value target (λ item. BothFacts (item.yes < (2 ^ 64)) (BothFacts (item.no < (2 ^ 64)) (item.stakes < (2 ^ 64)))) (λ item. NoFact) args.house.old.markets; house-bets-facts : vec-Vec-facts Bet-Value alloc-Global-Value target (λ item. BothFacts (item.owner < (address_space target)) (BothFacts (item.market < (address_space target)) (BothFacts (item.stake < (2 ^ 64)) (item.payout < (2 ^ 64))))) (λ item. NoFact) args.house.old.bets; owner : args.owner < (address_space target); market : args.market < (address_space target); stake : args.stake < (2 ^ 64); payout : args.payout < (2 ^ 64); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.house.old.markets; }, result = len.result; }; range : len.result < (address_space target); }
+      if-market-len : { is : len.result ≤ args.market; }
+      end-house : args.house.new ≡ args.house.old
+      -- no longer known: if-market-len, end-house
+      if-market-len : { is : args.market < len.result; }
+      deref-before : { result : slice-RefSlice-Value Market-Value; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.house.old.markets; }, result = deref-before.result; }; range-length : (length deref-before.result.now) < (address_space target); range-items-yes : EachItem Market-Value (λ item. item.yes < (2 ^ 64)) deref-before.result.now; range-items-no : EachItem Market-Value (λ item. item.no < (2 ^ 64)) deref-before.result.now; range-items-stakes : EachItem Market-Value (λ item. item.stakes < (2 ^ 64)) deref-before.result.now; }
+      element-value : { value : Market-Value; is : get_elem? deref-before.result.now args.market ≡ Some element-value.value; }
+      ranges-value : { before-yes : element-value.value.yes < (2 ^ 64); before-no : element-value.value.no < (2 ^ 64); before-stakes : element-value.value.stakes < (2 ^ 64); }
+      in_default : { is : { field-0 : Side-Value; is : element-value.value.status ≡ Status-make-Won field-0; } ⊎ { is : element-value.value.status ≡ Status-make-Canceled; }; }
+      end-house : args.house.new ≡ args.house.old
+      -- no longer known: in_default, end-house
+      in-Open : { is : element-value.value.status ≡ Status-make-Open; }
+      if-stake-limit : { is : (18446744073709551615 - (args.house.old.limit + args.house.old.taken)) < args.stake; }
+      end-house : args.house.new ≡ args.house.old
+      -- no longer known: if-stake-limit, end-house
+      if-stake-limit : { is : args.stake ≤ (18446744073709551615 - (args.house.old.limit + args.house.old.taken)); }
+      due : { result : ℕ; ensures : { value : ⟦result ≡ specs.due market⟧ where market = element-value.value, result = due.result; }; range : due.result < (2 ^ 64); }
+      others : { result : ℕ; is : others.result ≡ args.house.old.at_risk - due.result; range : others.result < (2 ^ 64); }
+      room : { result : ℕ; is : room.result ≡ (((args.house.old.limit + args.house.old.taken) + args.stake) - args.house.old.paid) - others.result; range : room.result < (2 ^ 64); }
+      match-side : { on_side : ℕ; branch :
+      | inl way
+        in-Yes : { is : args.side ≡ Side-make-Yes; }
+        on_side-is : match-side.on_side ≡ element-value.value.yes
+      | inr way
+        in-No : { is : args.side ≡ Side-make-No; }
+        on_side-is : match-side.on_side ≡ element-value.value.no
+      }
+      ranges-match-side : { on_side : match-side.on_side < (2 ^ 64); }
+      if-payout-room : { is : ((room.result - match-side.on_side) + match-side.on_side) < args.payout; }
+      end-house : args.house.new ≡ args.house.old
+      -- no longer known: if-payout-room, end-house
+      if-payout-room : { is : args.payout ≤ ((room.result - match-side.on_side) + match-side.on_side); }
+    goal added-after-requires-clause-yes, line 122 : ⟦market.yes + specs.on_yes side payout ≤ specs.max_u64⟧ where market = element-value.value, side = args.side, payout = args.payout
+    goal added-after-requires-clause-no, line 122 : ⟦market.no + specs.on_no side payout ≤ specs.max_u64⟧ where market = element-value.value, side = args.side, payout = args.payout
+      added-after : { result : Market-Value; ensures : { value : ⟦result ≡ specs.added market side stake payout⟧ where market = element-value.value, side = args.side, stake = args.stake, payout = args.payout, result = added-after.result; }; range-yes : added-after.result.yes < (2 ^ 64); range-no : added-after.result.no < (2 ^ 64); range-stakes : added-after.result.stakes < (2 ^ 64); }
+      len-id : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.house.old.bets; }, result = len-id.result; }; range : len-id.result < (address_space target); }
+      due-2 : { result : ℕ; ensures : { value : ⟦result ≡ specs.due market⟧ where market = added-after.result, result = due-2.result; }; range : due-2.result < (2 ^ 64); }
+    goal overflow_add-at_risk, line 124 : (others.result + due-2.result) < (2 ^ 64)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.house.crate.needs use place-added-after-requires-clause-yes-goal
+      pub place-added-after-requires-clause-yes {𝓁} : place-added-after-requires-clause-yes-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      place-added-after-requires-clause-yes known = grind_qf
+
+found 3 errors
+[460 / 608] Checking the theorem of //market_demo_one_share_filled/market_demo:market_demo; 24s disk-cache, processwrapper-sandbox ... (3 actions running)
+ERROR: /tmp/variants/market_demo_one_share_filled/market_demo/BUILD.bazel:3:14: Checking the theorem of //market_demo_one_share_filled/market_demo:market_demo failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //market_demo_one_share_filled/market_demo:market_demo) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name market_demo --output bazel-out/k8-fastbuild/bin/market_demo_one_share_filled/market_demo/market_demo.theorem --threads 4 ... (remaining 116 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — `grind` found no proof.
+   --> market_demo_one_share_filled/market_demo/proofs/Lib.antt:154:78
+    |
+154 |         (known.args.yes_price + known.args.no_price) * known.args.quantity = grind (done.0, yes-price, no-price) in
+    |                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      It did not look into `(known.args.yes_price + known.args.no_price) * known.args.quantity`, `known.args.no_price * known.args.quantity`, `known.args.yes_price * known.args.quantity`
+      nor every instance of a hypothesis that holds for all values of a variable, so these may not break the goal: the goal fails, where it asks for `known.in-Ok.field-0 + 100 * known.args.quantity ≡ (known.args.yes_price + known.args.no_price) * known.args.quantity`
+      at `(known.args.yes_price + known.args.no_price) * known.args.quantity` = `101`, `known.args.yes_price` = `99`, `known.args.no_price` = `1`, `known.args.quantity` = `1`, `known.in-Ok.field-0` = `0`
+      `(order_at known.args.market.old.orders 0).price` = `99`, `(order_at known.args.market.old.orders 1).price` = `1`, `known.args.no_price * known.args.quantity` = `101`, `known.borrow-match_orders.new.outcome` = `None`, `known.borrow-match_orders.new.backing` = `100`, `known.borrow-match_orders.new.vault` = `2000`, `(order_at known.args.market.old.orders 1).owner` = `1`, and 669 more terms
+      the first search took no instance of `known.match_orders.ensures.refused`, `known.match_orders.ensures.unchanged`, `known.ranges-returned-market.market-invariant.listed` (if the goal needs one, list it with its arguments)
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`, `native.List.replicate`
+
+error: as printed, the two types first differ where one has `known.args.quantity` (expected), right after `… {orders = refill (refill known.borrow-match_orders.new.orders 0`, and the other has `1` (found)
+   --> market_demo_one_share_filled/market_demo/proofs/Lib.antt:159:69
+    |
+159 |         known.in-Ok.field-0 (grind) (grind) (grind) (grind) (grind) done.1 in
+    |                                                                     ^^^^^^
+      expected type `record known.borrow-match_orders.new {orders = refill (refill known.borrow-match_orders.new.orders 0 known.args.quantity) 1 known.args.quantity} ≡ matched known.args.market.old 0 1 known.args.quantity known.in-Ok.field-0`
+      but this has type `record known.borrow-match_orders.new {orders = refill (refill known.borrow-match_orders.new.orders 0 1) 1 1} ≡ matched known.args.market.old 0 1 1 known.in-Ok.field-0`
+
+found 2 errors
+ERROR: /tmp/variants/settle_deposit_to_account_0/settle/BUILD.bazel:3:15: Checking the theorem of //settle_deposit_to_account_0/settle:settle failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //settle_deposit_to_account_0/settle:settle) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name settle --output bazel-out/k8-fastbuild/bin/settle_deposit_to_account_0/settle/settle.theorem --threads 4 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `deposit` has goals that its tactic doesn't prove
+  --> settle_deposit_to_account_0/settle/src/lib.rt:73:1
+   |
+73 | pub fn deposit(market: &mut Market, who: usize, amount: u64) -> Result<(), Error>
+   | ^
+      this-call : ThisCall
+      args : { market : MutValue Market-Value; who : ℕ; amount : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { market-invariant : Market-invariant-as-written args.market.old; market-accounts-facts : vec-Vec-facts Account-Value alloc-Global-Value target (λ item. BothFacts (item.free < (2 ^ 64)) (BothFacts (item.yes < (2 ^ 64)) (item.no < (2 ^ 64)))) (λ item. NoFact) args.market.old.accounts; market-orders-facts : vec-Vec-facts Order-Value alloc-Global-Value target (λ item. BothFacts (item.owner < (address_space target)) (BothFacts (item.price < (2 ^ 64)) (item.remaining < (2 ^ 64)))) (λ item. NoFact) args.market.old.orders; market-backing : args.market.old.backing < (2 ^ 64); market-vault : args.market.old.vault < (2 ^ 64); who : args.who < (address_space target); amount : args.amount < (2 ^ 64); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.market.old.accounts; }, result = len.result; }; range : len.result < (address_space target); }
+      if-who-len : { is : len.result ≤ args.who; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: if-who-len, end-market
+      if-who-len : { is : args.who < len.result; }
+      if-vault-amount : { is : (18446744073709551615 - args.amount) < args.market.old.vault; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: if-vault-amount, end-market
+      if-vault-amount : { is : args.market.old.vault ≤ (18446744073709551615 - args.amount); }
+      borrow-deref_mut : { new : vec-Vec-Value Account-Value alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value Account-Value; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = args.market.old.accounts; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length : (length deref_mut.result.old) < (address_space target); range-items-free : EachItem Account-Value (λ item. item.free < (2 ^ 64)) deref_mut.result.old; range-items-yes : EachItem Account-Value (λ item. item.yes < (2 ^ 64)) deref_mut.result.old; range-items-no : EachItem Account-Value (λ item. item.no < (2 ^ 64)) deref_mut.result.old; }
+      element-value : { value : Account-Value; is : get_elem? deref_mut.result.old 0 ≡ Some element-value.value; }
+      ranges-value-free : { value : element-value.value.free < (2 ^ 64); }
+      end-value : deref_mut.result.new ≡ set deref_mut.result.old 0 { free = element-value.value.free + args.amount; yes = element-value.value.yes; no = element-value.value.no; }
+      ranges-returned-market-accounts : { market-accounts-facts; }
+      end-market : args.market.new ≡ { accounts = borrow-deref_mut.new; orders = args.market.old.orders; outcome = args.market.old.outcome; backing = args.market.old.backing; vault = args.market.old.vault + args.amount; }
+    goal returns-clause-done, line 88 : ⟦result ≡ Ok tt → market.new ≡ specs.deposited market.old who amount⟧ where market = args.market, who = args.who, amount = args.amount, result = result-Result-make-Ok ⊤ Error-Value { }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.settle.crate.needs use deposit-returns-clause-done-goal
+      pub deposit-returns-clause-done {𝓁} : deposit-returns-clause-done-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      deposit-returns-clause-done known = grind_qf
+
+found 1 error
+ERROR: /tmp/variants/settle_resolve_always_yes/settle/BUILD.bazel:3:15: Checking the theorem of //settle_resolve_always_yes/settle:settle failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //settle_resolve_always_yes/settle:settle) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name settle --output bazel-out/k8-fastbuild/bin/settle_resolve_always_yes/settle/settle.theorem --threads 4 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `resolve` has goals that its tactic doesn't prove
+   --> settle_resolve_always_yes/settle/src/lib.rt:179:1
+    |
+179 | pub fn resolve(market: &mut Market, winner: Side) -> Result<(), Error>
+    | ^
+      this-call : ThisCall
+      args : { market : MutValue Market-Value; winner : Side-Value; }
+      ranges : { market-invariant : Market-invariant-as-written args.market.old; market-backing : args.market.old.backing < (2 ^ 64); market-vault : args.market.old.vault < (2 ^ 64); }
+      in-Some : { field-0 : Side-Value; is : args.market.old.outcome ≡ option-Option-make-Some Side-Value in-Some.field-0; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: in-Some, end-market
+      in-None : { is : args.market.old.outcome ≡ option-Option-make-None Side-Value; }
+      end-market : args.market.new ≡ { accounts = args.market.old.accounts; orders = args.market.old.orders; outcome = option-Option-make-Some Side-Value Side-make-Yes; backing = args.market.old.backing; vault = args.market.old.vault; }
+    goal returns-clause-done, line 190 : ⟦result ≡ Ok tt → market.new ≡ record market.old { outcome = Some winner }⟧ where market = args.market, winner = args.winner, result = result-Result-make-Ok ⊤ Error-Value { }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Path Rattle.settle.types.Side (Rattle.settle.contracts.Side-make-Yes {𝓁}) known.args.winner`, at `known.args.winner`
+      -- = `Rattle.settle.types.No`, `known.args.market.new.outcome` = `std.Option.some Rattle.settle.types.Yes`, `known.args.market.old.outcome` = `std.Option.none`, `known.args.market.old.backing` = `0`, `known.args.market.old.vault` = `0`, `known.args.market.new.backing` = `0`, `known.args.market.new.vault` = `0`,
+      -- `Rattle.settle.specs.claims known.args.market.old.outcome known.args.market.old.accounts`
+      -- = `0`, `Rattle.settle.specs.total_free known.args.market.old.accounts` = `0`, `Rattle.settle.specs.escrow known.args.market.old.orders` = `0`
+      -- `Rattle.settle.specs.total_yes known.args.market.old.accounts` = `0`, `Rattle.settle.specs.total_no known.args.market.old.accounts` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.settle.crate.needs use resolve-returns-clause-done-goal
+      pub resolve-returns-clause-done {𝓁} : resolve-returns-clause-done-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resolve-returns-clause-done known = grind_qf
+
+found 1 error
+ERROR: /tmp/variants/market_demo_hidden_locked_coins/market_demo/BUILD.bazel:3:14: Checking the theorem of //market_demo_hidden_locked_coins/market_demo:market_demo failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //market_demo_hidden_locked_coins/market_demo:market_demo) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name market_demo --output bazel-out/k8-fastbuild/bin/market_demo_hidden_locked_coins/market_demo/market_demo.theorem --threads 4 ... (remaining 116 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: module `Rattle.market_demo.crate.needs` has no `read_snapshot-overflow_add-result-goal` that can be named from here (names in it that begin alike: `read_snapshot-overflow_mul-result-goal`, `read_snapshot-at-overflow_mul-result`, `read_snapshot-at-returns`, `read_snapshot-known-0`, `read_snapshot-known-1`, `read_snapshot-lemma`, `read_snapshot-needs`, `read_snapshot-returns-goal`). Further on in this line, not found: `read_snapshot-overflow_mul-result-2-goal` (did you mean `read_snapshot-overflow_mul-result-goal`?)
+  --> market_demo_hidden_locked_coins/market_demo/proofs/Lib.antt:21:5
+   |
+21 |     read_snapshot-overflow_add-result-goal, read_snapshot-overflow_mul-result-goal,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `read_snapshot` has goals that its tactic doesn't prove
+   --> market_demo_hidden_locked_coins/market_demo/src/main.rt:113:1
+    |
+113 | fn read_snapshot(market: &Market) -> Snapshot
+    | ^
+      this-call : ThisCall
+      args : { market : RefValue Market-Value; }
+      requires : ⟦specs.short market.now⟧ where market = args.market
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { market-invariant : Market-invariant-as-written args.market.now; }
+      vault-current_vault : { result : ℕ; ensures : { value : ⟦result ≡ market.now.vault⟧ where market = args.market, result = vault-current_vault.result; }; range : vault-current_vault.result < (2 ^ 64); }
+      order_value-yes_order : { result : Order-Value; ensures : { value : ⟦result ≡ specs.order_at market.now.orders id⟧ where market = args.market, id = 0, result = order_value-yes_order.result; }; range-owner : order_value-yes_order.result.owner < (address_space target); range-price : order_value-yes_order.result.price < (2 ^ 64); range-remaining : order_value-yes_order.result.remaining < (2 ^ 64); }
+      order_value-no_order : { result : Order-Value; ensures : { value : ⟦result ≡ specs.order_at market.now.orders id⟧ where market = args.market, id = 1, result = order_value-no_order.result; }; range-owner; range-price; range-remaining; }
+      account_value : { result : Account-Value; ensures : { value : ⟦result ≡ specs.account_at market.now.accounts who⟧ where market = args.market, who = 0, result = account_value.result; }; range-free : account_value.result.free < (2 ^ 64); range-yes : account_value.result.yes < (2 ^ 64); range-no : account_value.result.no < (2 ^ 64); }
+      account_value-2 : { result : Account-Value; ensures : { value : ⟦result ≡ specs.account_at market.now.accounts who⟧ where market = args.market, who = 1, result = account_value-2.result; }; range-free; range-yes; range-no; }
+      backing : { result : ℕ; ensures : { value : ⟦result ≡ market.now.backing⟧ where market = args.market, result = backing.result; }; range : backing.result < (2 ^ 64); }
+    goal returns, line 128 : ⟦result ≡ specs.snapshot market.now⟧ where market = args.market, result = { first = account_value.result; second = account_value-2.result; yes_order = order_value-yes_order.result; no_order = order_value-no_order.result; locked = order_value-yes_order.result.price * order_value-yes_order.result.remaining; backing = backing.result; vault = vault-current_vault.result; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.market_demo.crate.needs use read_snapshot-returns-goal
+      pub read_snapshot-returns {𝓁} : read_snapshot-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      read_snapshot-returns known = grind_qf
+
+found 2 errors
+[473 / 608] Checking the theorem of //pool_charges_user_0/pool:pool; 3s disk-cache, processwrapper-sandbox ... (3 actions running)
+ERROR: /tmp/variants/pool_charges_user_0/pool/BUILD.bazel:3:15: Checking the theorem of //pool_charges_user_0/pool:pool failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //pool_charges_user_0/pool:pool) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name pool --output bazel-out/k8-fastbuild/bin/pool_charges_user_0/pool/pool.theorem --threads 4 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+  --> pool_charges_user_0/pool/proofs/Lib.antt:25:100
+   |
+25 |   let found : get_elem? known.args.pool.old.used known.args.who ≡ Some known.element-value.value = grind_qf in
+   |                                                                                                    ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Target`, `EachItem {𝓁, 0} ℕ (λ item. item < 2 ^ 64) known.deref_mut.result.old`
+      `All known.args.pool.old.used (λ item. item < 2 ^ 64)`. By the other facts alone, the goal fails, where it asks for `get_elem? known.args.pool.old.used known.args.who ≡ Some known.element-value.value`
+      at `get_elem? known.args.pool.old.used known.args.who` = `none`, `known.args.who` = `1`, `known.element-value.value` = `0`, `get_elem? known.deref_mut.result.old 0` = `Some known.element-value.value`, `length_in {𝓁} ℕ known.deref_mut.result.new` = `2`, `length_in {𝓁} ℕ known.deref_mut.result.old` = `2`, `known.target.pointer_size` = `bits64`, `word_bytes known.target` = `8`,
+        `256 ^ word_bytes known.target` = `18446744073709551616`, `2 ^ usize_bits` = `18446744073709551616`, `known.len.result` = `2`, `length known.args.pool.old.used` = `2`, and 4 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.alloc.specs.Vec use All; from RattleChecker.Goals.EachItem use EachItem; from RattleGenerated.Prelude use usize_bits, ◌<◌, ◌^◌; from RattleLanguage.Target use Target, bits64, word_bytes; from RattleTyping.Ranges use length_in; from native.List use length; from std.Option use none)
+
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+  --> pool_charges_user_0/pool/proofs/Lib.antt:36:58
+   |
+36 |   let found : get_elem? used known.args.who ≡ Some had = grind_qf in
+   |                                                          ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Target`, `All known.borrow-deref_mut.new (λ item. item < 2 ^ 64)`, `EachItem {𝓁, 0} ℕ (λ item. item < 2 ^ 64) known.deref_mut.result.old`
+      and more: 1. By the other facts alone, the goal fails, where it asks for `get_elem? used known.args.who ≡ Some had`, at `get_elem? used known.args.who` = `none`, `known.args.who` = `1`, `known.element-value.value` = `0`, `get_elem? known.deref_mut.result.old 0` = `Some known.element-value.value`, `length known.borrow-deref_mut.new` = `2`, `known.target.pointer_size` = `bits64`,
+        `word_bytes known.target` = `8`, `256 ^ word_bytes known.target` = `18446744073709551616`, `length_in {𝓁} ℕ known.deref_mut.result.new` = `2`, `length_in {𝓁} ℕ known.deref_mut.result.old` = `2`, `2 ^ usize_bits` = `18446744073709551616`, `known.len.result` = `2`, and 5 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.alloc.specs.Vec use All; from RattleChecker.Goals.EachItem use EachItem; from RattleGenerated.Prelude use usize_bits, ◌<◌, ◌^◌; from RattleLanguage.Target use Target, bits64, word_bytes; from RattleTyping.Ranges use length_in; from native.List use length; from std.Option use none)
+
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+  --> pool_charges_user_0/pool/proofs/Lib.antt:37:93
+   |
+37 |   let written : known.borrow-deref_mut.new ≡ set used known.args.who (had + known.args.n) = grind_qf in
+   |                                                                                             ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Target`, `All known.borrow-deref_mut.new (λ item. item < 2 ^ 64)`, `EachItem {𝓁, 0} ℕ (λ item. item < 2 ^ 64) known.deref_mut.result.old`
+      and more: 1. By the other facts alone, the goal fails, where it asks for `known.borrow-deref_mut.new ≡ set known.args.pool.old.used known.args.who (known.element-value.value + known.args.n)`
+      at `known.args.who` = `1`, `known.element-value.value` = `0`, `known.args.n` = `0`, `get_elem? used known.args.who` = `Some known.element-value.value`, `get_elem? known.deref_mut.result.old 0` = `Some known.element-value.value`, `length known.borrow-deref_mut.new` = `2`, `known.target.pointer_size` = `bits64`, `word_bytes known.target` = `8`, `256 ^ word_bytes known.target` =
+        `18446744073709551616`, `length_in {𝓁} ℕ known.deref_mut.result.new` = `2`, `length_in {𝓁} ℕ known.deref_mut.result.old` = `2`, `2 ^ usize_bits` = `18446744073709551616`, and 5 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.alloc.specs.Vec use All; from RattleChecker.Goals.EachItem use EachItem; from RattleGenerated.Prelude use usize_bits, ◌<◌, ◌^◌; from RattleLanguage.Target use Target, bits64, word_bytes; from RattleTyping.Ranges use length_in; from native.List use length)
+
+error: `take` has goals that its tactic doesn't prove
+  --> pool_charges_user_0/pool/src/lib.rt:29:1
+   |
+29 | pub fn take(pool: &mut Pool, who: usize, n: u64) -> Result<(), Error>
+   | ^
+      this-call : ThisCall
+      args : { pool : MutValue Pool-Value; who : ℕ; n : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { pool-invariant : Pool-invariant-as-written args.pool.old; pool-capacity : args.pool.old.capacity < (2 ^ 64); pool-unused : args.pool.old.unused < (2 ^ 64); pool-used-facts : vec-Vec-facts ℕ alloc-Global-Value target (λ item. item < (2 ^ 64)) (λ item. NoFact) args.pool.old.used; who : args.who < (address_space target); n : args.n < (2 ^ 64); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.pool.old.used; }, result = len.result; }; range : len.result < (address_space target); }
+      if-who-len : { is : len.result ≤ args.who; }
+      end-pool : args.pool.new ≡ args.pool.old
+      -- no longer known: if-who-len, end-pool
+      if-who-len : { is : args.who < len.result; }
+      if-unused-n : { is : args.pool.old.unused < args.n; }
+      end-pool : args.pool.new ≡ args.pool.old
+      -- no longer known: if-unused-n, end-pool
+      if-unused-n : { is : args.n ≤ args.pool.old.unused; }
+      borrow-deref_mut : { new : vec-Vec-Value ℕ alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value ℕ; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = args.pool.old.used; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length : (2 * (length deref_mut.result.old)) < (address_space target); range-items : EachItem ℕ (λ item. item < (2 ^ 64)) deref_mut.result.old; }
+      element-value : { value : ℕ; is : get_elem? deref_mut.result.old 0 ≡ Some element-value.value; }
+      ranges-value : { value : element-value.value < (2 ^ 64); }
+      end-value : deref_mut.result.new ≡ set deref_mut.result.old 0 (element-value.value + args.n)
+      ranges-returned-pool-used : { pool-used-facts; }
+      end-pool : args.pool.new ≡ { capacity = args.pool.old.capacity; unused = args.pool.old.unused - args.n; used = borrow-deref_mut.new; }
+    goal returns-clause-done, line 44 : ⟦result ≡ Ok tt → pool.new ≡ specs.taken pool.old who n⟧ where pool = args.pool, who = args.who, n = args.n, result = result-Result-make-Ok ⊤ Error-Value { }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.pool.crate.needs use take-returns-clause-done-goal
+      pub take-returns-clause-done {𝓁} : take-returns-clause-done-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      take-returns-clause-done known = grind_qf
+
+found 4 errors
+ERROR: /tmp/variants/client_dropped_clause/house_client/BUILD.bazel:3:15: Checking the theorem of //client_dropped_clause/house_client:house_client failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //client_dropped_clause/house_client:house_client) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name house_client --output bazel-out/k8-fastbuild/bin/client_dropped_clause/house_client/house_client.theorem --threads 4 ... (remaining 114 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `claim-ensures-as-written {𝓁} record {} known.this-call known.args.book known.args.id known.claim.result` has no field `refused`
+  --> client_dropped_clause/house_client/proofs/Lib.antt:17:24
+   |
+17 |     known.claim.ensures.refused (λ amount is. (known.claim.ensures.done amount is).0)
+   |                        ^^^^^^^^
+      its fields are `done`, `unchanged`
+      computed, `claim-ensures-as-written {𝓁} record {} known.this-call known.args.book known.args.id known.claim.result`
+      reads `record {done : (amount : ℕ) → known.claim.result ≡ Ok amount → amount ≡ owed known.args.book.old known.args.id × known.args.book.new ≡ claimed known.args.book.old known.args.id; unchanged : (e : Error) → known.claim.result ≡ Err e → known.args.book.new ≡ known.args.book.old}`
+      (to paste this, add: from Rattle.house.contracts use claim-ensures-as-written; from Rattle.house.specs use claimed, owed; from Rattle.house.types use Error; from RattleGenerated.Prelude use Err, Ok, ℕ, ◌≡◌)
+
+error: `claim-ensures-as-written {𝓁} record {} known.this-call known.args.book known.args.id known.claim.result` has no field `refused`
+  --> client_dropped_clause/house_client/proofs/Lib.antt:23:24
+   |
+23 |     known.claim.ensures.refused (λ amount is. (known.claim.ensures.done amount is).0)
+   |                        ^^^^^^^^
+      its fields are `done`, `unchanged`
+      computed, `claim-ensures-as-written {𝓁} record {} known.this-call known.args.book known.args.id known.claim.result`
+      reads `record {done : (amount : ℕ) → known.claim.result ≡ Ok amount → amount ≡ owed known.args.book.old known.args.id × known.args.book.new ≡ claimed known.args.book.old known.args.id; unchanged : (e : Error) → known.claim.result ≡ Err e → known.args.book.new ≡ known.args.book.old}`
+      (to paste this, add: from Rattle.house.contracts use claim-ensures-as-written; from Rattle.house.specs use claimed, owed; from Rattle.house.types use Error; from RattleGenerated.Prelude use Err, Ok, ℕ, ◌≡◌)
+
+found 2 errors
+[485 / 608] Checking the theorem of //settle_twin_match/settle:settle; 7s disk-cache, processwrapper-sandbox ... (3 actions running)
+ERROR: /tmp/variants/settle_match_lose_surplus/settle/BUILD.bazel:3:15: Checking the theorem of //settle_match_lose_surplus/settle:settle failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //settle_match_lose_surplus/settle:settle) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name settle --output bazel-out/k8-fastbuild/bin/settle_match_lose_surplus/settle/settle.theorem --threads 4 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: module `Rattle.settle.crate.needs` has no `match_orders-overflow_add-free-goal` that can be named from here (names in it that begin alike: `match_orders-overflow_add-backing-goal`, `match_orders-overflow_add-no-goal`, `match_orders-overflow_add-price-goal`, `match_orders-overflow_add-refund-goal`, `match_orders-overflow_add-yes-goal`, `match_orders-overflow_mul-backing-goal`, `match_orders-overflow_mul-refund-goal`, `match_orders-overflow_sub-refund-goal`)
+  --> settle_match_lose_surplus/settle/proofs/Lib.antt:15:84
+   |
+15 |     match_orders-returns-clause-done-goal, match_orders-overflow_add-backing-goal, match_orders-overflow_add-free-goal
+   |                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: record `Rattle.settle.crate.needs.match_orders-known-45` has no field `element-value-7` (an operator that touches a label is read as a part of it)
+   --> settle_match_lose_surplus/settle/proofs/Lib.antt:144:53
+    |
+144 |   let third_found : get_elem? two newer ≡ Some known.element-value-7.value = grind_qf in
+    |                                                     ^^^^^^^^^^^^^^^^
+      the fields that can be named here are `element-value-6`, `element-value-5`, `element-value-4`, `element-value-3`, `element-value-2`, `element-value`, `end-value-4`, `end-value-3`, `end-value-2`, `end-value`, `before`, `ranges-if-yes_id-no_id`, `if-yes_id-no_id`, `at-overflow_add-no`, `ranges-returned-market-accounts-2`, `at-in_bounds-value-6`, `ranges-value-no`, `deref_mut-4`,
+        `at-overflow_add-yes`, `ranges-returned-market-accounts`, `borrow-deref_mut-4`, `at-in_bounds-value-5`, `ranges-value-yes`, `deref_mut-3`, `at-in_bounds-value-4`, `ranges-returned-market-orders-2`, `borrow-deref_mut-3`, `at-overflow_sub-remaining-2`, `borrow-deref_mut-2`, `deref_mut-2`, `at-in_bounds-value-3`, `ranges-returned-market-orders`, `at-overflow_sub-remaining`, `borrow-deref_mut`,
+        `deref_mut`, `at-overflow_add-refund`, `refund`, `if-remaining-fill-else-remaining-fill`, `if-remaining-fill`, `if-fill-eq0`, and 21 more
+
+error: record `Rattle.settle.crate.needs.match_orders-known-46` has no field `element-value-7` (an operator that touches a label is read as a part of it)
+   --> settle_match_lose_surplus/settle/proofs/Lib.antt:212:53
+    |
+212 |   let third_found : get_elem? two newer ≡ Some known.element-value-7.value = grind_qf in
+    |                                                     ^^^^^^^^^^^^^^^^
+      the fields that can be named here are `element-value-6`, `element-value-5`, `element-value-4`, `element-value-3`, `element-value-2`, `element-value`, `end-market`, `end-value-4`, `end-value-3`, `end-value-2`, `end-value`, `at-overflow_mul-backing`, `before`, `ranges-if-yes_id-no_id`, `if-yes_id-no_id`, `at-overflow_add-no`, `ranges-returned-market-accounts-2`, `at-in_bounds-value-6`,
+        `ranges-value-no`, `deref_mut-4`, `at-overflow_add-yes`, `ranges-returned-market-accounts`, `borrow-deref_mut-4`, `at-in_bounds-value-5`, `ranges-value-yes`, `deref_mut-3`, `at-in_bounds-value-4`, `ranges-returned-market-orders-2`, `borrow-deref_mut-3`, `at-overflow_sub-remaining-2`, `borrow-deref_mut-2`, `deref_mut-2`, `at-in_bounds-value-3`, `ranges-returned-market-orders`,
+        `at-overflow_sub-remaining`, `borrow-deref_mut`, `deref_mut`, `at-overflow_add-refund`, `refund`, `if-remaining-fill-else-remaining-fill`, and 23 more
+
+found 3 errors
+ERROR: /tmp/variants/market_demo_wrong_winner/market_demo/BUILD.bazel:3:14: Checking the theorem of //market_demo_wrong_winner/market_demo:market_demo failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //market_demo_wrong_winner/market_demo:market_demo) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name market_demo --output bazel-out/k8-fastbuild/bin/market_demo_wrong_winner/market_demo/market_demo.theorem --threads 4 ... (remaining 116 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `resolve_market` has goals that its tactic doesn't prove
+   --> market_demo_wrong_winner/market_demo/src/main.rt:216:1
+    |
+216 | fn resolve_market(market: &mut Market, yes_price: u64, no_price: u64, quantity: u64, winner: Side) -> String
+    | ^
+      this-call : ThisCall
+      args : { market : MutValue Market-Value; yes_price : ℕ; no_price : ℕ; quantity : ℕ; winner : Side-Value; }
+      requires : ⟦market.old ≡ specs.state3 yes_price no_price quantity⟧ where market = args.market, yes_price = args.yes_price, no_price = args.no_price, quantity = args.quantity
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { market-invariant : Market-invariant-as-written args.market.old; yes_price : args.yes_price < (2 ^ 64); no_price : args.no_price < (2 ^ 64); quantity : args.quantity < (2 ^ 64); }
+      prove : resolve_market-claim-0 args args.market args.yes_price args.no_price args.quantity args.winner
+      borrow-resolve : { new : Market-Value; }
+      resolve : { result : result-Result-Value ⊤ Error-Value; ensures : ⟦done : result ≡ Ok tt → market.new ≡ record market.old { outcome = Some winner }; refused : (e : types.Error) → (result ≡ Err e) ↔ (specs.resolve_error market.old ≡ Some e); unchanged : (e : types.Error) → result ≡ Err e → market.new ≡ market.old⟧ where market = { old = args.market.old; new = borrow-resolve.new; }, winner = Side-make-Yes, result = resolve.result; }
+      ranges-returned-market : { market-invariant; }
+      in-Err : { field-0 : Error-Value; is : resolve.result ≡ result-Result-make-Err ⊤ Error-Value in-Err.field-0; }
+      new : { result : string-String-Value; ensures : { value : ⟦result ≡ []⟧ where result = new.result; }; range-facts : string-String-facts target new.result; }
+      end-market : args.market.new ≡ borrow-resolve.new
+      -- no longer known: in-Err, new, end-market
+      in-Ok : { field-0 : ⊤; is : resolve.result ≡ result-Result-make-Ok ⊤ Error-Value in-Ok.field-0; }
+      render_step : { result : string-String-Value; ensures : { value : ⟦result ≡ specs.show_step name.now market.now⟧ where name = str-RefStr-make-RefStr (&resolve_market-string-0), market = { now = borrow-resolve.new; }, result = render_step.result; }; range-facts; }
+      end-market : args.market.new ≡ borrow-resolve.new
+    goal returns, line 228 : ⟦market.new ≡ specs.state4 yes_price no_price quantity winner × result ≡ specs.show_step (bytes "resolved") market.new⟧ where market = args.market, yes_price = args.yes_price, no_price = args.no_price, quantity = args.quantity, winner = args.winner, result = render_step.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.market_demo.crate.needs use resolve_market-returns-goal
+      pub resolve_market-returns {𝓁} : resolve_market-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resolve_market-returns known = grind_qf
+
+found 1 error
+ERROR: /tmp/variants/house_cash_out_over_limit/house/BUILD.bazel:3:15: Checking the theorem of //house_cash_out_over_limit/house:house failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //house_cash_out_over_limit/house:house) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name house --output bazel-out/k8-fastbuild/bin/house_cash_out_over_limit/house/house.theorem --threads 4 --logic-hashes ... (remaining 115 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.amount` = 1, and 0 for every other atom. It read 59 hypotheses about numbers, 48 of them from the fields of hypotheses that are records. 30 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 10 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+   --> house_cash_out_over_limit/house/proofs/Lib.antt:348:5
+    |
+348 |     omega (left, known.due-2.ensures.value ∙ ap due known.removed-after.ensures.value,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `leb (length known.args.house.old.bets) known.args.id ≡ false` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.args.amount` = 1, and 0 for every other atom. It read 64 hypotheses about numbers, 52 of them from the fields of hypotheses that are records. 30 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 12 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+   --> house_cash_out_over_limit/house/proofs/Lib.antt:379:31
+    |
+379 |     covered = rw markets-now (omega (left, known.due-2.ensures.value ∙ ap due known.removed-after.ensures.value,
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `known.element-value-2.value.status ≡ Open` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule
+
+error: `cash_out` has goals that its tactic doesn't prove
+   --> house_cash_out_over_limit/house/src/lib.rt:133:1
+    |
+133 | pub fn cash_out(house: &mut House, id: usize, amount: u64) -> Result<(), Error>
+    | ^
+      this-call : ThisCall
+      args : { house : MutValue House-Value; id : ℕ; amount : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { house-invariant : House-invariant-as-written args.house.old; house-limit : args.house.old.limit < (2 ^ 64); house-taken : args.house.old.taken < (2 ^ 64); house-paid : args.house.old.paid < (2 ^ 64); house-at_risk : args.house.old.at_risk < (2 ^ 64); house-markets-facts : vec-Vec-facts Market-Value alloc-Global-Value target (λ item. BothFacts (item.yes < (2 ^ 64)) (BothFacts (item.no < (2 ^ 64)) (item.stakes < (2 ^ 64)))) (λ item. NoFact) args.house.old.markets; house-bets-facts : vec-Vec-facts Bet-Value alloc-Global-Value target (λ item. BothFacts (item.owner < (address_space target)) (BothFacts (item.market < (address_space target)) (BothFacts (item.stake < (2 ^ 64)) (item.payout < (2 ^ 64))))) (λ item. NoFact) args.house.old.bets; id : args.id < (address_space target); amount : args.amount < (2 ^ 64); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.house.old.bets; }, result = len.result; }; range : len.result < (address_space target); }
+      if-id-len : { is : len.result ≤ args.id; }
+      end-house : args.house.new ≡ args.house.old
+      -- no longer known: if-id-len, end-house
+      if-id-len : { is : args.id < len.result; }
+      deref-bet : { result : slice-RefSlice-Value Bet-Value; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.house.old.bets; }, result = deref-bet.result; }; range-length : (length deref-bet.result.now) < (address_space target); range-items-owner : EachItem Bet-Value (λ item. item.owner < (address_space target)) deref-bet.result.now; range-items-market : EachItem Bet-Value (λ item. item.market < (address_space target)) deref-bet.result.now; range-items-stake : EachItem Bet-Value (λ item. item.stake < (2 ^ 64)) deref-bet.result.now; range-items-payout : EachItem Bet-Value (λ item. item.payout < (2 ^ 64)) deref-bet.result.now; }
+      element-value : { value : Bet-Value; is : get_elem? deref-bet.result.now args.id ≡ Some element-value.value; }
+      ranges-bet : { bet-owner : element-value.value.owner < (address_space target); bet-market : element-value.value.market < (address_space target); bet-stake : element-value.value.stake < (2 ^ 64); bet-payout : element-value.value.payout < (2 ^ 64); }
+      if-not-live : { is : element-value.value.live ≡ false; }
+      end-house : args.house.new ≡ args.house.old
+      -- no longer known: if-not-live, end-house
+      if-not-live : { is : element-value.value.live ≡ true; }
+      deref-before : { result : slice-RefSlice-Value Market-Value; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.house.old.markets; }, result = deref-before.result; }; range-length; range-items-yes : EachItem Market-Value (λ item. item.yes < (2 ^ 64)) deref-before.result.now; range-items-no : EachItem Market-Value (λ item. item.no < (2 ^ 64)) deref-before.result.now; range-items-stakes : EachItem Market-Value (λ item. item.stakes < (2 ^ 64)) deref-before.result.now; }
+      element-value-2 : { value : Market-Value; is : get_elem? deref-before.result.now element-value.value.market ≡ Some element-value-2.value; }
+      ranges-value : { before-yes : element-value-2.value.yes < (2 ^ 64); before-no : element-value-2.value.no < (2 ^ 64); before-stakes : element-value-2.value.stakes < (2 ^ 64); }
+      in_default : { is : { field-0 : Side-Value; is : element-value-2.value.status ≡ Status-make-Won field-0; } ⊎ { is : element-value-2.value.status ≡ Status-make-Canceled; }; }
+      end-house : args.house.new ≡ args.house.old
+      -- no longer known: in_default, end-house
+      in-Open : { is : element-value-2.value.status ≡ Status-make-Open; }
+      removed-after : { result : Market-Value; ensures : { value : ⟦result ≡ specs.removed market side stake payout⟧ where market = element-value-2.value, side = element-value.value.side, stake = element-value.value.stake, payout = element-value.value.payout, result = removed-after.result; }; range-yes : removed-after.result.yes < (2 ^ 64); range-no : removed-after.result.no < (2 ^ 64); range-stakes : removed-after.result.stakes < (2 ^ 64); }
+      due : { result : ℕ; ensures : { value : ⟦result ≡ specs.due market⟧ where market = element-value-2.value, result = due.result; }; range : due.result < (2 ^ 64); }
+      others : { result : ℕ; is : others.result ≡ args.house.old.at_risk - due.result; range : others.result < (2 ^ 64); }
+      due-2 : { result : ℕ; ensures : { value : ⟦result ≡ specs.due market⟧ where market = removed-after.result, result = due-2.result; }; range : due-2.result < (2 ^ 64); }
+      if-amount-limit : { is : ((((args.house.old.limit + args.house.old.taken) - args.house.old.paid) - others.result) - due-2.result) < (args.amount - args.amount); }
+      end-house : args.house.new ≡ args.house.old
+      -- no longer known: if-amount-limit, end-house
+      if-amount-limit : { is : (args.amount - args.amount) ≤ ((((args.house.old.limit + args.house.old.taken) - args.house.old.paid) - others.result) - due-2.result); }
+    goal overflow_add-paid, line 156 : (args.house.old.paid + args.amount) < (2 ^ 64)
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.house.crate.needs use cash_out-overflow_add-paid-goal
+      pub cash_out-overflow_add-paid {𝓁} : cash_out-overflow_add-paid-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      cash_out-overflow_add-paid known = grind_qf
+
+found 3 errors
+[500 / 608] Checking the theorem of //house_claim_pays_stake/house:house; 6s disk-cache, processwrapper-sandbox ... (3 actions running)
+ERROR: /tmp/variants/house_claim_pays_stake/house/BUILD.bazel:3:15: Checking the theorem of //house_claim_pays_stake/house:house failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //house_claim_pays_stake/house:house) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name house --output bazel-out/k8-fastbuild/bin/house_claim_pays_stake/house/house.theorem --threads 4 --logic-hashes ... (remaining 115 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `due (removed known.element-value-2.value known.element-value.value.side known.element-value.value.stake known.element-value.value.payout)`
+   --> house_claim_pays_stake/house/proofs/Lib.antt:501:9
+    |
+501 |         omega (way.amount-is,
+    |         ^^^^^^^^^^^^^^^^^^^^^
+      = 0, `known.match-status.amount` = 1, `due known.element-value-2.value` = 0, `way.saturating_add-amount.result` = 1, `known.element-value.value.payout` = 0, `known.element-value.value.stake` = 1, `known.element-value-2.value.stakes` = 1, `min (known.element-value.value.stake + 0) (2 ^ 64 - 1)` = 1. It read 44 hypotheses about numbers, 42 of them from the fields of hypotheses that are records.
+        31 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 11 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `same_side way.in-Won.field-0 known.element-value.value.side ≡ true` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule
+      (to paste this, add: from RattleGenerated.Prelude use min, ◌^◌)
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `due (removed known.element-value-2.value known.element-value.value.side known.element-value.value.stake known.element-value.value.payout)`
+   --> house_claim_pays_stake/house/proofs/Lib.antt:526:9
+    |
+526 |         omega (way.amount-is,
+    |         ^^^^^^^^^^^^^^^^^^^^^
+      = 0, `known.match-status.amount` = 1, `due known.element-value-2.value` = 0, `way.saturating_add-amount.result` = 1, `known.element-value.value.payout` = 0, `known.element-value.value.stake` = 1, `known.element-value-2.value.stakes` = 1, `min (known.element-value.value.stake + 0) (2 ^ 64 - 1)` = 1. It read 44 hypotheses about numbers, 42 of them from the fields of hypotheses that are records.
+        31 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 11 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `same_side way.in-Won.field-0 known.element-value.value.side ≡ true` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule
+      (to paste this, add: from RattleGenerated.Prelude use min, ◌^◌)
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `due (removed known.element-value-2.value known.element-value.value.side known.element-value.value.stake known.element-value.value.payout)`
+   --> house_claim_pays_stake/house/proofs/Lib.antt:555:9
+    |
+555 |         omega (way.amount-is,
+    |         ^^^^^^^^^^^^^^^^^^^^^
+      = 0, `known.match-status.amount` = 1, `due known.element-value-2.value` = 0, `way.saturating_add-amount.result` = 1, `known.element-value.value.payout` = 0, `known.element-value.value.stake` = 1, `known.element-value-2.value.stakes` = 1, `min (known.element-value.value.stake + 0) (2 ^ 64 - 1)` = 1. It read 54 hypotheses about numbers, 52 of them from the fields of hypotheses that are records.
+        41 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 15 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `same_side way.in-Won.field-0 known.element-value.value.side ≡ true` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule
+      (to paste this, add: from RattleGenerated.Prelude use min, ◌^◌)
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `due (removed known.element-value-2.value known.element-value.value.side known.element-value.value.stake known.element-value.value.payout)`
+   --> house_claim_pays_stake/house/proofs/Lib.antt:594:11
+    |
+594 |         ( omega (way.amount-is,
+    |           ^^^^^^^^^^^^^^^^^^^^^
+      = 0, `known.match-status.amount` = 1, `due known.element-value-2.value` = 0, `way.saturating_add-amount.result` = 1, `known.element-value.value.payout` = 0, `known.element-value.value.stake` = 1, `known.element-value-2.value.stakes` = 1, `min (known.element-value.value.stake + 0) (2 ^ 64 - 1)` = 1. It read 50 hypotheses about numbers, 48 of them from the fields of hypotheses that are records.
+        37 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 14 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `same_side way.in-Won.field-0 known.element-value.value.side ≡ true` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule
+      (to paste this, add: from RattleGenerated.Prelude use min, ◌^◌)
+
+error: as printed, the two types first differ where one has `way.saturating_add-amount.result` (expected), at the start, and the other has `cond true known.element-value.value.payout 0` (found)
+   --> house_claim_pays_stake/house/proofs/Lib.antt:596:27
+    |
+596 |         , way.amount-is ∙ sym (ap (λ s. payable s bet) ended ∙ ap (λ b. cond b bet.payout 0) same) )
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `way.saturating_add-amount.result ≡ ?1 this_target known way`
+      but this has type `cond true known.element-value.value.payout 0 ≡ payable known.element-value-2.value.status known.element-value.value`
+      here `?1` is the implicit argument {c} of `◌∙◌` (introduced at 596:11)
+
+found 5 errors
+ERROR: /tmp/variants/house_loser_paid/house/BUILD.bazel:3:15: Checking the theorem of //house_loser_paid/house:house failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //house_loser_paid/house:house) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name house --output bazel-out/k8-fastbuild/bin/house_loser_paid/house/house.theorem --threads 4 --logic-hashes ... (remaining 115 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one; list the hypothesis that the call needs, or take `only` out
+   --> house_loser_paid/house/proofs/Lib.antt:500:11
+    |
+500 |           grind_qf only (way.same.ensures.value, way.if-not-same.is) in
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      under `only` the hypotheses are just those that the goal binds: `grind_qf` finds no proof from the facts alone. As far as they tell, the goal fails, where it asks for `same_side way.in-Won.field-0 known.element-value.value.side ≡ true`
+      at `same_side way.in-Won.field-0 known.element-value.value.side` = `false`, `way.in-Won.field-0` = `Yes`, `known.element-value.value.side` = `No`, `way.same.result` = `true`, `same_side way.in-Won.field-0 way.in-Won.field-0` = `true`, `same_side Yes known.element-value.value.side` = `false`, `same_side Yes way.in-Won.field-0` = `true`
+
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one; list the hypothesis that the call needs, or take `only` out
+   --> house_loser_paid/house/proofs/Lib.antt:525:11
+    |
+525 |           grind_qf only (way.same.ensures.value, way.if-not-same.is) in
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      under `only` the hypotheses are just those that the goal binds: `grind_qf` finds no proof from the facts alone. As far as they tell, the goal fails, where it asks for `same_side way.in-Won.field-0 known.element-value.value.side ≡ true`
+      at `same_side way.in-Won.field-0 known.element-value.value.side` = `false`, `way.in-Won.field-0` = `Yes`, `known.element-value.value.side` = `No`, `way.same.result` = `true`, `same_side way.in-Won.field-0 way.in-Won.field-0` = `true`, `same_side Yes known.element-value.value.side` = `false`, `same_side Yes way.in-Won.field-0` = `true`
+
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one; list the hypothesis that the call needs, or take `only` out
+   --> house_loser_paid/house/proofs/Lib.antt:554:11
+    |
+554 |           grind_qf only (way.same.ensures.value, way.if-not-same.is) in
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      under `only` the hypotheses are just those that the goal binds: `grind_qf` finds no proof from the facts alone. As far as they tell, the goal fails, where it asks for `same_side way.in-Won.field-0 known.element-value.value.side ≡ true`
+      at `same_side way.in-Won.field-0 known.element-value.value.side` = `false`, `way.in-Won.field-0` = `Yes`, `known.element-value.value.side` = `No`, `way.same.result` = `true`, `same_side way.in-Won.field-0 way.in-Won.field-0` = `true`, `same_side Yes known.element-value.value.side` = `false`, `same_side Yes way.in-Won.field-0` = `true`
+
+error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one; list the hypothesis that the call needs, or take `only` out
+   --> house_loser_paid/house/proofs/Lib.antt:593:11
+    |
+593 |           grind_qf only (way.same.ensures.value, way.if-not-same.is) in
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      under `only` the hypotheses are just those that the goal binds: `grind_qf` finds no proof from the facts alone. As far as they tell, the goal fails, where it asks for `same_side way.in-Won.field-0 known.element-value.value.side ≡ true`
+      at `same_side way.in-Won.field-0 known.element-value.value.side` = `false`, `way.in-Won.field-0` = `Yes`, `known.element-value.value.side` = `No`, `way.same.result` = `true`, `same_side way.in-Won.field-0 way.in-Won.field-0` = `true`, `same_side Yes known.element-value.value.side` = `false`, `same_side Yes way.in-Won.field-0` = `true`
+
+error: `claim` has goals that its tactic doesn't prove
+   --> house_loser_paid/house/src/lib.rt:208:1
+    |
+208 | pub fn claim(house: &mut House, id: usize) -> Result<u64, Error>
+    | ^
+      this-call : ThisCall
+      args : { house : MutValue House-Value; id : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { house-invariant : House-invariant-as-written args.house.old; house-limit : args.house.old.limit < (2 ^ 64); house-taken : args.house.old.taken < (2 ^ 64); house-paid : args.house.old.paid < (2 ^ 64); house-at_risk : args.house.old.at_risk < (2 ^ 64); house-markets-facts : vec-Vec-facts Market-Value alloc-Global-Value target (λ item. BothFacts (item.yes < (2 ^ 64)) (BothFacts (item.no < (2 ^ 64)) (item.stakes < (2 ^ 64)))) (λ item. NoFact) args.house.old.markets; house-bets-facts : vec-Vec-facts Bet-Value alloc-Global-Value target (λ item. BothFacts (item.owner < (address_space target)) (BothFacts (item.market < (address_space target)) (BothFacts (item.stake < (2 ^ 64)) (item.payout < (2 ^ 64))))) (λ item. NoFact) args.house.old.bets; id : args.id < (address_space target); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.house.old.bets; }, result = len.result; }; range : len.result < (address_space target); }
+      if-id-len : { is : len.result ≤ args.id; }
+      end-house : args.house.new ≡ args.house.old
+      -- no longer known: if-id-len, end-house
+      if-id-len : { is : args.id < len.result; }
+      deref-bet : { result : slice-RefSlice-Value Bet-Value; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.house.old.bets; }, result = deref-bet.result; }; range-length : (length deref-bet.result.now) < (address_space target); range-items-owner : EachItem Bet-Value (λ item. item.owner < (address_space target)) deref-bet.result.now; range-items-market : EachItem Bet-Value (λ item. item.market < (address_space target)) deref-bet.result.now; range-items-stake : EachItem Bet-Value (λ item. item.stake < (2 ^ 64)) deref-bet.result.now; range-items-payout : EachItem Bet-Value (λ item. item.payout < (2 ^ 64)) deref-bet.result.now; }
+      element-value : { value : Bet-Value; is : get_elem? deref-bet.result.now args.id ≡ Some element-value.value; }
+      ranges-bet : { bet-owner : element-value.value.owner < (address_space target); bet-market : element-value.value.market < (address_space target); bet-stake : element-value.value.stake < (2 ^ 64); bet-payout : element-value.value.payout < (2 ^ 64); }
+      if-not-live : { is : element-value.value.live ≡ false; }
+      end-house : args.house.new ≡ args.house.old
+      -- no longer known: if-not-live, end-house
+      if-not-live : { is : element-value.value.live ≡ true; }
+      deref-before : { result : slice-RefSlice-Value Market-Value; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.house.old.markets; }, result = deref-before.result; }; range-length; range-items-yes : EachItem Market-Value (λ item. item.yes < (2 ^ 64)) deref-before.result.now; range-items-no : EachItem Market-Value (λ item. item.no < (2 ^ 64)) deref-before.result.now; range-items-stakes : EachItem Market-Value (λ item. item.stakes < (2 ^ 64)) deref-before.result.now; }
+      element-value-2 : { value : Market-Value; is : get_elem? deref-before.result.now element-value.value.market ≡ Some element-value-2.value; }
+      ranges-value : { before-yes : element-value-2.value.yes < (2 ^ 64); before-no : element-value-2.value.no < (2 ^ 64); before-stakes : element-value-2.value.stakes < (2 ^ 64); }
+      in-Open : { is : element-value-2.value.status ≡ Status-make-Open; }
+      end-house : args.house.new ≡ args.house.old
+      -- no longer known: in-Open, end-house
+      in-Won : { field-0 : Side-Value; is : element-value-2.value.status ≡ Status-make-Won in-Won.field-0; }
+      same : { result : Bool; ensures : { value : ⟦result ≡ specs.same_side a b⟧ where a = in-Won.field-0, b = in-Won.field-0, result = same.result; }; }
+      if-not-same : { is : same.result ≡ false; }
+      end-house : args.house.new ≡ args.house.old
+      -- no longer known: in-Won, same, if-not-same, end-house
+      match-status : { amount : ℕ; branch :
+      | inl way
+        in-Canceled : { is : element-value-2.value.status ≡ Status-make-Canceled; }
+        amount-is : match-status.amount ≡ element-value.value.stake
+      | inr way
+        in-Won : { field-0 : Side-Value; is : element-value-2.value.status ≡ Status-make-Won in-Won.field-0; }
+        same : { result : Bool; ensures : { value : ⟦result ≡ specs.same_side a b⟧ where a = in-Won.field-0, b = in-Won.field-0, result = same.result; }; }
+        if-not-same : { is : same.result ≡ true; }
+        amount-is : match-status.amount ≡ element-value.value.payout
+      }
+      ranges-match-status : { amount : match-status.amount < (2 ^ 64); }
+      removed-after : { result : Market-Value; ensures : { value : ⟦result ≡ specs.removed market side stake payout⟧ where market = element-value-2.value, side = element-value.value.side, stake = element-value.value.stake, payout = element-value.value.payout, result = removed-after.result; }; range-yes : removed-after.result.yes < (2 ^ 64); range-no : removed-after.result.no < (2 ^ 64); range-stakes : removed-after.result.stakes < (2 ^ 64); }
+      borrow-deref_mut : { new : vec-Vec-Value Market-Value alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value Market-Value; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = args.house.old.markets; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length; range-items-yes; range-items-no; range-items-stakes; }
+      element-value-3 : { value : Market-Value; is : get_elem? deref_mut.result.old element-value.value.market ≡ Some element-value-3.value; }
+      end-value : deref_mut.result.new ≡ set deref_mut.result.old element-value.value.market removed-after.result
+      ranges-returned-house-markets : { house-markets-facts; }
+      borrow-deref_mut-2 : { new : vec-Vec-Value Bet-Value alloc-Global-Value; }
+      deref_mut-2 : { result : slice-MutSlice-Value Bet-Value; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = args.house.old.bets; new = borrow-deref_mut-2.new; }, result = deref_mut-2.result; range-last_length; range-length; range-items-owner; range-items-market; range-items-stake; range-items-payout; }
+      element-value-4 : { value : Bet-Value; is : get_elem? deref_mut-2.result.old args.id ≡ Some element-value-4.value; }
+      end-value-2 : deref_mut-2.result.new ≡ set deref_mut-2.result.old args.id { owner = element-value-4.value.owner; market = element-value-4.value.market; side = element-value-4.value.side; stake = element-value-4.value.stake; payout = element-value-4.value.payout; live = false; }
+      ranges-returned-house-bets : { house-bets-facts; }
+      end-house : args.house.new ≡ { limit = args.house.old.limit; taken = args.house.old.taken; paid = args.house.old.paid + match-status.amount; at_risk = args.house.old.at_risk - match-status.amount; markets = borrow-deref_mut.new; bets = borrow-deref_mut-2.new; }
+    goal returns-clause-refused, line 241 : ⟦(e : types.Error) → (result ≡ Err e) ↔ (specs.claim_error house.old id ≡ Some e)⟧ where house = args.house, id = args.id, result = result-Result-make-Ok ℕ Error-Value match-status.amount
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.house.crate.needs use claim-returns-clause-refused-goal
+      pub claim-returns-clause-refused {𝓁} : claim-returns-clause-refused-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      claim-returns-clause-refused known = grind_qf
+
+found 5 errors
+ERROR: /tmp/variants/settle_cancel_twice/settle/BUILD.bazel:3:15: Checking the theorem of //settle_cancel_twice/settle:settle failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //settle_cancel_twice/settle:settle) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name settle --output bazel-out/k8-fastbuild/bin/settle_cancel_twice/settle/settle.theorem --threads 4 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `cancel` has goals that its tactic doesn't prove
+   --> settle_cancel_twice/settle/src/lib.rt:159:1
+    |
+159 | pub fn cancel(market: &mut Market, id: usize) -> Result<(), Error>
+    | ^
+      this-call : ThisCall
+      args : { market : MutValue Market-Value; id : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { market-invariant : Market-invariant-as-written args.market.old; market-accounts-facts : vec-Vec-facts Account-Value alloc-Global-Value target (λ item. BothFacts (item.free < (2 ^ 64)) (BothFacts (item.yes < (2 ^ 64)) (item.no < (2 ^ 64)))) (λ item. NoFact) args.market.old.accounts; market-orders-facts : vec-Vec-facts Order-Value alloc-Global-Value target (λ item. BothFacts (item.owner < (address_space target)) (BothFacts (item.price < (2 ^ 64)) (item.remaining < (2 ^ 64)))) (λ item. NoFact) args.market.old.orders; market-backing : args.market.old.backing < (2 ^ 64); market-vault : args.market.old.vault < (2 ^ 64); id : args.id < (address_space target); }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.market.old.orders; }, result = len.result; }; range : len.result < (address_space target); }
+      if-id-len : { is : len.result ≤ args.id; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: if-id-len, end-market
+      if-id-len : { is : args.id < len.result; }
+      deref-order : { result : slice-RefSlice-Value Order-Value; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.market.old.orders; }, result = deref-order.result; }; range-length : (length deref-order.result.now) < (address_space target); range-items-owner : EachItem Order-Value (λ item. item.owner < (address_space target)) deref-order.result.now; range-items-price : EachItem Order-Value (λ item. item.price < (2 ^ 64)) deref-order.result.now; range-items-remaining : EachItem Order-Value (λ item. item.remaining < (2 ^ 64)) deref-order.result.now; }
+      element-value : { value : Order-Value; is : get_elem? deref-order.result.now args.id ≡ Some element-value.value; }
+      ranges-order : { order-owner : element-value.value.owner < (address_space target); order-price : element-value.value.price < (2 ^ 64); order-remaining : element-value.value.remaining < (2 ^ 64); }
+      if-remaining-eq0 : { is : element-value.value.remaining ≡ 0; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: if-remaining-eq0, end-market
+      if-remaining-eq0 : { is : ¬ (element-value.value.remaining ≡ 0); }
+      borrow-deref_mut : { new : vec-Vec-Value Account-Value alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value Account-Value; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = args.market.old.accounts; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length; range-items-free : EachItem Account-Value (λ item. item.free < (2 ^ 64)) deref_mut.result.old; range-items-yes : EachItem Account-Value (λ item. item.yes < (2 ^ 64)) deref_mut.result.old; range-items-no : EachItem Account-Value (λ item. item.no < (2 ^ 64)) deref_mut.result.old; }
+      element-value-2 : { value : Account-Value; is : get_elem? deref_mut.result.old element-value.value.owner ≡ Some element-value-2.value; }
+      ranges-value-free : { value : element-value-2.value.free < (2 ^ 64); }
+      end-value : deref_mut.result.new ≡ set deref_mut.result.old element-value.value.owner { free = element-value-2.value.free + (element-value.value.price * element-value.value.remaining); yes = element-value-2.value.yes; no = element-value-2.value.no; }
+      ranges-returned-market-accounts : { market-accounts-facts; }
+    goal invariant_of-market, line 174 : Market-invariant-as-written { accounts = borrow-deref_mut.new; orders = args.market.old.orders; outcome = args.market.old.outcome; backing = args.market.old.backing; vault = args.market.old.vault; }
+      -- the invariant of `Market` is ⟦listed : specs.Listed accounts orders; paired : outcome ≡ None → specs.total_yes accounts ≡ specs.total_no accounts; backed : backing ≡ 100 * specs.claims outcome accounts; conserved : specs.total_free accounts + specs.escrow orders + backing ≡ vault⟧
+      end-market : args.market.new ≡ { accounts = borrow-deref_mut.new; orders = args.market.old.orders; outcome = args.market.old.outcome; backing = args.market.old.backing; vault = args.market.old.vault; }
+    goal returns-clause-done, line 174 : ⟦result ≡ Ok tt → market.new ≡ specs.canceled market.old id⟧ where market = args.market, id = args.id, result = result-Result-make-Ok ⊤ Error-Value { }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.settle.crate.needs use cancel-invariant_of-market-goal
+      pub cancel-invariant_of-market {𝓁} : cancel-invariant_of-market-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      cancel-invariant_of-market known = grind_qf
+
+found 1 error
+ERROR: /tmp/variants/market_demo_one_coin_too_many/market_demo/BUILD.bazel:3:14: Checking the theorem of //market_demo_one_coin_too_many/market_demo:market_demo failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //market_demo_one_coin_too_many/market_demo:market_demo) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name market_demo --output bazel-out/k8-fastbuild/bin/market_demo_one_coin_too_many/market_demo/market_demo.theorem --threads 4 ... (remaining 116 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `deposits` has goals that its tactic doesn't prove
+   --> market_demo_one_coin_too_many/market_demo/src/main.rt:161:1
+    |
+161 | fn deposits(market: &mut Market) -> String
+    | ^
+      this-call : ThisCall
+      args : { market : MutValue Market-Value; }
+      requires : ⟦market.old ≡ specs.empty_market 2⟧ where market = args.market
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { market-invariant : Market-invariant-as-written args.market.old; }
+      prove : deposits-claim-0 args args.market
+      borrow-deposit : { new : Market-Value; }
+      deposit : { result : result-Result-Value ⊤ Error-Value; ensures : ⟦done : result ≡ Ok tt → market.new ≡ specs.deposited market.old who amount; refused : (e : types.Error) → (result ≡ Err e) ↔ (specs.deposit_error market.old who amount ≡ Some e); unchanged : (e : types.Error) → result ≡ Err e → market.new ≡ market.old⟧ where market = { old = args.market.old; new = borrow-deposit.new; }, who = 0, amount = 1000, result = deposit.result; }
+      ranges-returned-market : { market-invariant; }
+      in-Err : { field-0 : Error-Value; is : deposit.result ≡ result-Result-make-Err ⊤ Error-Value in-Err.field-0; }
+      new : { result : string-String-Value; ensures : { value : ⟦result ≡ []⟧ where result = new.result; }; range-facts : string-String-facts target new.result; }
+      end-market : args.market.new ≡ borrow-deposit.new
+      -- no longer known: in-Err, new, end-market
+      in-Ok : { field-0 : ⊤; is : deposit.result ≡ result-Result-make-Ok ⊤ Error-Value in-Ok.field-0; }
+      prove-2 : deposits-claim-1 args { old = borrow-deposit.new; new = args.market.new; }
+      borrow-deposit-2 : { new : Market-Value; }
+      deposit-2 : { result : result-Result-Value ⊤ Error-Value; ensures : ⟦done : result ≡ Ok tt → market.new ≡ specs.deposited market.old who amount; refused : (e : types.Error) → (result ≡ Err e) ↔ (specs.deposit_error market.old who amount ≡ Some e); unchanged : (e : types.Error) → result ≡ Err e → market.new ≡ market.old⟧ where market = { old = borrow-deposit.new; new = borrow-deposit-2.new; }, who = 1, amount = 1001, result = deposit-2.result; }
+      ranges-returned-market-2 : { market-invariant; }
+      in-Err-deposit : { field-0 : Error-Value; is : deposit-2.result ≡ result-Result-make-Err ⊤ Error-Value in-Err-deposit.field-0; }
+      new-in-Err : { result : string-String-Value; ensures : { value : ⟦result ≡ []⟧ where result = new-in-Err.result; }; range-facts; }
+      end-market : args.market.new ≡ borrow-deposit-2.new
+      -- no longer known: in-Err-deposit, new-in-Err, end-market
+      in-Ok-deposit : { field-0 : ⊤; is : deposit-2.result ≡ result-Result-make-Ok ⊤ Error-Value in-Ok-deposit.field-0; }
+      render_step : { result : string-String-Value; ensures : { value : ⟦result ≡ specs.show_step name.now market.now⟧ where name = str-RefStr-make-RefStr (&deposits-string-0), market = { now = borrow-deposit-2.new; }, result = render_step.result; }; range-facts; }
+      end-market : args.market.new ≡ borrow-deposit-2.new
+    goal returns, line 175 : ⟦market.new ≡ specs.state1 × result ≡ specs.show_step (bytes "deposits") market.new⟧ where market = args.market, result = render_step.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.market_demo.crate.needs use deposits-returns-goal
+      pub deposits-returns {𝓁} : deposits-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      deposits-returns known = grind_qf
+
+found 1 error
+ERROR: /tmp/variants/house_canceled_pays_payout/house/BUILD.bazel:3:15: Checking the theorem of //house_canceled_pays_payout/house:house failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //house_canceled_pays_payout/house:house) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name house --output bazel-out/k8-fastbuild/bin/house_canceled_pays_payout/house/house.theorem --threads 4 --logic-hashes ... (remaining 115 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `due (removed known.element-value-2.value known.element-value.value.side known.element-value.value.stake known.element-value.value.payout)`
+   --> house_canceled_pays_payout/house/proofs/Lib.antt:496:9
+    |
+496 |         omega (way.amount-is, paid-canceled market bet.side bet.stake bet.payout ended parts.2)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      = 0, `known.match-status.amount` = 1, `due known.element-value-2.value` = 0, `way.saturating_add-amount.result` = 1, `known.element-value.value.stake` = 0, `known.element-value-2.value.stakes` = 0, `known.element-value.value.payout` = 1, `min (known.element-value.value.payout + 0) (2 ^ 64 - 1)` = 1. It read 44 hypotheses about numbers, 42 of them from the fields of hypotheses that are records.
+        31 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 10 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `known.element-value-2.value.status ≡ Canceled` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule
+      (to paste this, add: from RattleGenerated.Prelude use min, ◌^◌)
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `due (removed known.element-value-2.value known.element-value.value.side known.element-value.value.stake known.element-value.value.payout)`
+   --> house_canceled_pays_payout/house/proofs/Lib.antt:521:9
+    |
+521 |         omega (way.amount-is, paid-canceled market bet.side bet.stake bet.payout ended parts.2)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      = 0, `known.match-status.amount` = 1, `due known.element-value-2.value` = 0, `way.saturating_add-amount.result` = 1, `known.element-value.value.stake` = 0, `known.element-value-2.value.stakes` = 0, `known.element-value.value.payout` = 1, `min (known.element-value.value.payout + 0) (2 ^ 64 - 1)` = 1. It read 44 hypotheses about numbers, 42 of them from the fields of hypotheses that are records.
+        31 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 10 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `known.element-value-2.value.status ≡ Canceled` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule
+      (to paste this, add: from RattleGenerated.Prelude use min, ◌^◌)
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `due (removed known.element-value-2.value known.element-value.value.side known.element-value.value.stake known.element-value.value.payout)`
+   --> house_canceled_pays_payout/house/proofs/Lib.antt:550:9
+    |
+550 |         omega (way.amount-is, paid-canceled market bet.side bet.stake bet.payout ended parts.2)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      = 0, `known.match-status.amount` = 1, `due known.element-value-2.value` = 0, `way.saturating_add-amount.result` = 1, `known.element-value.value.stake` = 0, `known.element-value-2.value.stakes` = 0, `known.element-value.value.payout` = 1, `min (known.element-value.value.payout + 0) (2 ^ 64 - 1)` = 1. It read 54 hypotheses about numbers, 52 of them from the fields of hypotheses that are records.
+        41 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 14 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `known.element-value-2.value.status ≡ Canceled` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule
+      (to paste this, add: from RattleGenerated.Prelude use min, ◌^◌)
+
+error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `due (removed known.element-value-2.value known.element-value.value.side known.element-value.value.stake known.element-value.value.payout)`
+   --> house_canceled_pays_payout/house/proofs/Lib.antt:588:11
+    |
+588 |         ( omega (way.amount-is, paid-canceled market bet.side bet.stake bet.payout ended parts.2)
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      = 0, `known.match-status.amount` = 1, `due known.element-value-2.value` = 0, `way.saturating_add-amount.result` = 1, `known.element-value.value.stake` = 0, `known.element-value-2.value.stakes` = 0, `known.element-value.value.payout` = 1, `min (known.element-value.value.payout + 0) (2 ^ 64 - 1)` = 1. It read 50 hypotheses about numbers, 48 of them from the fields of hypotheses that are records.
+        37 of them have no atom in common with the goal, directly or through others, and are not absurd by themselves. It passed over 13 in reach that it does not read. A fact that it needs may stand in no hypothesis: hand it over in the list, `omega h`
+      `grind` with the same list may prove it: it also splits on the premise of a hypothesis, opens more records and compares products by their factors; if `known.element-value-2.value.status ≡ Canceled` is needed, list by its name a lemma from such an equation to `≤`, `<`, `≡` or `≢` between numbers: `omega` does not read the equation, and takes such a lemma as a rule
+      (to paste this, add: from RattleGenerated.Prelude use min, ◌^◌)
+
+error: as printed, the two types first differ where one has `way.saturating_add-amount.result` (expected), at the start, and the other has `payable Canceled known.element-value.value` (found)
+   --> house_canceled_pays_payout/house/proofs/Lib.antt:589:27
+    |
+589 |         , way.amount-is ∙ sym (ap (λ s. payable s bet) ended) )
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `way.saturating_add-amount.result ≡ ?1 this_target known way`
+      but this has type `payable Canceled known.element-value.value ≡ payable known.element-value-2.value.status known.element-value.value`
+      here `?1` is the implicit argument {c} of `◌∙◌` (introduced at 589:11)
+
+found 5 errors
+[520 / 608] Checking the theorem of //settle_redeem_twice/settle:settle; 4s disk-cache, processwrapper-sandbox ... (3 actions running)
+ERROR: /tmp/variants/probe_false/user/BUILD.bazel:3:15: Checking the theorem of //probe_false/user:user failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //probe_false/user:user) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name user --output bazel-out/k8-fastbuild/bin/probe_false/user/user.theorem --threads 4 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `claim` has goals that its tactic doesn't prove
+ --> probe_false/user/src/lib.rt:6:1
+  |
+6 | pub fn claim(market: &settle::Market)
+  | ^
+      this-call : ThisCall
+      args : { market : RefValue Market-Value; }
+      ranges : { market-invariant : Market-invariant-as-written args.market.now; }
+    goal returns, line 8 : ⟦market.now.vault ≡ market.now.backing⟧ where market = args.market
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.user.crate.needs use claim-returns-goal
+      pub claim-returns {𝓁} : claim-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      claim-returns known = grind_qf
+
+found 1 error
+ERROR: /tmp/variants/settle_redeem_twice/settle/BUILD.bazel:3:15: Checking the theorem of //settle_redeem_twice/settle:settle failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //settle_redeem_twice/settle:settle) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name settle --output bazel-out/k8-fastbuild/bin/settle_redeem_twice/settle/settle.theorem --threads 4 --logic-hashes ... (remaining 113 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `redeem` has goals that its tactic doesn't prove
+   --> settle_redeem_twice/settle/src/lib.rt:194:1
+    |
+194 | pub fn redeem(market: &mut Market, who: usize) -> Result<u64, Error>
+    | ^
+      this-call : ThisCall
+      args : { market : MutValue Market-Value; who : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { market-invariant : Market-invariant-as-written args.market.old; market-accounts-facts : vec-Vec-facts Account-Value alloc-Global-Value target (λ item. BothFacts (item.free < (2 ^ 64)) (BothFacts (item.yes < (2 ^ 64)) (item.no < (2 ^ 64)))) (λ item. NoFact) args.market.old.accounts; market-orders-facts : vec-Vec-facts Order-Value alloc-Global-Value target (λ item. BothFacts (item.owner < (address_space target)) (BothFacts (item.price < (2 ^ 64)) (item.remaining < (2 ^ 64)))) (λ item. NoFact) args.market.old.orders; market-backing : args.market.old.backing < (2 ^ 64); market-vault : args.market.old.vault < (2 ^ 64); who : args.who < (address_space target); }
+      in-None : { is : args.market.old.outcome ≡ option-Option-make-None Side-Value; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: in-None, end-market
+      in-Some : { field-0 : Side-Value; is : args.market.old.outcome ≡ option-Option-make-Some Side-Value in-Some.field-0; }
+      len : { result : ℕ; ensures : { value : ⟦result ≡ length self.now⟧ where self = { now = args.market.old.accounts; }, result = len.result; }; range : len.result < (address_space target); }
+      if-who-len : { is : len.result ≤ args.who; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: if-who-len, end-market
+      if-who-len : { is : args.who < len.result; }
+      deref-account : { result : slice-RefSlice-Value Account-Value; ensures : { value : ⟦has_elements self.now result.now⟧ where self = { now = args.market.old.accounts; }, result = deref-account.result; }; range-length : (length deref-account.result.now) < (address_space target); range-items-free : EachItem Account-Value (λ item. item.free < (2 ^ 64)) deref-account.result.now; range-items-yes : EachItem Account-Value (λ item. item.yes < (2 ^ 64)) deref-account.result.now; range-items-no : EachItem Account-Value (λ item. item.no < (2 ^ 64)) deref-account.result.now; }
+      element-value : { value : Account-Value; is : get_elem? deref-account.result.now args.who ≡ Some element-value.value; }
+      ranges-account : { account-free : element-value.value.free < (2 ^ 64); account-yes : element-value.value.yes < (2 ^ 64); account-no : element-value.value.no < (2 ^ 64); }
+      shares_on-shares : { result : ℕ; ensures : { value : ⟦result ≡ specs.payable (Some side) account⟧ where side = in-Some.field-0, account = element-value.value, result = shares_on-shares.result; }; range : shares_on-shares.result < (2 ^ 64); }
+      if-shares-eq0 : { is : shares_on-shares.result ≡ 0; }
+      end-market : args.market.new ≡ args.market.old
+      -- no longer known: if-shares-eq0, end-market
+      if-shares-eq0 : { is : ¬ (shares_on-shares.result ≡ 0); }
+      paid : { result : ℕ; is : paid.result ≡ 100 * shares_on-shares.result; range : paid.result < (2 ^ 64); }
+      borrow-deref_mut : { new : vec-Vec-Value Account-Value alloc-Global-Value; }
+      deref_mut : { result : slice-MutSlice-Value Account-Value; ensures : ⟦before : Self-DerefSlice.has_elements self.old result.old; after : Self-DerefSlice.has_elements self.new result.new⟧ where self = { old = args.market.old.accounts; new = borrow-deref_mut.new; }, result = deref_mut.result; range-last_length : length deref_mut.result.new ≡ length deref_mut.result.old; range-length; range-items-free; range-items-yes; range-items-no; }
+      element-value-2 : { value : Account-Value; is : get_elem? deref_mut.result.old args.who ≡ Some element-value-2.value; }
+      end-value : deref_mut.result.new ≡ set deref_mut.result.old args.who { free = element-value.value.free + paid.result; yes = element-value.value.yes; no = element-value.value.no; }
+      ranges-returned-market-accounts : { market-accounts-facts; }
+    goal invariant_of-market, line 219 : Market-invariant-as-written { accounts = borrow-deref_mut.new; orders = args.market.old.orders; outcome = args.market.old.outcome; backing = args.market.old.backing - paid.result; vault = args.market.old.vault; }
+      -- the invariant of `Market` is ⟦listed : specs.Listed accounts orders; paired : outcome ≡ None → specs.total_yes accounts ≡ specs.total_no accounts; backed : backing ≡ 100 * specs.claims outcome accounts; conserved : specs.total_free accounts + specs.escrow orders + backing ≡ vault⟧
+      end-market : args.market.new ≡ { accounts = borrow-deref_mut.new; orders = args.market.old.orders; outcome = args.market.old.outcome; backing = args.market.old.backing - paid.result; vault = args.market.old.vault; }
+    goal returns-clause-done, line 219 : ⟦(paid : ℕ) → result ≡ Ok paid → (paid ≡ 100 * specs.payable market.old.outcome (specs.account_at market.old.accounts who)) × (record market.new { backing = market.new.backing + paid } ≡ specs.redeemed market.old who)⟧ where market = args.market, who = args.who, result = result-Result-make-Ok ℕ Error-Value paid.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.settle.crate.needs use redeem-invariant_of-market-goal
+      pub redeem-invariant_of-market {𝓁} : redeem-invariant_of-market-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      redeem-invariant_of-market known = grind_qf
+
+found 1 error
+ERROR: /tmp/variants/house_smaller_side/house/BUILD.bazel:3:15: Checking the theorem of //house_smaller_side/house:house failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //house_smaller_side/house:house) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name house --output bazel-out/k8-fastbuild/bin/house_smaller_side/house/house.theorem --threads 4 --logic-hashes ... (remaining 115 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `due` has goals that its tactic doesn't prove
+   --> house_smaller_side/house/src/lib.rt:246:1
+    |
+246 | fn due(market: Market) -> u64
+    | ^
+      this-call : ThisCall
+      args : { market : Market-Value; }
+      ranges : { market-yes : args.market.yes < (2 ^ 64); market-no : args.market.no < (2 ^ 64); market-stakes : args.market.stakes < (2 ^ 64); }
+      match-status : { value : ℕ; branch :
+      | inl way
+        in-Open : { is : args.market.status ≡ Status-make-Open; }
+        if-yes-no : { sides : ℕ; branch :
+        | inl way
+          if-yes-no : { is : args.market.yes < args.market.no; }
+          sides-is : if-yes-no.sides ≡ args.market.yes
+        | inr way
+          if-yes-no : { is : args.market.no ≤ args.market.yes; }
+          sides-is : if-yes-no.sides ≡ args.market.no
+        }
+        ranges-if-yes-no : { sides : if-yes-no.sides < (2 ^ 64); }
+        if-sides-stakes : { value : ℕ; branch :
+        | inl way
+          if-sides-stakes : { is : if-yes-no.sides < args.market.stakes; }
+          value-is : if-sides-stakes.value ≡ args.market.stakes
+        | inr way
+          if-sides-stakes : { is : args.market.stakes ≤ if-yes-no.sides; }
+          value-is : if-sides-stakes.value ≡ if-yes-no.sides
+        }
+        ranges-if-sides-stakes : { value : if-sides-stakes.value < (2 ^ 64); }
+        value-is : match-status.value ≡ if-sides-stakes.value
+      | inr (inl way)
+        in-Won : { field-0 : Side-Value; is : args.market.status ≡ Status-make-Won in-Won.field-0; }
+        match-status-in-Won : { value : ℕ; branch :
+        | inl way
+          in-Yes : { is : in-Won.field-0 ≡ Side-make-Yes; }
+          value-is : match-status-in-Won.value ≡ args.market.yes
+        | inr way
+          in-No : { is : in-Won.field-0 ≡ Side-make-No; }
+          value-is : match-status-in-Won.value ≡ args.market.no
+        }
+        ranges-match-status-in-Won : { value : match-status-in-Won.value < (2 ^ 64); }
+        value-is : match-status.value ≡ match-status-in-Won.value
+      | inr (inr way)
+        in-Canceled : { is : args.market.status ≡ Status-make-Canceled; }
+        value-is : match-status.value ≡ args.market.stakes
+      }
+      ranges-match-status : { value : match-status.value < (2 ^ 64); }
+    goal returns, line 257 : ⟦result ≡ specs.due market⟧ where market = args.market, result = match-status.value
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.house.crate.needs use due-returns-goal
+      pub due-returns {𝓁} : due-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      due-returns known = grind_qf
+
+found 1 error
+ERROR: /tmp/variants/market_demo_one_balance_twice/market_demo/BUILD.bazel:3:14: Checking the theorem of //market_demo_one_balance_twice/market_demo:market_demo failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //market_demo_one_balance_twice/market_demo:market_demo) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name market_demo --output bazel-out/k8-fastbuild/bin/market_demo_one_balance_twice/market_demo/market_demo.theorem --threads 4 ... (remaining 116 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `read_snapshot` has goals that its tactic doesn't prove
+   --> market_demo_one_balance_twice/market_demo/src/main.rt:113:1
+    |
+113 | fn read_snapshot(market: &Market) -> Snapshot
+    | ^
+      this-call : ThisCall
+      args : { market : RefValue Market-Value; }
+      requires : ⟦specs.short market.now⟧ where market = args.market
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { market-invariant : Market-invariant-as-written args.market.now; }
+      vault-current_vault : { result : ℕ; ensures : { value : ⟦result ≡ market.now.vault⟧ where market = args.market, result = vault-current_vault.result; }; range : vault-current_vault.result < (2 ^ 64); }
+      order_value-yes_order : { result : Order-Value; ensures : { value : ⟦result ≡ specs.order_at market.now.orders id⟧ where market = args.market, id = 0, result = order_value-yes_order.result; }; range-owner : order_value-yes_order.result.owner < (address_space target); range-price : order_value-yes_order.result.price < (2 ^ 64); range-remaining : order_value-yes_order.result.remaining < (2 ^ 64); }
+      order_value-no_order : { result : Order-Value; ensures : { value : ⟦result ≡ specs.order_at market.now.orders id⟧ where market = args.market, id = 1, result = order_value-no_order.result; }; range-owner; range-price; range-remaining; }
+      account_value : { result : Account-Value; ensures : { value : ⟦result ≡ specs.account_at market.now.accounts who⟧ where market = args.market, who = 1, result = account_value.result; }; range-free : account_value.result.free < (2 ^ 64); range-yes : account_value.result.yes < (2 ^ 64); range-no : account_value.result.no < (2 ^ 64); }
+      account_value-2 : { result : Account-Value; ensures : { value : ⟦result ≡ specs.account_at market.now.accounts who⟧ where market = args.market, who = 1, result = account_value-2.result; }; range-free; range-yes; range-no; }
+      backing : { result : ℕ; ensures : { value : ⟦result ≡ market.now.backing⟧ where market = args.market, result = backing.result; }; range : backing.result < (2 ^ 64); }
+    goal returns, line 128 : ⟦result ≡ specs.snapshot market.now⟧ where market = args.market, result = { first = account_value.result; second = account_value-2.result; yes_order = order_value-yes_order.result; no_order = order_value-no_order.result; locked = (order_value-yes_order.result.price * order_value-yes_order.result.remaining) + (order_value-no_order.result.price * order_value-no_order.result.remaining); backing = backing.result; vault = vault-current_vault.result; }
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.market_demo.crate.needs use read_snapshot-returns-goal
+      pub read_snapshot-returns {𝓁} : read_snapshot-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      read_snapshot-returns known = grind_qf
+
+found 1 error
+ERROR: /tmp/variants/house_resolve_flips_winner/house/BUILD.bazel:3:15: Checking the theorem of //house_resolve_flips_winner/house:house failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //house_resolve_flips_winner/house:house) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name house --output bazel-out/k8-fastbuild/bin/house_resolve_flips_winner/house/house.theorem --threads 4 --logic-hashes ... (remaining 115 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `resolve` has goals that its tactic doesn't prove
+   --> house_resolve_flips_winner/house/src/lib.rt:164:1
+    |
+164 | pub fn resolve(house: &mut House, market: usize, winner: Side) -> Result<(), Error>
+    | ^
+      this-call : ThisCall
+      args : { house : MutValue House-Value; market : ℕ; winner : Side-Value; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { house-invariant : House-invariant-as-written args.house.old; house-limit : args.house.old.limit < (2 ^ 64); house-taken : args.house.old.taken < (2 ^ 64); house-paid : args.house.old.paid < (2 ^ 64); house-at_risk : args.house.old.at_risk < (2 ^ 64); house-markets-facts : vec-Vec-facts Market-Value alloc-Global-Value target (λ item. BothFacts (item.yes < (2 ^ 64)) (BothFacts (item.no < (2 ^ 64)) (item.stakes < (2 ^ 64)))) (λ item. NoFact) args.house.old.markets; house-bets-facts : vec-Vec-facts Bet-Value alloc-Global-Value target (λ item. BothFacts (item.owner < (address_space target)) (BothFacts (item.market < (address_space target)) (BothFacts (item.stake < (2 ^ 64)) (item.payout < (2 ^ 64))))) (λ item. NoFact) args.house.old.bets; market : args.market < (address_space target); }
+      match-winner : { value : Side-Value; branch :
+      | inl way
+        in-Yes : { is : args.winner ≡ Side-make-Yes; }
+        value-is : match-winner.value ≡ Side-make-No
+      | inr way
+        in-No : { is : args.winner ≡ Side-make-No; }
+        value-is : match-winner.value ≡ Side-make-Yes
+      }
+      end : { result : result-Result-Value ⊤ Error-Value; ensures : ⟦done : result ≡ Ok tt → house.new ≡ specs.ended house.old market status; refused : (e : types.Error) → (result ≡ Err e) ↔ (specs.end_error house.old market ≡ Some e); unchanged : (e : types.Error) → result ≡ Err e → house.new ≡ house.old⟧ where house = args.house, market = args.market, status = Status-make-Won match-winner.value, result = end.result; }
+    goal returns-clause-done, line 171 : ⟦result ≡ Ok tt → house.new ≡ specs.ended house.old market (types.Won winner)⟧ where house = args.house, market = args.market, winner = args.winner, result = end.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.house.crate.needs use resolve-returns-clause-done-goal
+      pub resolve-returns-clause-done {𝓁} : resolve-returns-clause-done-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      resolve-returns-clause-done known = grind_qf
+
+found 1 error
+[539 / 608] Checking the theorem of //house_resolve_flips_winner/house:house; 10s disk-cache, processwrapper-sandbox ... (2 actions running)
+[551 / 608] Checking the theorem of //market_demo_payout_to_loser/market_demo:market_demo; 29s disk-cache, processwrapper-sandbox ... (3 actions running)
+ERROR: /tmp/variants/market_demo_payout_to_loser/market_demo/BUILD.bazel:3:14: Checking the theorem of //market_demo_payout_to_loser/market_demo:market_demo failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //market_demo_payout_to_loser/market_demo:market_demo) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name market_demo --output bazel-out/k8-fastbuild/bin/market_demo_payout_to_loser/market_demo/market_demo.theorem --threads 4 ... (remaining 116 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `redeem_winner` has goals that its tactic doesn't prove
+   --> market_demo_payout_to_loser/market_demo/src/main.rt:232:1
+    |
+232 | fn redeem_winner(market: &mut Market, yes_price: u64, no_price: u64, quantity: u64, winner: Side) -> String
+    | ^
+      this-call : ThisCall
+      args : { market : MutValue Market-Value; yes_price : ℕ; no_price : ℕ; quantity : ℕ; winner : Side-Value; }
+      requires : ⟦market.old ≡ specs.state4 yes_price no_price quantity winner × specs.Valid yes_price no_price quantity⟧ where market = args.market, yes_price = args.yes_price, no_price = args.no_price, quantity = args.quantity, winner = args.winner
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { market-invariant : Market-invariant-as-written args.market.old; yes_price : args.yes_price < (2 ^ 64); no_price : args.no_price < (2 ^ 64); quantity : args.quantity < (2 ^ 64); }
+      match-winner : { who : ℕ; branch :
+      | inl way
+        in-Yes : { is : args.winner ≡ Side-make-Yes; }
+        who-is : match-winner.who ≡ 1
+      | inr way
+        in-No : { is : args.winner ≡ Side-make-No; }
+        who-is : match-winner.who ≡ 0
+      }
+      ranges-match-winner : { who : match-winner.who < (address_space target); }
+    goal prove, line 243 : redeem_winner-claim-0 args args.market args.yes_price args.no_price args.quantity args.winner match-winner.who
+      prove : redeem_winner-claim-0 args args.market args.yes_price args.no_price args.quantity args.winner match-winner.who
+      borrow-redeem : { new : Market-Value; }
+      redeem : { result : result-Result-Value ℕ Error-Value; ensures : ⟦done : (paid : ℕ) → result ≡ Ok paid → (paid ≡ 100 * specs.payable market.old.outcome (specs.account_at market.old.accounts who)) × (record market.new { backing = market.new.backing + paid } ≡ specs.redeemed market.old who); refused : (e : types.Error) → (result ≡ Err e) ↔ (specs.redeem_error market.old who ≡ Some e); unchanged : (e : types.Error) → result ≡ Err e → market.new ≡ market.old⟧ where market = { old = args.market.old; new = borrow-redeem.new; }, who = match-winner.who, result = redeem.result; range-variants : { Ok : (this-field-0 : ℕ) → (redeem.result ≡ result-Result-make-Ok ℕ Error-Value this-field-0) → this-field-0 < (2 ^ 64); }; }
+      ranges-returned-market : { market-invariant; }
+      in-Err : { field-0 : Error-Value; is : redeem.result ≡ result-Result-make-Err ℕ Error-Value in-Err.field-0; }
+      new : { result : string-String-Value; ensures : { value : ⟦result ≡ []⟧ where result = new.result; }; range-facts : string-String-facts target new.result; }
+      end-market : args.market.new ≡ borrow-redeem.new
+      -- no longer known: in-Err, new, end-market
+      in-Ok : { field-0 : ℕ; is : redeem.result ≡ result-Result-make-Ok ℕ Error-Value in-Ok.field-0; }
+      render_step : { result : string-String-Value; ensures : { value : ⟦result ≡ specs.show_step name.now market.now⟧ where name = str-RefStr-make-RefStr (&redeem_winner-string-0), market = { now = borrow-redeem.new; }, result = render_step.result; }; range-facts; }
+      end-market : args.market.new ≡ borrow-redeem.new
+    goal returns, line 248 : ⟦market.new ≡ specs.state5 yes_price no_price quantity winner × result ≡ specs.show_step (bytes "redeemed") market.new⟧ where market = args.market, yes_price = args.yes_price, no_price = args.no_price, quantity = args.quantity, winner = args.winner, result = render_step.result
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.market_demo.crate.needs use redeem_winner-prove-goal
+      pub redeem_winner-prove {𝓁} : redeem_winner-prove-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      redeem_winner-prove known = grind_qf
+
+found 1 error
+ERROR: /tmp/variants/house_claim_twice/house/BUILD.bazel:3:15: Checking the theorem of //house_claim_twice/house:house failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //house_claim_twice/house:house) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name house --output bazel-out/k8-fastbuild/bin/house_claim_twice/house/house.theorem --threads 4 --logic-hashes ... (remaining 115 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> house_claim_twice/house/proofs/Lib.antt:541:82
+    |
+541 |   let bets-now : known.borrow-deref_mut-2.new ≡ set house.bets id (closed bet) = grind_qf in
+    |                                                                                  ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Target`, `All known.borrow-deref_mut-2.new (λ item. BothFacts {𝓁} (item.owner < address_space known.target) (BothFacts {𝓁} (item.market < address_space known.target) (BothFacts {𝓁} (item.stake < 2 ^ 64) (item.payout < 2 ^ 64))))`
+      `All known.borrow-deref_mut.new (λ item. BothFacts {𝓁} (item.yes < 2 ^ 64) (BothFacts {𝓁} (item.no < 2 ^ 64) (item.stakes < 2 ^ 64)))`
+      and more: 19. By the other facts alone, the goal fails, where it asks for `known.borrow-deref_mut-2.new ≡ set known.args.house.old.bets known.args.id (closed known.element-value.value)`
+      at `known.element-value.value.side` = `Yes`, `known.element-value.value.market` = `0`, `known.element-value.value.payout` = `0`, `known.element-value.value.stake` = `0`, `known.args.id` = `0`, `known.element-value.value.owner` = `0`, `known.element-value-2.value.status` = `Canceled`, `known.element-value-4.value.side` = `Yes`, `get_elem? known.deref_mut-2.result.old known.args.id` =
+        `Some known.element-value.value`, `get_elem? known.deref_mut.result.old known.element-value.value.market`
+      = `Some known.element-value-2.value`, `length_in {𝓁} Bet-Value known.deref_mut-2.result.new` = `1`, `length_in {𝓁} Bet-Value known.deref_mut-2.result.old` = `1`, and 40 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.alloc.specs.Vec use All; from Rattle.house.contracts use Bet-Value; from RattleGenerated.Prelude use ◌^◌; from RattleLanguage.Target use Target, address_space; from RattleTyping.Ranges use length_in; from RattleTyping.Rules.StatedFacts use BothFacts)
+
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> house_claim_twice/house/proofs/Lib.antt:580:82
+    |
+580 |   let bets-now : known.borrow-deref_mut-2.new ≡ set house.bets id (closed bet) = grind_qf in
+    |                                                                                  ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Target`, `All known.borrow-deref_mut-2.new (λ item. BothFacts {𝓁} (item.owner < address_space known.target) (BothFacts {𝓁} (item.market < address_space known.target) (BothFacts {𝓁} (item.stake < 2 ^ 64) (item.payout < 2 ^ 64))))`
+      `All known.borrow-deref_mut.new (λ item. BothFacts {𝓁} (item.yes < 2 ^ 64) (BothFacts {𝓁} (item.no < 2 ^ 64) (item.stakes < 2 ^ 64)))`
+      and more: 19. By the other facts alone, the goal fails, where it asks for `known.borrow-deref_mut-2.new ≡ set known.args.house.old.bets id (closed bet)`, at `known.element-value.value.side`
+      = `Yes`, `known.element-value.value.market` = `0`, `known.element-value.value.payout` = `0`, `known.element-value.value.stake` = `0`, `known.args.id` = `0`, `known.element-value.value.owner` = `0`, `known.element-value-2.value.status` = `Canceled`, `known.element-value-4.value.side` = `Yes`, `get_elem? known.deref_mut.result.old known.element-value.value.market`
+      = `Some known.element-value-2.value`, `length_in {𝓁} Bet-Value known.deref_mut-2.result.new` = `1`, `length_in {𝓁} Bet-Value known.deref_mut-2.result.old` = `1`, `known.target.pointer_size` = `bits64`, and 40 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.alloc.specs.Vec use All; from Rattle.house.contracts use Bet-Value; from RattleGenerated.Prelude use ◌^◌; from RattleLanguage.Target use Target, address_space, bits64; from RattleTyping.Ranges use length_in; from RattleTyping.Rules.StatedFacts use BothFacts)
+
+found 2 errors
+ERROR: /tmp/variants/house_cash_out_closes_bet_0/house/BUILD.bazel:3:15: Checking the theorem of //house_cash_out_closes_bet_0/house:house failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //house_cash_out_closes_bet_0/house:house) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name house --output bazel-out/k8-fastbuild/bin/house_cash_out_closes_bet_0/house/house.theorem --threads 4 --logic-hashes ... (remaining 115 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> house_cash_out_closes_bet_0/house/proofs/Lib.antt:367:82
+    |
+367 |   let bets-now : known.borrow-deref_mut-2.new ≡ set house.bets id (closed bet) = grind_qf in
+    |                                                                                  ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Target`, `All known.borrow-deref_mut-2.new (λ item. BothFacts {𝓁} (item.owner < address_space known.target) (BothFacts {𝓁} (item.market < address_space known.target) (BothFacts {𝓁} (item.stake < 2 ^ 64) (item.payout < 2 ^ 64))))`
+      `All known.borrow-deref_mut.new (λ item. BothFacts {𝓁} (item.yes < 2 ^ 64) (BothFacts {𝓁} (item.no < 2 ^ 64) (item.stakes < 2 ^ 64)))`
+      and more: 18. By the other facts alone, the goal fails, where it asks for `known.borrow-deref_mut-2.new ≡ set known.args.house.old.bets id (closed bet)`, at `known.element-value.value.side`
+      = `Yes`, `known.element-value.value.payout` = `1`, `known.args.id` = `1`, `known.element-value.value.market` = `0`, `known.element-value.value.stake` = `0`, `known.element-value.value.owner` = `0`, `known.element-value-2.value.yes` = `1`, `known.element-value-2.value.status` = `Open`, `get_elem? known.deref_mut-2.result.old 0` = `Some known.element-value-4.value`,
+        `get_elem? known.deref_mut.result.old known.element-value.value.market`
+      = `Some known.element-value-2.value`, `length_in {𝓁} Bet-Value known.deref_mut-2.result.new` = `2`, `length_in {𝓁} Bet-Value known.deref_mut-2.result.old` = `2`, and 48 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.alloc.specs.Vec use All; from Rattle.house.contracts use Bet-Value; from RattleGenerated.Prelude use ◌^◌; from RattleLanguage.Target use Target, address_space; from RattleTyping.Ranges use length_in; from RattleTyping.Rules.StatedFacts use BothFacts)
+
+error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof, but the goal may hold
+   --> house_cash_out_closes_bet_0/house/proofs/Lib.antt:397:82
+    |
+397 |   let bets-now : known.borrow-deref_mut-2.new ≡ set house.bets id (closed bet) = grind_qf in
+    |                                                                                  ^^^^^^^^
+      it decides only first-order, simply typed facts and goals, and leaves a slow value far down in a list unread. Outside that: `Target`, `All known.borrow-deref_mut-2.new (λ item. BothFacts {𝓁} (item.owner < address_space known.target) (BothFacts {𝓁} (item.market < address_space known.target) (BothFacts {𝓁} (item.stake < 2 ^ 64) (item.payout < 2 ^ 64))))`
+      `All known.borrow-deref_mut.new (λ item. BothFacts {𝓁} (item.yes < 2 ^ 64) (BothFacts {𝓁} (item.no < 2 ^ 64) (item.stakes < 2 ^ 64)))`
+      and more: 18. By the other facts alone, the goal fails, where it asks for `known.borrow-deref_mut-2.new ≡ set known.args.house.old.bets known.args.id (record known.element-value.value {live = false})`
+      at `known.element-value.value.side` = `Yes`, `known.element-value.value.payout` = `1`, `known.args.id` = `1`, `known.element-value.value.market` = `0`, `known.element-value.value.stake` = `0`, `known.element-value.value.owner` = `0`, `known.element-value-2.value.yes` = `1`, `known.element-value-2.value.status` = `Open`, `get_elem? known.deref_mut-2.result.old 0` =
+        `Some known.element-value-4.value`, `length_in {𝓁} Bet-Value known.deref_mut-2.result.new` = `2`, `length_in {𝓁} Bet-Value known.deref_mut-2.result.old` = `2`, `known.target.pointer_size` = `bits64`, and 48 more terms
+      these don't unfold here, and an `unfolding` line may name them: `RattleSpecs.ThisTarget.usize_bits`
+      (to paste this, add: from Rattle.alloc.specs.Vec use All; from Rattle.house.contracts use Bet-Value; from RattleGenerated.Prelude use ◌^◌; from RattleLanguage.Target use Target, address_space, bits64; from RattleTyping.Ranges use length_in; from RattleTyping.Rules.StatedFacts use BothFacts)
+
+found 2 errors
+[572 / 608] Checking the verdict of //market_demo_twin/market_demo:market_demo; 7s disk-cache, processwrapper-sandbox ... (3 actions running)
+[607 / 608] Checking the typing of //probe_true/user:user; 0s disk-cache, processwrapper-sandbox
+INFO: Build succeeded for only 30 of 60 top-level targets
+INFO: Found 60 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 489.971s, Critical Path: 56.52s
+INFO: 564 processes: 64 disk cache hit, 135 internal, 365 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+FAILED: 
+INFO: Build Event Protocol files produced successfully.
+
+RESULT ok    settle_good/settle builds
+RESULT ok    settle_twin_cancel/settle builds
+RESULT ok    settle_twin_match/settle builds
+RESULT ok    settle_deposit_to_account_0/settle refused: error: `deposit` has goals that its tactic doesn't prove
+RESULT ok    settle_withdraw_no_debit/settle refused: error: `withdraw` has goals that its tactic doesn't prove
+RESULT ok    settle_place_wrong_owner/settle refused: error: `place` has goals that its tactic doesn't prove
+RESULT ok    settle_cancel_twice/settle refused: error: `cancel` has goals that its tactic doesn't prove
+RESULT ok    settle_match_lose_surplus/settle refused: error: module `Rattle.settle.crate.needs` has no `match_orders-overflow_add-free-goal` that can be named from 
+RESULT ok    settle_match_surplus_to_older/settle refused: error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof
+RESULT ok    settle_resolve_always_yes/settle refused: error: `resolve` has goals that its tactic doesn't prove
+RESULT ok    settle_redeem_twice/settle refused: error: `redeem` has goals that its tactic doesn't prove
+RESULT ok    market_demo_good/market_demo builds
+RESULT ok    market_demo_twin/market_demo builds
+RESULT ok    market_demo_one_share_filled/market_demo refused: error: list a lemma about the terms that it did not look into, or the instance that you need, `grind (h a)` — 
+RESULT ok    market_demo_payout_to_loser/market_demo refused: error: `redeem_winner` has goals that its tactic doesn't prove
+RESULT ok    market_demo_wrong_winner/market_demo refused: error: `resolve_market` has goals that its tactic doesn't prove
+RESULT ok    market_demo_one_coin_too_many/market_demo refused: error: `deposits` has goals that its tactic doesn't prove
+RESULT ok    market_demo_one_balance_twice/market_demo refused: error: `read_snapshot` has goals that its tactic doesn't prove
+RESULT ok    market_demo_hidden_locked_coins/market_demo refused: error: module `Rattle.market_demo.crate.needs` has no `read_snapshot-overflow_add-result-goal` that can be nam
+RESULT ok    market_demo_accepts_bad_prices/market_demo refused: error: `valid_arguments` has goals that its tactic doesn't prove
+RESULT ok    pool_good/pool builds
+RESULT ok    pool_rewrite/pool builds
+RESULT ok    pool_loses_a_unit/pool refused: error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof
+RESULT ok    pool_charges_user_0/pool refused: error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof
+RESULT ok    house_good/house builds
+RESULT ok    house_twin/house builds
+RESULT ok    house_cash_out_over_limit/house refused: error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.a
+RESULT ok    house_refunds_left_out/house refused: error: `due` has goals that its tactic doesn't prove
+RESULT ok    house_smaller_side/house refused: error: `due` has goals that its tactic doesn't prove
+RESULT ok    house_claim_twice/house refused: error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof
+RESULT ok    house_loser_paid/house refused: error: list the fact that is missing, such as a lemma at its arguments; or call `grind`, which looks for one; 
+RESULT ok    house_claim_pays_stake/house refused: error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `due (re
+RESULT ok    house_cash_out_keeps_sums/house refused: error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof
+RESULT ok    house_cash_out_closes_bet_0/house refused: error: list a hypothesis at its arguments, write the step by hand, or call `grind` — `grind_qf` finds no proof
+RESULT ok    house_resolve_flips_winner/house refused: error: `resolve` has goals that its tactic doesn't prove
+RESULT ok    house_canceled_pays_payout/house refused: error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `due (re
+RESULT ok    house_place_ignores_side/house refused: error: `omega`: the goal does not follow from what it read. All of that holds, and the goal fails, at `known.e
+RESULT ok    replay_good/replay builds
+RESULT ok    replay_unchanged/replay builds
+RESULT ok    replay_surplus_to_older/replay builds
+RESULT ok    replay_partial_fill_closes_order/replay builds
+RESULT ok    replay_vault_full_too_early/replay builds
+RESULT ok    house_replay_good/house_replay builds
+RESULT ok    house_replay_cash_out_over_limit/house_replay builds
+RESULT ok    house_replay_refunds_left_out/house_replay builds
+RESULT ok    house_replay_smaller_side/house_replay builds
+RESULT ok    house_replay_claim_twice/house_replay builds
+RESULT ok    house_replay_loser_paid/house_replay builds
+RESULT ok    house_replay_claim_pays_stake/house_replay builds
+RESULT ok    house_replay_cash_out_keeps_sums/house_replay builds
+RESULT ok    house_replay_cash_out_closes_bet_0/house_replay builds
+RESULT ok    house_replay_resolve_flips_winner/house_replay builds
+RESULT ok    house_replay_canceled_pays_payout/house_replay builds
+RESULT ok    house_replay_place_ignores_side/house_replay builds
+RESULT ok    client_good/house builds
+RESULT ok    client_good/house_client builds
+RESULT ok    client_dropped_clause/house builds
+RESULT ok    client_dropped_clause/house_client refused: error: `claim-ensures-as-written {𝓁} record {} known.this-call known.args.book known.args.id known.claim.resul
+RESULT ok    probe_true/user builds
+RESULT ok    probe_false/user refused: error: `claim` has goals that its tactic doesn't prove
+
+5013 inputs (2762 whole markets, of 117194 possible), 0 different; write to a full device exits 1 (expected 1)
+surplus, matched at once      : ('Ok', 500) ((400, 10, 0), (600, 0, 10))
+surplus, YES re-placed first  : ('Ok', 500) ((900, 10, 0), (100, 0, 10))
+YES holder with no free coins, tries to leave: [('Err', 'InsufficientFunds'), ('Err', 'InsufficientFunds'), ('Err', 'NotResolved')] (0, 10, 0)
+self-pair before resolution   : ('Err', 'InsufficientFunds') (0, 10, 10) backing 1000
+cap 8 filled with one coin     : [('Err', 'BookFull'), ('Ok', 'tt')] (honest place, attacker takes the coin back)
+closure accounts=1 share=3 vault<=6 orders<=2: 2997 states, 704073 transitions, complete=True, outcomes seen 28, ok matches 70, 2s
+   uniqueness (states, pairs, candidates): (150, 34980, 615048) 5s
+closure accounts=2 share=2 vault<=4 orders<=2: 4705 states, 953960 transitions, complete=True, outcomes seen 27, ok matches 136, 7s
+   uniqueness (states, pairs, candidates): (150, 30683, 12716704) 19s
+closure accounts=2 share=3 vault<=4 orders<=2: 10393 states, 2491652 transitions, complete=True, outcomes seen 28, ok matches 72, 25s
+   uniqueness (states, pairs, candidates): (150, 36033, 4627776) 31s
+closure accounts=2 share=3 vault<=6 orders<=2: 31836 states, 10116048 transitions, complete=True, outcomes seen 28, ok matches 480, 50s
+   uniqueness (states, pairs, candidates): (150, 47565, 27689856) 75s
+closure accounts=2 share=3 vault<=4 orders<=3: 129569 states, 36456812 transitions, complete=True, outcomes seen 28, ok matches 1608, 132s
+   uniqueness (states, pairs, candidates): (150, 42277, 4859920) 138s
+random, real constants: 3000 runs x 200 ops; 600000 steps; 148s
+    ('cancel', 'NoSuchOrder') 34710
+    ('cancel', 'Ok') 5429
+    ('cancel', 'OrderClosed') 13661
+    ('deposit', 'NoSuchAccount') 828
+    ('deposit', 'Ok') 47518
+    ('deposit', 'VaultFull') 6009
+    ('match', 'AlreadyResolved') 105650
+    ('match', 'BadQuantity') 5350
+    ('match', 'NoSuchOrder') 68868
+    ('match', 'Ok') 1604
+    ('match', 'PricesTooLow') 8664
+    ('match', 'WrongSide') 26111
+    ('place', 'AlreadyResolved') 79228
+    ('place', 'BadPrice') 30812
+    ('place', 'BadQuantity') 13594
+    ('place', 'BookFull') 4362
+    ('place', 'InsufficientFunds') 25174
+    ('place', 'NoSuchAccount') 1286
+    ('place', 'Ok') 8167
+    ('redeem', 'NoSuchAccount') 423
+    ('redeem', 'NotResolved') 27724
+    ('redeem', 'NothingToRedeem') 25700
+    ('redeem', 'Ok') 293
+    ('resolve', 'AlreadyResolved') 2246
+    ('resolve', 'Ok') 2350
+    ('withdraw', 'InsufficientFunds') 14872
+    ('withdraw', 'NoSuchAccount') 823
+    ('withdraw', 'Ok') 38544
+seed 20261222: 171914 operations in 3000 random markets, and 1049166 more that fill one book
+
+deposit      31209   ok 19049, NoSuchAccount 3211, VaultFull 8949
+withdraw     14809   ok 8440, NoSuchAccount 1664, InsufficientFunds 4705
+place      1089089   ok 1062706, AlreadyResolved 5531, NoSuchAccount 3895, BadPrice 1860, BadQuantity 1162, BookFull 160, InsufficientFunds 13775
+cancel       23462   ok 8504, NoSuchOrder 5657, OrderClosed 9301
+match        33286   ok 3056, AlreadyResolved 5024, NoSuchOrder 7963, WrongSide 13409, PricesTooLow 2920, BadQuantity 914
+resolve       5905   ok 2373, AlreadyResolved 3532
+redeem       23320   ok 944, NotResolved 2966, NoSuchAccount 2048, NothingToRedeem 17362
+
+     2663  partial fill
+      393  full fill
+     1686  self-trade
+     5643  cancel before resolution
+     2861  cancel after resolution
+     7093  cancel twice
+     3337  redeem twice
+     2208  cancel after a full fill
+     4289  deposit near u64
+     1169  withdraw near u64
+     2213  place cost near u64
+      730  price*quantity over u64
+      467  refund near u64
+      396  payout near u64
+
+bad inputs refused: 15
+differences: 0 markets
+time: 17.0 s
+PASSED
+replay_unchanged: differs from the model in 0 of 500 markets
+replay_surplus_to_older: differs from the model in 120 of 500 markets
+replay_partial_fill_closes_order: differs from the model in 168 of 500 markets
+replay_vault_full_too_early: differs from the model in 406 of 500 markets
+EVERY PLANTED BUG WAS NOTICED
+seed 20261222: 187413 operations in 3000 random houses
+
+place        81406   ok 22053, NoSuchMarket 13908, NotOpen 32579, TakenFull 5872, OverLimit 6994
+cash_out     43208   ok 10649, NoSuchBet 11501, BetClosed 11116, NotOpen 5900, OverLimit 4042
+resolve       8720   ok 4568, NoSuchMarket 1226, NotOpen 2926
+cancel        6208   ok 3077, NoSuchMarket 950, NotOpen 2181
+claim        47871   ok 5339, NoSuchBet 11279, BetClosed 11164, StillOpen 14803, NothingToClaim 5286
+
+     2262  ended won yes
+     2306  ended won no
+     3077  ended canceled
+     1148  claim on won yes
+     1175  claim on won no
+     3016  claim on canceled
+     2271  claim twice
+     8893  claim after cash-out
+     5069  cash-out above payout
+     2809  cash-out of 0
+     6857  place exactly at the limit
+     2553  cash-out exactly at the limit
+     1217  paid above taken
+      871  place near u64
+      622  cash-out near u64
+       88  claim near u64
+     2492  ended with no bets
+     5372  stake 0
+     6540  payout 0
+      214  stake fills u64 exactly
+      402  stake one past u64
+
+bad inputs refused: 15
+differences: 0 houses
+time: 18.4 s
+PASSED
+house_replay_cash_out_over_limit: differs from the model in 259 of 500 houses
+house_replay_refunds_left_out: differs from the model in 342 of 500 houses
+house_replay_smaller_side: differs from the model in 330 of 500 houses
+house_replay_claim_twice: differs from the model in 270 of 500 houses
+house_replay_loser_paid: differs from the model in 154 of 500 houses
+house_replay_claim_pays_stake: differs from the model in 161 of 500 houses
+house_replay_cash_out_keeps_sums: differs from the model in 361 of 500 houses
+house_replay_cash_out_closes_bet_0: differs from the model in 322 of 500 houses
+house_replay_resolve_flips_winner: differs from the model in 355 of 500 houses
+house_replay_canceled_pays_payout: differs from the model in 144 of 500 houses
+house_replay_place_ignores_side: differs from the model in 104 of 500 houses
+EVERY PLANTED BUG WAS NOTICED
+
+EVERY CHECK PASSED
