@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 397" width="860" height="397" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"><title>The same bugs without a proof: in how many of 500 random casinos did they show?</title>
+<text x="0" y="20" font-size="17" fill="#191919" text-anchor="start" font-weight="600">The same bugs without a proof: in how many of 500 random casinos did they show?</text>
+<text x="0" y="42" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Rattle refused all 11 before anything ran. These copies have no proof, so they build and can be run.</text>
+<line x1="240" y1="72" x2="240" y2="369" stroke="#c2c2c2" stroke-width="1"/>
+<text x="240" y="387" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="352" y1="72" x2="352" y2="369" stroke="#e7e7e7" stroke-width="1"/>
+<text x="352" y="387" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<line x1="464" y1="72" x2="464" y2="369" stroke="#e7e7e7" stroke-width="1"/>
+<text x="464" y="387" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">200</text>
+<line x1="576" y1="72" x2="576" y2="369" stroke="#e7e7e7" stroke-width="1"/>
+<text x="576" y="387" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">300</text>
+<line x1="688" y1="72" x2="688" y2="369" stroke="#e7e7e7" stroke-width="1"/>
+<text x="688" y="387" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">400</text>
+<line x1="800" y1="72" x2="800" y2="369" stroke="#e7e7e7" stroke-width="1"/>
+<text x="800" y="387" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">500</text>
+<text x="230" y="90" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Keep a cashed-out bet in the sums</text>
+<path d="M240,78 h400.32 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-400.32 z" fill="#257de0"/>
+<text x="652.32" y="90" font-size="13" fill="#191919" text-anchor="start" font-weight="600">361</text>
+<text x="230" y="117" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Record the wrong winner</text>
+<path d="M240,105 h393.6 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-393.6 z" fill="#257de0"/>
+<text x="645.6" y="117" font-size="13" fill="#191919" text-anchor="start" font-weight="600">355</text>
+<text x="230" y="144" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Forget refunds in the limit</text>
+<path d="M240,132 h379.04 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-379.04 z" fill="#257de0"/>
+<text x="631.04" y="144" font-size="13" fill="#191919" text-anchor="start" font-weight="600">342</text>
+<text x="230" y="171" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Count the smaller side</text>
+<path d="M240,159 h365.6 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-365.6 z" fill="#257de0"/>
+<text x="617.6" y="171" font-size="13" fill="#191919" text-anchor="start" font-weight="600">330</text>
+<text x="230" y="198" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Cash-out closes the wrong bet</text>
+<path d="M240,186 h356.64 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-356.64 z" fill="#257de0"/>
+<text x="608.64" y="198" font-size="13" fill="#191919" text-anchor="start" font-weight="600">322</text>
+<text x="230" y="225" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Pay a winner twice</text>
+<path d="M240,213 h298.4 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-298.4 z" fill="#257de0"/>
+<text x="550.4" y="225" font-size="13" fill="#191919" text-anchor="start" font-weight="600">270</text>
+<text x="230" y="252" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Skip the limit on a cash-out</text>
+<path d="M240,240 h286.08 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-286.08 z" fill="#257de0"/>
+<text x="538.08" y="252" font-size="13" fill="#191919" text-anchor="start" font-weight="600">259</text>
+<text x="230" y="279" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Pay a winner only the stake</text>
+<path d="M240,267 h176.32 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-176.32 z" fill="#257de0"/>
+<text x="428.32" y="279" font-size="13" fill="#191919" text-anchor="start" font-weight="600">161</text>
+<text x="230" y="306" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Pay the loser</text>
+<path d="M240,294 h168.48 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-168.48 z" fill="#257de0"/>
+<text x="420.48" y="306" font-size="13" fill="#191919" text-anchor="start" font-weight="600">154</text>
+<text x="230" y="333" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Refund the payout, not the stake</text>
+<path d="M240,321 h157.28 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-157.28 z" fill="#257de0"/>
+<text x="409.28" y="333" font-size="13" fill="#191919" text-anchor="start" font-weight="600">144</text>
+<text x="230" y="360" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Ignore the bet's side in the limit</text>
+<path d="M240,348 h112.48 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-112.48 z" fill="#257de0"/>
+<text x="364.48" y="360" font-size="13" fill="#191919" text-anchor="start" font-weight="600">104</text>
+</svg>
